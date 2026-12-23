@@ -900,7 +900,7 @@ const L=(en,alt)=>lang===(LANGS[1]?LANGS[1].code:'pt')?(alt||en):(en||alt);
 const fmt=(s,vars)=>Object.entries(vars||{}).reduce((a,[k,v])=>a.replaceAll('%'+k,v),s);
 
 let db,P,S,E,MAPS,all,photos,edges,stories,PAR_MAP,CHD_MAP,ADOPT_SET,FORMER_SET,SPOUSE_SET,LIN_CACHE,REL_CACHE,REL_FOCUS;const EMPTY=[];
-const navOrder=[0,6,1,2,3,4,5];
+const navOrder=[0,6,4,1,2,3,5];
 const rows=q=>db.exec(q)[0]?.values||[];
 let portraits={};
 let notable=new Set();
