@@ -53,6 +53,16 @@
 .pw-err{margin:12px 0 0;padding:8px 11px;border-radius:8px;background:#fdf0ed;border:1px solid #ecc6bd;color:#8c2f1b;font:13px/1.4 system-ui;display:none}
 .pw-err.on{display:block}
 input[hidden],div[hidden]{display:none!important}
+#q{width:195px;transition:width .18s ease}#q:focus{width:270px;outline:2px solid var(--ink);border-color:var(--ink)}
+#hits{top:64px;border:1px solid #dbd8cb;border-radius:12px;box-shadow:0 12px 38px #102a2426;max-height:min(70vh,580px);width:min(440px,95vw);padding:0}
+#hits:empty{display:none}
+.hit-sec{position:sticky;top:0;z-index:1;background:#f2efe5;border-bottom:1px solid #dfdace;padding:6px 14px;font:700 10.5px/1.2 system-ui;letter-spacing:1.2px;text-transform:uppercase;color:#5a6b62;display:flex;justify-content:space-between}
+#hits .row{padding:11px 14px;font-size:17px;border-bottom:1px solid #ece9de}
+#hits .row:hover,#hits .row.hit-act{background:#e7f0e6}
+#hits .hit-snip{display:block;margin-top:4px;font:12.5px/1.42 Georgia,serif;color:#354a42;font-style:normal}
+#hits mark{background:#f5dfa6;color:#3b2506;border-radius:3px;padding:0 2px;font-weight:600}
+#hits .hit-empty,#hits .hit-more{padding:12px 14px;margin:0;font:13px system-ui;color:#53665c}
+@media(max-width:800px){#q,#q:focus{width:155px}}
 .lang-seg[hidden]{display:none}.lang-seg{display:inline-flex;align-items:center;gap:2px;border-radius:30px;background:#e7e8de;padding:3px}.lang-seg button{border:0;background:none;padding:5px 10px;font:600 12px system-ui;letter-spacing:.4px}.lang-seg [aria-pressed=true]{background:var(--ink);color:white}
 @media(max-width:800px){header strong{font-size:20px}nav{order:3;width:100%}button{padding:8px 10px}#stage{height:calc(100dvh - 265px)}#q{width:140px}}
 .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}.gallery button,.scan{border-radius:7px;text-align:left;padding:12px;display:block}.gallery img,.scan img{width:100%;height:165px;object-fit:contain;background:#efece3;display:block;margin-bottom:10px}.scan img{height:285px}dialog:has(.scan){width:min(630px,95vw)}.book{max-width:1110px;display:grid;grid-template-columns:29% 1fr;margin:auto;padding:7vh 3vw 10vh;gap:7%}.contents{position:sticky;top:24px;align-self:start;max-height:90vh;overflow:auto}.contents small{display:block;margin:0 10px 20px}.contents button{display:flex;width:100%;gap:10px;text-align:left;background:none;border:none;border-top:1px solid #dbdace;border-radius:0;padding:16px 10px;font:17px/1.25 Georgia}.contents i{font:12px system-ui;opacity:.7;margin-top:3px}.contents button[aria-current=true]{background:#214e43;color:white}.contents button:hover{box-shadow:inset 4px 0 #ab7046}article{max-width:645px;min-width:0}article>small{color:#94512f}article h1{letter-spacing:-.035em;margin:16px 0 30px;text-wrap:balance}article p{font:20px/1.63 Georgia;color:#303d35}article p:first-of-type:first-letter{float:left;font-size:3.4em;line-height:.85;padding:6px 7px 1px 0;color:#97603a}figure{margin:30px 0}figure button{width:100%;position:relative;border-radius:4px;background:#e7e3d8;padding:16px}figure button img{width:100%;max-height:460px;object-fit:contain;display:block}figure span{position:absolute;right:10px;bottom:10px;background:#18372f;color:white;padding:6px 11px;border-radius:25px}figcaption{font:14px/1.55 system-ui;margin-top:10px}.names,.tools{display:flex;flex-wrap:wrap;gap:6px}.names{margin:30px 0}summary{cursor:pointer;font:15px system-ui;padding:16px 0;border-top:1px solid #ccc}.next{margin-top:25px;text-align:left;font:25px/1.5 Georgia;border-radius:5px;width:100%;padding:20px}dialog:has(.sheet){width:97vw;max-width:1500px;padding:12px}.sheet{height:65dvh;overflow:auto;position:relative;background:#232822;cursor:grab;margin:10px 0}.sheet img{display:block;margin:auto}.tools{align-items:center}.scan{width:100%}#hits{max-width:95vw}.gallery button{overflow-wrap:anywhere}
@@ -364,7 +374,7 @@ const I18N={
  en:{
   docTitle:'The Gonçalves de Melo family • Family archive',
   brand:'The Gonçalves de Melo family',
-  searchPh:'Search archive…',
+  searchPh:'Search names, bios, places…',
   close:'Close ×',
   back:'← Back',
   opening:'Opening family archive…',
@@ -503,7 +513,7 @@ const I18N={
  pt:{
   docTitle:'Família Gonçalves de Melo • Arquivo familiar',
   brand:'Família Gonçalves de Melo',
-  searchPh:'Buscar no arquivo…',
+  searchPh:'Buscar nomes, bios, lugares…',
   close:'Fechar ×',
   back:'← Voltar',
   opening:'Abrindo arquivo da família…',
@@ -1040,6 +1050,7 @@ async function boot(){
   }});
  }
  if(!P[focusId]&&all.length)focusId=all[0].i;
+ buildSearchIndex();
  let urlFocus=new URLSearchParams(location.search).get('focus')||(location.hash.startsWith('#focus=')?decodeURIComponent(location.hash.slice(7)):'');
  if(urlFocus&&P[urlFocus]){focusId=targetId=urlFocus;if(P[urlFocus].lead)leads=true}
  page(0)
@@ -1219,17 +1230,233 @@ function record(id,fromBack=false){
  },fromBack)
 }
 
-$('#q').oninput=e=>{
- let t=e.target.value.trim().toLowerCase();
- if(!t){$('#hits').innerHTML='';return}
- let nameMatches=[],otherMatches=[];
- for(let x of all){if(x._n.includes(t))nameMatches.push(x);else if(x._q.includes(t))otherMatches.push(x)}
- let totalP=nameMatches.length+otherMatches.length,pHits=[...nameMatches,...otherMatches].slice(0,25);
- let sHits=stories.map((st,i)=>[st,i]).filter(([st])=>st._q.includes(t)).slice(0,8);
- let srcHits=Object.values(S).filter(s=>s._q.includes(t)).slice(0,10);
- let more=totalP>25?`<p style="font:12px system-ui;color:#53665c;margin:8px 0">${fmt(T().showingTopOf,{a:25,b:totalP})}</p>`:'';
- $('#hits').innerHTML=(pHits.map(link).join('')+more+sHits.map(([st,i])=>row(stTitle(st),'readChapter('+i+')',T().story)).join('')+srcHits.map(s=>src(s.id)).join(''))||`<p>${T().noMatches}</p>`
+const foldText=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const escHtml=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function buildSearchIndex(){
+ const evByP=new Map,factByP=new Map;
+ for(let [yr,tM,k,,,plM] of (E||[])){
+  const pid=String(k);
+  const txt=[yr,...Object.values(tM||{}),...Object.values(plM||{})].filter(Boolean).join(' ');
+  evByP.set(pid,(evByP.get(pid)?evByP.get(pid)+' · ':'')+txt);
+ }
+ for(let item of (CFG.curatedFacts||[])){
+  const tTxt=item.t?(typeof item.t==='string'?item.t:Object.values(item.t).join(' ')):[item.t_en,item.t_pt].filter(Boolean).join(' ');
+  const pTxt=item.p?(typeof item.p==='string'?item.p:Object.values(item.p).join(' ')):[item.p_en,item.p_pt].filter(Boolean).join(' ');
+  const full=(tTxt+' — '+pTxt).replace('{count}','').trim();
+  for(let pid of (item.ids||[])){
+   const k=String(pid);
+   factByP.set(k,(factByP.get(k)?factByP.get(k)+' · ':'')+full);
+  }
+ }
+ for(let x of (all||[])){
+  const id=String(x.i);
+  const notObj=notableReason[id];
+  const notTxt=notObj?(typeof notObj==='string'?notObj:Object.values(notObj).join(' ')):'';
+  const evTxt=evByP.get(id)||'';
+  const factTxt=factByP.get(id)||'';
+  const bios=Object.values(x.bMap||{}).join(' ').replace(/~/g,' ');
+  const places=Object.values(x.lMap||{}).join(' ');
+  x._nf=foldText(x.n+' '+(x.alias||''));
+  x._nWords=(x._nf.match(/[a-z0-9]+/g)||[]);
+  x._metaF=foldText([x.d,places,notTxt].filter(Boolean).join(' '));
+  x._evTxt=evTxt;
+  x._factTxt=factTxt;
+  const full=[x.n,x.alias,x.d,places,notTxt,bios,evTxt,factTxt].filter(Boolean).join(' ');
+  x._qf=foldText(full);
+  x._words=new Set(x._qf.match(/[a-z0-9]+/g)||[]);
+ }
+ for(let st of (stories||[])){
+  const titles=Object.values(st.tMap||{}).join(' ');
+  const dates=Object.values(st.dMap||{}).join(' ');
+  const blks=Object.values(st.bMap||{}).flat().map(b=>Array.isArray(b)?b[1]:b).join(' ');
+  st._tf=foldText(titles+' '+dates);
+  st._qf=foldText(titles+' '+dates+' '+blks);
+  st._words=new Set(st._qf.match(/[a-z0-9]+/g)||[]);
+ }
+ for(let s of Object.values(S||{})){
+  const titles=Object.values(s.tMap||{}).join(' ');
+  const notes=Object.values(s.nMap||{}).join(' ');
+  s._tf=foldText((s.yr||'')+' '+titles);
+  s._qf=foldText((s.yr||'')+' '+titles+' '+notes);
+  s._words=new Set(s._qf.match(/[a-z0-9]+/g)||[]);
+ }
 }
+
+function highlightText(str,terms){
+ if(!str)return '';
+ const folded=foldText(str);
+ if(folded.length!==str.length)return escHtml(str);
+ let ranges=[];
+ for(let w of terms){
+  if(!w)continue;
+  let pos=0;
+  while((pos=folded.indexOf(w,pos))!==-1){ranges.push([pos,pos+w.length]);pos+=w.length}
+ }
+ if(!ranges.length)return escHtml(str);
+ ranges.sort((a,b)=>a[0]-b[0]||b[1]-a[1]);
+ let merged=[ranges[0]];
+ for(let i=1;i<ranges.length;i++){
+  let last=merged[merged.length-1];
+  if(ranges[i][0]<=last[1])last[1]=Math.max(last[1],ranges[i][1]);
+  else merged.push(ranges[i]);
+ }
+ let out='',cur=0;
+ for(let [a,b] of merged){out+=escHtml(str.slice(cur,a))+'<mark>'+escHtml(str.slice(a,b))+'</mark>';cur=b}
+ return out+escHtml(str.slice(cur));
+}
+
+function extractSnippet(candidates,terms){
+ for(let raw of candidates){
+  if(!raw)continue;
+  let clean=String(raw).replace(/~/g,' ').replace(/\s+/g,' ').trim();
+  if(!clean)continue;
+  let folded=foldText(clean),bestIdx=-1;
+  for(let w of terms){
+   let re=new RegExp('(?:^|[^a-z0-9])('+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')');
+   let m=re.exec(folded);
+   if(m){bestIdx=m.index+(m[0].length-m[1].length);break}
+  }
+  if(bestIdx===-1){
+   for(let w of terms){let idx=folded.indexOf(w);if(idx!==-1){bestIdx=idx;break}}
+  }
+  if(bestIdx===-1)continue;
+  let s=Math.max(0,bestIdx-42),e=Math.min(clean.length,bestIdx+72);
+  if(s>0){let sp=clean.indexOf(' ',s);if(sp!==-1&&sp<bestIdx-8)s=sp+1}
+  if(e<clean.length){let sp=clean.lastIndexOf(' ',e);if(sp>bestIdx+16)e=sp}
+  let slice=(s>0?'…':'')+clean.slice(s,e).trim()+(e<clean.length?'…':'');
+  return highlightText(slice,terms);
+ }
+ return '';
+}
+
+let qRaf=0,hitIdx=-1;
+function runArchiveSearch(rawVal){
+ const hitsEl=$('#hits');
+ if(!all||!hitsEl)return;
+ const qf=foldText(rawVal).trim();
+ hitIdx=-1;
+ if(!qf){hitsEl.innerHTML='';return}
+ const terms=qf.split(/\s+/).filter(Boolean);
+ const pt=lang==='pt';
+
+ // 1-char query: fast name-prefix only (zero full-text noise)
+ if(qf.length<2){
+  let pFast=[];
+  for(let x of all)if(x._nWords&&x._nWords.some(w=>w.startsWith(qf)))pFast.push(x);
+  pFast.sort((a,b)=>Number(b._nf.startsWith(qf))-Number(a._nf.startsWith(qf))||a.n.localeCompare(b.n));
+  const top=pFast.slice(0,15);
+  if(!top.length){hitsEl.innerHTML=`<p class="hit-empty">${T().noMatches}</p>`;return}
+  let h=`<div class="hit-sec"><span>${pt?'Pessoas':'People'}</span><span>${pFast.length}</span></div>`+top.map(x=>row(highlightText(x.n,terms)+star(x.i),`show('${x.i}')`,escHtml(rel(x.i)+(x.d?' · '+x.d:'')),x.lead?'lead':'',av(x.i))).join('');
+  if(pFast.length>15)h+=`<p class="hit-more">${fmt(T().showingTopOf,{a:15,b:pFast.length})}</p>`;
+  hitsEl.innerHTML=h;
+  return;
+ }
+
+ // 2+ char query: full-text across names, biographies, places, notable reasons, events, facts, stories & sources
+ let pScored=[];
+ for(let i=0;i<all.length;i++){
+  const x=all[i];
+  let ok=true;
+  for(let k=0;k<terms.length;k++){if(!x._qf.includes(terms[k])){ok=false;break}}
+  if(!ok)continue;
+  const inName=terms.every(w=>x._nf.includes(w));
+  const wholeWord=terms.every(w=>x._words.has(w));
+  let sc=0;
+  if(x._nf.startsWith(qf))sc+=120;
+  else if(inName)sc+=85+(x._nWords.some(nw=>nw.startsWith(terms[0]))?15:0);
+  if(wholeWord)sc+=40;
+  if(terms.every(w=>x._metaF.includes(w)))sc+=15;
+  if(notable.has(String(x.i)))sc+=4;
+  pScored.push({x,sc,inName});
+ }
+ pScored.sort((a,b)=>b.sc-a.sc||a.x.n.localeCompare(b.x.n));
+ const totalP=pScored.length,topP=pScored.slice(0,20);
+
+ let stScored=[];
+ for(let i=0;i<stories.length;i++){
+  const st=stories[i];
+  let ok=true;
+  for(let k=0;k<terms.length;k++){if(!st._qf.includes(terms[k])){ok=false;break}}
+  if(!ok)continue;
+  let sc=(terms.every(w=>st._tf.includes(w))?50:0)+(terms.every(w=>st._words.has(w))?30:0);
+  stScored.push({st,i,sc});
+ }
+ stScored.sort((a,b)=>b.sc-a.sc);
+ const topSt=stScored.slice(0,6);
+
+ let srScored=[];
+ const sVals=Object.values(S);
+ for(let i=0;i<sVals.length;i++){
+  const s=sVals[i];
+  let ok=true;
+  for(let k=0;k<terms.length;k++){if(!s._qf.includes(terms[k])){ok=false;break}}
+  if(!ok)continue;
+  let sc=(terms.every(w=>s._tf.includes(w))?50:0)+(terms.every(w=>s._words.has(w))?30:0)+(photos[s.id]?5:0);
+  srScored.push({s,sc});
+ }
+ srScored.sort((a,b)=>b.sc-a.sc);
+ const topSr=srScored.slice(0,8);
+
+ let html='';
+ if(topP.length){
+  html+=`<div class="hit-sec"><span>${pt?'Pessoas e Biografias':'People & Biographies'}</span><span>${totalP}</span></div>`;
+  html+=topP.map(({x,inName})=>{
+   const titleHtml=highlightText(x.n,terms)+star(x.i);
+   const metaBase=escHtml([rel(x.i),x.d,pPlace(x)].filter(Boolean).join(' · '));
+   const snip=inName?(x.alias&&terms.some(w=>foldText(x.alias).includes(w))?`<em class="hit-snip">${pt?'Também: ':'Also: '}${highlightText(x.alias,terms)}</em>`:''):(()=>{
+    const sn=extractSnippet([nReason(x.i),pBio(x),pPlace(x),x._factTxt,x._evTxt],terms);
+    return sn?`<em class="hit-snip">${sn}</em>`:'';
+   })();
+   return row(titleHtml,`show('${x.i}')`,metaBase+snip,x.lead?'lead':'',av(x.i));
+  }).join('');
+  if(totalP>20)html+=`<p class="hit-more">${fmt(T().showingTopOf,{a:20,b:totalP})}</p>`;
+ }
+ if(topSt.length){
+  html+=`<div class="hit-sec"><span>${pt?'Histórias':'Stories'}</span><span>${stScored.length}</span></div>`;
+  html+=topSt.map(({st,i})=>{
+   const tStr=stTitle(st);
+   const inT=terms.every(w=>foldText(tStr).includes(w));
+   const blks=stBlocks(st).map(b=>Array.isArray(b)?b[1]:b);
+   const sn=inT?'':extractSnippet(blks,terms);
+   const sub=escHtml(T().story+(stDate(st)?' · '+stDate(st):''))+(sn?`<em class="hit-snip">${sn}</em>`:'');
+   return row(highlightText(tStr,terms),'readChapter('+i+')',sub);
+  }).join('');
+ }
+ if(topSr.length){
+  html+=`<div class="hit-sec"><span>${pt?'Fontes e Documentos':'Sources & Artifacts'}</span><span>${srScored.length}</span></div>`;
+  html+=topSr.map(({s})=>{
+   const tStr=sTitle(s);
+   const inT=terms.every(w=>foldText(tStr).includes(w));
+   const sn=inT?'':extractSnippet([sNotes(s)],terms);
+   const kind=photos[s.id]?T().viewImage:s.u?T().publicSource:T().privateSource;
+   const sub=escHtml([s.yr,kind].filter(Boolean).join(' · '))+(sn?`<em class="hit-snip">${sn}</em>`:'');
+   return row(highlightText(tStr,terms),'record('+s.id+')',sub);
+  }).join('');
+ }
+ hitsEl.innerHTML=html||`<p class="hit-empty">${T().noMatches}</p>`;
+}
+
+$('#q').oninput=e=>{cancelAnimationFrame(qRaf);const v=e.target.value;qRaf=requestAnimationFrame(()=>runArchiveSearch(v))};
+$('#q').onkeydown=e=>{
+ const hitsEl=$('#hits');
+ if(e.key==='Escape'){hitsEl.innerHTML='';e.target.blur();return}
+ const btns=[...hitsEl.querySelectorAll('button.row')];
+ if(!btns.length)return;
+ if(e.key==='ArrowDown'||e.key==='ArrowUp'){
+  e.preventDefault();
+  hitIdx=(hitIdx+(e.key==='ArrowDown'?1:-1)+btns.length)%btns.length;
+  btns.forEach((b,idx)=>b.classList.toggle('hit-act',idx===hitIdx));
+  btns[hitIdx].scrollIntoView({block:'nearest'});
+ }else if(e.key==='Enter'){
+  e.preventDefault();
+  btns[Math.max(0,hitIdx)].click();
+ }
+};
+document.addEventListener('pointerdown',e=>{
+ const hitsEl=$('#hits'),qEl=$('#q');
+ if(hitsEl&&hitsEl.innerHTML&&!hitsEl.contains(e.target)&&e.target!==qEl)hitsEl.innerHTML='';
+});
 
 function locate(i){dlg.close();mode='Tree';targetId=String(i);z=0;if(P[i].lead)leads=true;page(0);if(!document.querySelector('.card[data-id="'+i+'"]'))setFocus(i)}
 
