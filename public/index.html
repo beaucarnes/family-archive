@@ -96,7 +96,23 @@ nav .nav-for:hover{background:#dae6da}
 .reader-nav button{text-align:left;padding:15px 16px;border-radius:10px;font:17px/1.3 Georgia;background:#fffdf8}
 .reader-nav button.r-next{text-align:right}
 .reader-nav small{display:block;margin-bottom:4px;color:#92542e}
-@media(max-width:800px){#q,#q:focus{width:155px}.stories-grid{grid-template-columns:1fr}.reader-nav{grid-template-columns:1fr}nav .nav-for{font-size:11.5px;padding:5px 9px}}
+.lines-toggle{display:inline-flex;background:#f3efe4;border:1px solid #dfdace;border-radius:26px;padding:3px;gap:2px;margin:8px 0 18px}
+.lines-toggle button{border:0;background:transparent;padding:7px 14px;font-size:13.5px}
+.lines-toggle button.on{background:var(--ink);color:white}
+.lines-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:16px;margin-top:8px}
+.line-card{display:flex;flex-direction:column;text-align:left;padding:18px 20px;border-radius:12px;background:#fffdf8;border:1px solid #dfdace;border-top:4px solid var(--ink);box-shadow:0 3px 12px #2c241408;gap:8px;transition:transform .14s ease,box-shadow .14s ease}
+.line-card:hover{transform:translateY(-2px);box-shadow:0 10px 24px #203e3716;background:#fffdf8}
+.line-card h3{margin:0;font:21px/1.22 Georgia;color:var(--ink)}
+.line-mig{font:600 11.5px/1.45 system-ui;color:#92542e;background:#f7f1e3;border:1px solid #e7d9bc;border-radius:8px;padding:6px 10px}
+.line-card p{margin:0;font:14px/1.55 Georgia;color:#3d5048}
+.line-foot{margin-top:auto;padding-top:10px;border-top:1px solid #efeae0;display:flex;gap:12px;font:12px system-ui;color:#5a6e64}
+.line-dossier{max-width:780px}
+.line-sec{background:#fffdf8;border:1px solid #e2ddd0;border-radius:11px;padding:18px 20px;margin:14px 0}
+.line-sec h3{margin:0 0 8px;font:18px/1.25 Georgia;color:var(--ink)}
+.line-sec p{margin:0;font:15.5px/1.65 Georgia;color:#303d35}
+.line-sec.lore{border-left:4px solid #c48824;background:#fdfaf1}
+.line-sec.frontier{border-left:4px solid #bd9064;border-style:dashed;background:#fbf8f0}
+@media(max-width:800px){#q,#q:focus{width:155px}.stories-grid,.lines-grid{grid-template-columns:1fr}.reader-nav{grid-template-columns:1fr}nav .nav-for{font-size:11.5px;padding:5px 9px}}
 .lang-seg[hidden]{display:none}.lang-seg{display:inline-flex;align-items:center;gap:2px;border-radius:30px;background:#e7e8de;padding:3px}.lang-seg button{border:0;background:none;padding:5px 10px;font:600 12px system-ui;letter-spacing:.4px}.lang-seg [aria-pressed=true]{background:var(--ink);color:white}
 @media(max-width:800px){header strong{font-size:20px}nav{order:3;width:100%}button{padding:8px 10px}#stage{height:calc(100dvh - 265px)}#q{width:140px}}
 .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}.gallery button,.scan{border-radius:7px;text-align:left;padding:12px;display:block}.gallery img,.scan img{width:100%;height:165px;object-fit:contain;background:#efece3;display:block;margin-bottom:10px}.scan img{height:285px}dialog:has(.scan){width:min(630px,95vw)}.book{max-width:1110px;display:grid;grid-template-columns:29% 1fr;margin:auto;padding:7vh 3vw 10vh;gap:7%}.contents{position:sticky;top:24px;align-self:start;max-height:90vh;overflow:auto}.contents small{display:block;margin:0 10px 20px}.contents button{display:flex;width:100%;gap:10px;text-align:left;background:none;border:none;border-top:1px solid #dbdace;border-radius:0;padding:16px 10px;font:17px/1.25 Georgia}.contents i{font:12px system-ui;opacity:.7;margin-top:3px}.contents button[aria-current=true]{background:#214e43;color:white}.contents button:hover{box-shadow:inset 4px 0 #ab7046}article{max-width:645px;min-width:0}article>small{color:#94512f}article h1{letter-spacing:-.035em;margin:16px 0 30px;text-wrap:balance}article p{font:20px/1.63 Georgia;color:#303d35}article p:first-of-type:first-letter{float:left;font-size:3.4em;line-height:.85;padding:6px 7px 1px 0;color:#97603a}figure{margin:30px 0}figure button{width:100%;position:relative;border-radius:4px;background:#e7e3d8;padding:16px}figure button img{width:100%;max-height:460px;object-fit:contain;display:block}figure span{position:absolute;right:10px;bottom:10px;background:#18372f;color:white;padding:6px 11px;border-radius:25px}figcaption{font:14px/1.55 system-ui;margin-top:10px}.names,.tools{display:flex;flex-wrap:wrap;gap:6px}.names{margin:30px 0}summary{cursor:pointer;font:15px system-ui;padding:16px 0;border-top:1px solid #ccc}.next{margin-top:25px;text-align:left;font:25px/1.5 Georgia;border-radius:5px;width:100%;padding:20px}dialog:has(.sheet){width:97vw;max-width:1500px;padding:12px}.sheet{height:65dvh;overflow:auto;position:relative;background:#232822;cursor:grab;margin:10px 0}.sheet img{display:block;margin:auto}.tools{align-items:center}.scan{width:100%}#hits{max-width:95vw}.gallery button{overflow-wrap:anywhere}
@@ -1092,9 +1108,12 @@ async function boot(){
  if(urlView==='cousins')mode='Cousins';
  else if(urlView==='circle')mode='Circle';
  let urlStory=_sp.get('story');
+ let urlLine=_sp.get('line');
  let urlTab=(_sp.get('tab')||'').toLowerCase();
  let tabIdx=TAB_SLUGS.indexOf(urlTab);
- if(urlStory!==null&&urlStory!==''&&stories[+urlStory]){
+ if(urlLine&&(CFG.familyLines||[]).some(l=>l.id===urlLine)){
+  activeLineId=urlLine;dirView='lines';dirLastFocus=String(focusId);page(5);
+ }else if(urlStory!==null&&urlStory!==''&&stories[+urlStory]){
   chapter=+urlStory;storyMode='read';storyLastFocus=String(focusId);page(4);
  }else if(tabIdx>=0){
   page(tabIdx);
@@ -1142,6 +1161,7 @@ function buildShareUrl(extra={}){
  if(extra.tab&&extra.tab!=='tree')u.searchParams.set('tab',extra.tab);
  if(extra.view&&extra.view!=='tree')u.searchParams.set('view',extra.view);
  if(extra.story!==undefined&&extra.story!==null)u.searchParams.set('story',String(extra.story));
+ if(extra.line)u.searchParams.set('line',String(extra.line));
  if(extra.person)u.searchParams.set('person',String(extra.person));
  if(extra.record!==undefined&&extra.record!==null)u.searchParams.set('record',String(extra.record));
  return u.toString();
@@ -1149,6 +1169,7 @@ function buildShareUrl(extra={}){
 function currentViewParams(id=focusId){
  let p={focus:id};
  if(curPage===4){p.tab='stories';if(storyMode==='read')p.story=chapter}
+ else if(curPage===5){p.tab='people';if(dirView==='lines'&&activeLineId)p.line=activeLineId}
  else if(curPage>0){p.tab=TAB_SLUGS[curPage]}
  else if(mode==='Cousins'){p.view='cousins'}
  else if(mode==='Circle'){p.view='circle'}
@@ -1941,10 +1962,61 @@ function directoryList(){
  }).join('');
  return jump+groups
 }
+let dirView='lines',activeLineId=null,dirLastFocus=null;
+function visibleFamilyLines(){
+ let lines=CFG.familyLines||[];
+ if(!lines.length)return [];
+ let set=directLineageSet();
+ return lines.filter(l=>(l.anchorIds||[]).some(id=>set.has(String(id))));
+}
+function openLine(id){activeLineId=id;dirView='lines';page(5);syncUrl();scrollTo(0,0)}
+function setDirView(v){dirView=v;if(v!=='lines')activeLineId=null;page(5);syncUrl()}
+function familyLinesView(visLines){
+ let pt=lang==='pt',fpName=P[focusId].n;
+ if(activeLineId){
+  let ln=visLines.find(l=>l.id===activeLineId)||(CFG.familyLines||[]).find(l=>l.id===activeLineId);
+  if(!ln){activeLineId=null}
+  else{
+   let title=pickLang(ln.title),tag=pickLang(ln.tagline),origin=pickLang(ln.origin),mig=pickLang(ln.migration),ov=pickLang(ln.overview),lore=pickLang(ln.lore),front=pickLang(ln.frontier);
+   let ancSet=new Set((ln.anchorIds||[]).map(String));
+   let anchors=(ln.anchorIds||[]).map(id=>P[id]).filter(Boolean);
+   let relStories=stories.map((st,j)=>[st,j]).filter(([st])=>st.persons.some(id=>ancSet.has(String(id))));
+   return `<div class="line-dossier">
+    <div style="margin:0 0 14px"><button onclick="openLine(null)">← ${pt?`Todas as linhagens de ${fpName}`:`All family lines for ${fpName}`}</button></div>
+    <h2 style="margin:4px 0 8px">${title}</h2>
+    ${tag?`<p style="font:16px/1.55 Georgia;color:#4f645a;margin:0 0 12px">${tag}</p>`:''}
+    ${mig?`<div class="line-mig" style="margin-bottom:16px;font-size:13px">${mig}</div>`:''}
+    ${origin?`<div class="line-sec"><h3>${pt?'Origem e significado do sobrenome':'Surname origin & meaning'}</h3><p>${origin}</p></div>`:''}
+    ${ov?`<div class="line-sec"><h3>${pt?'História e migração da linhagem':'Lineage history & migration'}</h3><p>${ov}</p></div>`:''}
+    ${lore?`<div class="line-sec lore"><h3>${pt?'Tradição familiar e registros primários':'Family traditions vs. primary records'}</h3><p>${lore}</p></div>`:''}
+    ${front?`<div class="line-sec frontier"><h3>${pt?'Fronteira atual de pesquisa':'Current research frontier'}</h3><p>${front}</p></div>`:''}
+    ${anchors.length?`<div class="line-sec"><h3>${pt?'Ancestrais-chave desta linhagem':'Key ancestors in this line'} (${anchors.length})</h3><div class="rel-chips">${anchors.map(x=>relChip(x)).join('')}</div></div>`:''}
+    ${relStories.length?`<div class="line-sec"><h3>${pt?'Histórias relacionadas':'Related stories'} (${relStories.length})</h3>${relStories.map(([st,j])=>row(stTitle(st),'readChapter('+j+')',stDate(st))).join('')}</div>`:''}
+   </div>`;
+  }
+ }
+ if(!visLines.length){
+  return `<p style="color:#53665c">${pt?`Ainda não há resumos de linhagem para ${fpName}. Use “Todas as pessoas” acima para navegar por sobrenome.`:`No family line summaries are mapped for ${fpName} yet. Switch to “All People” above to browse by surname.`}</p>`;
+ }
+ return `<p style="font:14px/1.55 system-ui;color:#53665c;margin:0 0 14px">${pt?`Resumos das principais linhagens na ascendência direta de ${fpName} — origens de sobrenomes, trajetórias migratórias e tradições familiares.`:`Summaries of the major family lines in ${fpName}’s direct ancestry—surname origins, migration paths, and family traditions.`}</p>
+ <div class="lines-grid">${visLines.map(ln=>{
+  let ancSet=new Set((ln.anchorIds||[]).map(String));
+  let ancCount=(ln.anchorIds||[]).filter(id=>P[id]).length;
+  let stCount=stories.filter(st=>st.persons.some(id=>ancSet.has(String(id)))).length;
+  return `<button class="line-card" onclick="openLine('${ln.id}')"><h3>${pickLang(ln.title)}</h3>${ln.migration?`<div class="line-mig">${pickLang(ln.migration)}</div>`:''}<p>${pickLang(ln.tagline)||pickLang(ln.origin)}</p><div class="line-foot"><span>${ancCount} ${ancCount===1?(pt?'ancestral-chave':'key ancestor'):(pt?'ancestrais-chave':'key ancestors')}</span>${stCount?`<span>${stCount} ${stCount===1?(pt?'história':'story'):(pt?'histórias':'stories')}</span>`:''}</div></button>`;
+ }).join('')}</div>`;
+}
 function directory(){
+ let pt=lang==='pt';
+ if(dirLastFocus!==String(focusId)){activeLineId=null;dirLastFocus=String(focusId)}
+ let visLines=visibleFamilyLines();
+ let hasLines=(CFG.familyLines||[]).length>0;
+ if(!visLines.length&&!activeLineId&&dirView==='lines'&&hasLines)dirView='people';
+ let toggle=hasLines?`<div class="lines-toggle"><button class="${dirView==='lines'?'on':''}" onclick="setDirView('lines')">${pt?'Linhagens':'Family Lines'}${visLines.length?` (${visLines.length})`:''}</button><button class="${dirView==='people'?'on':''}" onclick="setDirView('people')">${pt?'Todas as pessoas':'All People'}</button></div>`:'';
+ if(hasLines&&dirView==='lines')return toggle+familyLinesView(visLines);
  let set=focusLineageSet(),focCount=all.filter(x=>set.has(String(x.i))).length;
  let scope=dirAll?`${fmt(T().showingAll,{a:all.length})} · <button style="padding:3px 9px;font-size:12px" onclick="dirAll=false;page(5)">${fmt(T().filterTo,{n:P[focusId].n})}</button>`:`${fmt(T().showingOfFor,{a:focCount,b:all.length,n:P[focusId].n})} · <button style="padding:3px 9px;font-size:12px" onclick="dirAll=true;page(5)">${T().showAll}</button>`;
- return `<div class="dir-bar"><input type="search" id="dirFilter" placeholder="${T().filterDirPh}" aria-label="${T().filterDirPh}" oninput="dirQ=this.value;$('#dirList').innerHTML=directoryList()"><button class="${dirNotable?'on':''}" onclick="dirNotable=!dirNotable;page(5)">${T().notableOnly}</button></div><p style="font:13px system-ui;color:#53665c">${scope}</p><div id="dirList">${directoryList()}</div>`
+ return toggle+`<div class="dir-bar"><input type="search" id="dirFilter" placeholder="${T().filterDirPh}" aria-label="${T().filterDirPh}" oninput="dirQ=this.value;$('#dirList').innerHTML=directoryList()"><button class="${dirNotable?'on':''}" onclick="dirNotable=!dirNotable;page(5)">${T().notableOnly}</button></div><p style="font:13px system-ui;color:#53665c">${scope}</p><div id="dirList">${directoryList()}</div>`
 }
 
 function factsPage(){
@@ -2118,7 +2190,7 @@ function page(i){
  }
  main.innerHTML='<section class="'+(i==4?'story':'')+'">'+h+'</section>';
  if(i==1)$('#filter').value=term;
- if(i==5)$('#dirFilter').value=dirQ;
+ if(i==5&&$('#dirFilter'))$('#dirFilter').value=dirQ;
  scrollTo(0,0);
 }
 
