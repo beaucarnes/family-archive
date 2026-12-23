@@ -1,0 +1,7 @@
+# Never commit credentials or personal family data
+.env
+.family_credentials.local.json
+public/families/
+*.sqlite
+__pycache__/
+.DS_Store
