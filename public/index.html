@@ -614,8 +614,6 @@ function detectLang(){
  let q=new URLSearchParams(location.search).get('lang');
  if(q&&codes.includes(q))return q;
  try{let s=localStorage.getItem('fam_lang_'+CFG.slug);if(s&&codes.includes(s))return s}catch(e){}
- let nav=(navigator.language||'').toLowerCase().slice(0,2);
- if(codes.includes(nav))return nav;
  return def;
 }
 
