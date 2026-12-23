@@ -1,6 +1,42 @@
 <!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>Family Archive</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f8f6ef;color:#203e37;font:16px Georgia;--ink:#20483e;--gold:#92542e}header,footer,aside{display:flex;align-items:center;gap:10px;padding:14px 3vw;flex-wrap:wrap}header{border-bottom:1px solid #deded2;background:#fffcf6}header strong{font:italic 25px Georgia;margin-right:auto}button,input,select,a{font:14px system-ui;color:inherit;border:1px solid #d4d8cd;background:#fffdf7;border-radius:26px;padding:9px 15px;cursor:pointer}button:hover,a:hover{background:#e3ecdf}button.on{background:var(--ink);color:white}small,aside,footer,label{font:13px system-ui;color:#53665c}small{letter-spacing:1.4px;text-transform:uppercase;font-size:11px}nav{display:flex;overflow:auto;gap:4px}nav button{border:0}h1,h2,h3{font-weight:400;margin:12px 0}h1{font-size:clamp(32px,4vw,56px)}h2{font-size:30px}p{line-height:1.6}section{max-width:930px;padding:5vh 22px;margin:auto}#stage{height:calc(100dvh - 185px);min-height:420px;overflow:auto;background:radial-gradient(ellipse at 20% 10%,#dceae090,transparent 60%),radial-gradient(ellipse at 85% 90%,#efdcc285,transparent 70%);cursor:grab}#paper{position:relative}#paper svg{position:absolute;inset:0}.card{position:absolute;width:192px;height:74px;border-radius:9px;text-align:left;padding:7px 10px;box-shadow:0 3px 10px #483b1d0a;border-left:4px solid #54836c;font:16.5px Georgia;line-height:1.05}.card span{display:block;font:11px system-ui;margin-top:4px;opacity:.83}.lead{color:var(--gold);border-color:#bd9064;border-style:dashed}.root{background:var(--ink);color:white}.root:hover{background:#356455}aside b{margin-right:auto}footer{justify-content:center}.row{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid #dbdace;padding:16px 0;border-radius:0;background:transparent;font:21px Georgia}.row em{display:inline-block;min-width:80px;color:#997048}.row span{display:block;font:13px system-ui;margin-top:5px}dialog{width:min(595px,96vw);padding:25px;border:none;border-radius:14px;background:#fffdf6;color:inherit}dialog::backdrop{background:#102e2866}dialog>button{float:right}#dlgBack{float:left;margin-right:8px}#body{clear:both}a{display:inline-block;margin:8px 0;text-decoration:none}.story{max-width:660px;font-size:20px}.story h2{margin-top:42px}.pin{cursor:pointer}.pin:hover{stroke:#222;stroke-width:4}#q{width:170px}#hits{position:absolute;z-index:3;background:#fffdf7;box-shadow:0 8px 30px #0002;max-height:50vh;overflow:auto;width:300px;right:2vw;padding:0 15px}
+
+.cousin-wrap{max-width:980px;width:100%;padding:26px 22px 48px;margin:0 auto}
+.c-kicker{font:600 11px system-ui;letter-spacing:1.4px;text-transform:uppercase;color:#92542e}
+.c-hero h1{margin:6px 0 8px;font-size:clamp(28px,3.6vw,44px)}
+.c-sub{margin:0 0 14px;font:14.5px/1.55 system-ui;color:#4f645a;max-width:740px}
+.c-sibs{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:10px 0 16px;padding:9px 13px;background:#f1eee3;border:1px solid #dfdace;border-radius:10px;font:13px system-ui;color:#4f645a}
+.c-toolbar{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:14px 0 22px}
+.c-toolbar input{margin-left:auto;min-width:190px;padding:7px 13px;font-size:13px}
+.c-tier{margin:26px 0}
+.c-tier-hd{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;border-bottom:1px solid #dad7ca;padding-bottom:8px;margin-bottom:14px}
+.c-tier-hd h2{margin:0;font-size:25px;color:var(--ink)}
+.c-tier-hd span{font:13px system-ui;color:#5a6e64}
+.c-group{background:#fffdf8;border:1px solid #e0dcd0;border-left:4px solid #154d40;border-radius:11px;padding:14px 16px;margin:12px 0;box-shadow:0 2px 8px #483b1d08}
+.c-group.maternal{border-left-color:#9b6b3e}
+.c-group-hd{display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding-bottom:10px;margin-bottom:10px;border-bottom:1px dashed #e5e1d5}
+.c-group-tag{font:600 11px system-ui;letter-spacing:.9px;text-transform:uppercase;color:#6c5c49;margin-right:2px}
+.c-via{margin-left:auto;font:12px system-ui;color:#5a6e64}
+.c-subgrp{margin:10px 0;padding:10px 12px;background:#f8f5ec;border:1px solid #eae5d8;border-radius:8px}
+.c-subgrp-hd{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:8px;font:600 12px system-ui;color:#53665c}
+.c-row{display:grid;grid-template-columns:minmax(185px,255px) 22px minmax(0,1fr);align-items:start;gap:8px;padding:8px 0;border-top:1px solid #efeae0}
+.c-row:first-of-type{border-top:0;padding-top:2px}
+.c-bridge{display:flex;align-items:center;gap:5px;flex-wrap:wrap;font:12.5px system-ui;color:#5a6b62}
+.c-arr{color:#92542e;font:600 16px/30px system-ui;text-align:center;user-select:none}
+.c-cousins{display:flex;flex-wrap:wrap;gap:8px}
+.c-card-wrap{display:inline-flex;align-items:stretch;border-radius:10px;background:#f3f8f4;border:1px solid #c8d8cc;overflow:hidden}
+.c-group.maternal .c-card-wrap{background:#fbf6ee;border-color:#e3d2bc}
+.c-card{display:inline-flex;align-items:center;gap:8px;padding:7px 11px;border:0;border-radius:0;background:transparent;text-align:left;font:15px/1.2 Georgia;color:#1b3b32}
+.c-card:hover{background:#dfece2}
+.c-group.maternal .c-card:hover{background:#f2e5d0}
+.c-card.lead{color:var(--gold)}
+.c-card small{display:block;font:11px system-ui;color:#586c62;letter-spacing:0;text-transform:none;margin-top:2px}
+.c-foc{border:0;border-left:1px solid #d4dfd6;border-radius:0;background:transparent;padding:0 8px;font:12px system-ui;color:#5b7267;title:'Focus'}
+.c-group.maternal .c-foc{border-left-color:#e6d6c2}
+.c-foc:hover{background:var(--ink);color:white}
+.c-empty{padding:22px;background:#f4f1e6;border:1px dashed #d5cfc0;border-radius:10px;font:14.5px/1.55 system-ui;color:#4f645a;margin:12px 0}
+@media(max-width:680px){.c-row{grid-template-columns:1fr;gap:6px}.c-arr{display:none}.c-toolbar input{margin-left:0;width:100%}.c-via{margin-left:0;width:100%}}
 .lang-seg[hidden]{display:none}.lang-seg{display:inline-flex;align-items:center;gap:2px;border-radius:30px;background:#e7e8de;padding:3px}.lang-seg button{border:0;background:none;padding:5px 10px;font:600 12px system-ui;letter-spacing:.4px}.lang-seg [aria-pressed=true]{background:var(--ink);color:white}
 @media(max-width:800px){header strong{font-size:20px}nav{order:3;width:100%}button{padding:8px 10px}#stage{height:calc(100dvh - 265px)}#q{width:140px}}
 .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}.gallery button,.scan{border-radius:7px;text-align:left;padding:12px;display:block}.gallery img,.scan img{width:100%;height:165px;object-fit:contain;background:#efece3;display:block;margin-bottom:10px}.scan img{height:285px}dialog:has(.scan){width:min(630px,95vw)}.book{max-width:1110px;display:grid;grid-template-columns:29% 1fr;margin:auto;padding:7vh 3vw 10vh;gap:7%}.contents{position:sticky;top:24px;align-self:start;max-height:90vh;overflow:auto}.contents small{display:block;margin:0 10px 20px}.contents button{display:flex;width:100%;gap:10px;text-align:left;background:none;border:none;border-top:1px solid #dbdace;border-radius:0;padding:16px 10px;font:17px/1.25 Georgia}.contents i{font:12px system-ui;opacity:.7;margin-top:3px}.contents button[aria-current=true]{background:#214e43;color:white}.contents button:hover{box-shadow:inset 4px 0 #ab7046}article{max-width:645px;min-width:0}article>small{color:#94512f}article h1{letter-spacing:-.035em;margin:16px 0 30px;text-wrap:balance}article p{font:20px/1.63 Georgia;color:#303d35}article p:first-of-type:first-letter{float:left;font-size:3.4em;line-height:.85;padding:6px 7px 1px 0;color:#97603a}figure{margin:30px 0}figure button{width:100%;position:relative;border-radius:4px;background:#e7e3d8;padding:16px}figure button img{width:100%;max-height:460px;object-fit:contain;display:block}figure span{position:absolute;right:10px;bottom:10px;background:#18372f;color:white;padding:6px 11px;border-radius:25px}figcaption{font:14px/1.55 system-ui;margin-top:10px}.names,.tools{display:flex;flex-wrap:wrap;gap:6px}.names{margin:30px 0}summary{cursor:pointer;font:15px system-ui;padding:16px 0;border-top:1px solid #ccc}.next{margin-top:25px;text-align:left;font:25px/1.5 Georgia;border-radius:5px;width:100%;padding:20px}dialog:has(.sheet){width:97vw;max-width:1500px;padding:12px}.sheet{height:65dvh;overflow:auto;position:relative;background:#232822;cursor:grab;margin:10px 0}.sheet img{display:block;margin:auto}.tools{align-items:center}.scan{width:100%}#hits{max-width:95vw}.gallery button{overflow-wrap:anywhere}
@@ -340,11 +376,12 @@ const I18N={
   circle:'Circle',
   ancestors:'Ancestors',
   descendants:'Descendants',
-  steps:'Steps',
+  steps:'Generations',
   all:'All',
   photos:'Photos',
   fit:'Fit',
-  tip:'Tip: Focus on any person to expand their family tree',
+  tip:'Tip: Focus on any person to expand their tree',
+  tipGen:'Tip: Increase Generations (or choose All) to see deeper ancestors',
   notableAncestors:'Notable ancestors',
   probable:'Probable (unconfirmed)',
   peopleShown:'people shown',
@@ -393,6 +430,7 @@ const I18N={
   noDirMatches:'No people match that filter.',
   otherSurname:'Other',
   calendarBtn:'Family Calendar (by month)',
+  cousins:'Cousin View',
   us:'United States',
   brazil:'Brazil',
   world:'Transatlantic & World',
@@ -481,7 +519,8 @@ const I18N={
   all:'Todas',
   photos:'Fotos',
   fit:'Ajustar',
-  tip:'Dica: Clique com Cmd/Ctrl em qualquer pessoa para focar a árvore nela',
+  tip:'Dica: Selecione ou clique com Cmd/Ctrl em alguém para focar sua árvore',
+  tipGen:'Dica: Aumente Gerações (ou escolha Todas) para ver ancestrais mais antigos',
   notableAncestors:'Ancestrais em destaque',
   probable:'Conexão provável (a confirmar)',
   peopleShown:'pessoas exibidas',
@@ -530,6 +569,7 @@ const I18N={
   noDirMatches:'Nenhuma pessoa corresponde a esse filtro.',
   otherSurname:'Outros',
   calendarBtn:'Calendário da família (por mês)',
+  cousins:'Primos',
   us:'Estados Unidos',
   brazil:'Brasil',
   world:'Transatlântico e Mundo',
@@ -825,8 +865,18 @@ const nReason=id=>notableReason[String(id)]?pickLang(notableReason[String(id)]):
 const $=s=>document.querySelector(s),main=$('main'),dlg=$('dialog');
 let leads=true,showPhotos=true,curPage=0,z=0,focusId='1';
 const star=id=>notable.has(String(id))?`<i class="star" title="${nReason(id).replace(/"/g,'&quot;')}" aria-label="${T().notableAncestors}">★</i>`:``;
-let tipState='show';
-setTimeout(()=>{tipState='fade';let t=$('#tip');if(t)t.classList.add('fade');setTimeout(()=>{tipState='done';let t2=$('#tip');if(t2)t2.remove()},2600)},10000);
+let tipFocus='show',tipGen='show';
+function dismissTip(kind){
+ if(kind==='focus'&&tipFocus==='show'){tipFocus='fade';setTimeout(()=>{tipFocus='done';let el=$('#tipFocus');if(el)el.remove()},2500)}
+ if(kind==='gen'&&tipGen==='show'){tipGen='fade';setTimeout(()=>{tipGen='done';let el=$('#tipGen');if(el)el.remove()},2500)}
+}
+function syncTipFades(){
+ requestAnimationFrame(()=>{requestAnimationFrame(()=>{
+  if(tipFocus==='fade'){let el=$('#tipFocus');if(el)el.classList.add('fade')}
+  if(tipGen==='fade'){let el=$('#tipGen');if(el)el.classList.add('fade')}
+ })});
+}
+function changeGenerations(v){maxSteps=+v;targetId=focusId;z=0;dismissTip('gen');tree();syncTipFades()}
 let artifactPersonId=null;
 function openPersonArtifacts(id){dlg.close();artifactPersonId=String(id);allArtifacts=false;indexView=false;term='';page(1)}
 function shareUrl(id){
@@ -992,7 +1042,7 @@ $('#q').oninput=e=>{
 
 function locate(i){dlg.close();mode='Tree';targetId=String(i);z=0;if(P[i].lead)leads=true;page(0);if(!document.querySelector('.card[data-id="'+i+'"]'))setFocus(i)}
 
-let mode='Tree',direction='Ancestors',targetId='1',maxSteps=0;
+let mode='Tree',direction='Ancestors',targetId='1',maxSteps=4;
 function lineage(i){
  let key=String(i);if(LIN_CACHE.has(key))return LIN_CACHE.get(key);
  let q=[[key,0]],m=new Map;
@@ -1028,14 +1078,16 @@ function _relationship(f,k){
   if(n===1)return isHalfSibling(f,k)?(R.halfSibling||R.sibling):R.sibling;
   if(d===1)return u===2?R.auntUncle:(u===3?'Tio-avô / Tia-avó':'Tio / Tia-bisavô');
   if(u===1)return d===2?R.nieceNephew:'Sobrinho(a)-neto(a)';
-  return R.cousin;
+  let degP=Math.min(u,d)-1,remP=Math.abs(u-d);
+  return !remP?`Primo(a) de ${degP}º grau`:`Primo(a) (${degP}º grau, +${remP} ger.)`;
  }
  let great=m=>m<1?'':m===1?'Great-':m+'× great-';
  if(!u||!d){let term=u?'parent':'child';return n===1?(u?R.parent:R.child):n===2?'Grand'+term:great(n-2)+'grand'+term}
  if(n===1)return isHalfSibling(f,k)?(R.halfSibling||R.sibling):R.sibling;
  if(d===1)return u===2?R.auntUncle:great(u-2)+'aunt or uncle';
  if(u===1)return d===2?R.nieceNephew:great(d-2)+'niece or nephew';
- return R.cousin;
+ let deg=Math.min(u,d)-1,rem=Math.abs(u-d),ord=deg===1?'1st':deg===2?'2nd':deg===3?'3rd':deg+'th';
+ return ord+' cousin'+(!rem?'':rem===1?' once removed':rem===2?' twice removed':' '+rem+'× removed');
 }
 
 const historyIds=[];
@@ -1060,20 +1112,167 @@ function focusBar(){
 }
 
 function setFocus(i,back=false){
- if(!back&&i!=focusId)historyIds.push(String(focusId));
+ if(String(i)!==String(focusId)){if(!back)historyIds.push(String(focusId));dismissTip('focus')}
  $('#hits').innerHTML='';$('#q').value='';term='';artifactPersonId=null;
  dlg.close();focusId=targetId=String(i);if(P[i].lead)leads=true;syncUrl(focusId);
  direction=parents(i).some(x=>leads||!x.lead)?'Ancestors':children(i).length?'Descendants':'Ancestors';
- z=0;page(curPage)
+ z=0;page(curPage);syncTipFades()
 }
 function switchView(m){mode=m;targetId=focusId;z=0;tree()}
+let cousinFilter='12',cousinPlus3=false,cousinQ='';
 function bar(){
- return `<aside class="controls"><div class="seg"><button aria-pressed="${mode==='Tree'}" onclick="switchView('Tree')">${T().tree}</button><button aria-pressed="${mode==='Circle'}" onclick="switchView('Circle')">${T().circle}</button></div>
+ const isC=mode==='Cousins';
+ return `<aside class="controls"><div class="seg"><button aria-pressed="${mode==='Tree'}" onclick="switchView('Tree')">${T().tree}</button><button aria-pressed="${mode==='Circle'}" onclick="switchView('Circle')">${T().circle}</button><button aria-pressed="${isC}" onclick="switchView('Cousins')">${T().cousins||'Cousin View'}</button></div>
  ${mode==='Circle'?`<select aria-label="Direction" onchange="direction=this.value;z=0;tree()"><option value="Ancestors"${direction==='Ancestors'?' selected':''}>${T().ancestors}</option><option value="Descendants"${direction==='Descendants'?' selected':''}>${T().descendants}</option></select>`:''}
- <label>${T().steps} <select aria-label="${T().steps}" onchange="maxSteps=+this.value;targetId=focusId;z=0;tree()"><option value="0"${maxSteps===0?' selected':''}>${T().all}</option>${[1,2,3,4,5,6,8,10].map(n=>`<option value="${n}"${maxSteps===n?' selected':''}>${n}</option>`).join('')}</select></label>
+ ${isC?'':`<label>${T().steps} <select aria-label="${T().steps}" onchange="changeGenerations(this.value)">${[1,2,3,4,5,6,8,10].map(n=>`<option value="${n}"${maxSteps===n?' selected':''}>${n}</option>`).join('')}<option value="0"${maxSteps===0?' selected':''}>${T().all}</option></select></label>`}
  <label><input type=checkbox id="photoToggle" ${showPhotos?'checked':''} onchange="showPhotos=this.checked;page(curPage)"> ${T().photos}</label>
- ${tipState!=='done'?`<span id="tip" class="tip${tipState==='fade'?' fade':''}">${T().tip}</span>`:''}
- <div class="zbar"><button aria-label="Zoom out" onclick="zoom(.82)">−</button><button aria-label="Zoom in" onclick="zoom(1.22)">+</button><button onclick="zoom(0)">${T().fit}</button></div></aside>`
+ ${!isC&&tipFocus!=='done'?`<span id="tipFocus" class="tip">${T().tip}</span>`:''}
+ ${!isC&&tipGen!=='done'?`<span id="tipGen" class="tip">${T().tipGen||''}</span>`:''}
+ ${isC?'':`<div class="zbar"><button aria-label="Zoom out" onclick="zoom(.82)">−</button><button aria-label="Zoom in" onclick="zoom(1.22)">+</button><button onclick="zoom(0)">${T().fit}</button></div>`}</aside>`
+}
+
+function cousinCard(x){
+ let meta=[x.d,pPlace(x)].filter(Boolean).join(' · ');
+ let pt=lang==='pt';
+ return `<span class="c-card-wrap"><button class="c-card${x.lead?' lead':''}" onclick="show('${x.i}')">${av(x.i)}${x.n}${star(x.i)}${meta?`<small>${meta}</small>`:''}</button><button class="c-foc" title="${pt?'Focar nesta pessoa':'Focus on '+x.n}" aria-label="${pt?'Focar':'Focus'}" onclick="setFocus('${x.i}')">◎</button></span>`;
+}
+
+function computeCousinData(f){
+ const dOf=v=>Array.isArray(v)?v[0]:v;
+ const fAnc=lineage(f);
+ const desc=new Set([f]),dq=[f];
+ for(let i=0;i<dq.length;i++)for(let c of children(dq[i]))if(!desc.has(c.i)){desc.add(c.i);dq.push(c.i)}
+ const byDeg={1:[],2:[],3:[]};
+ for(let x of all){
+  if(desc.has(x.i)||fAnc.has(x.i))continue;
+  let bAnc=lineage(x.i),best=1e9,bu=0,bd=0;
+  for(let [aid,uv] of fAnc){
+   let dv=bAnc.get(aid);if(dv===undefined)continue;
+   let u=dOf(uv),d=dOf(dv);
+   if(u+d<best||(u+d===best&&Math.max(u,d)<Math.max(bu,bd))){best=u+d;bu=u;bd=d}
+  }
+  if(bu>=2&&bu<=4&&bu===bd)byDeg[bu-1].push(x);
+ }
+ function chainsUp(start,steps){
+  let res=[[start]];
+  for(let s=0;s<steps;s++){
+   let nxt=[];
+   for(let ch of res)for(let p of parents(ch[ch.length-1]))nxt.push([...ch,p.i]);
+   res=nxt;
+  }
+  return res;
+ }
+ const fPars=parents(f).map(x=>x.i);
+ function groupDegree(deg){
+  let depth=deg+1,list=byDeg[deg],fChains=chainsUp(f,depth),groups=new Map;
+  for(let c of list){
+   let cChains=chainsUp(c.i,depth),bestPair=null;
+   for(let fc of fChains){
+    for(let cc of cChains){
+     if(fc[depth]===cc[depth]&&fc[depth-1]!==cc[depth-1]){bestPair=[fc,cc];break}
+    }
+    if(bestPair)break;
+   }
+   if(!bestPair)continue;
+   let [fc,cc]=bestPair;
+   let fBelow=fc[depth-1],cBelow=cc[depth-1];
+   let shared=parents(fBelow).filter(p=>parents(cBelow).some(q=>q.i===p.i));
+   if(!shared.length)shared=[P[fc[depth]]].filter(Boolean);
+   let gKey=shared.map(x=>x.i).sort().join('|');
+   let isMat=fPars.length>1&&fc[1]===fPars[1];
+   if(!groups.has(gKey))groups.set(gKey,{key:gKey,shared,fBelow:P[fBelow],fSide:P[fc[1]],isMat,sub:new Map});
+   let grp=groups.get(gKey);
+   let subKey=cBelow;
+   if(!grp.sub.has(subKey))grp.sub.set(subKey,{head:P[cBelow],rows:new Map});
+   let sg=grp.sub.get(subKey);
+   let rowKey=cc[1];
+   let midChain=cc.slice(1,depth-1).reverse().map(id=>P[id]).filter(Boolean);
+   if(!sg.rows.has(rowKey))sg.rows.set(rowKey,{parent:P[cc[1]],midChain,items:[]});
+   sg.rows.get(rowKey).items.push(c);
+  }
+  for(let g of groups.values())for(let sg of g.sub.values())for(let r of sg.rows.values())r.items.sort((a,b)=>a.n.localeCompare(b.n));
+  return [...groups.values()];
+ }
+ return {counts:{1:byDeg[1].length,2:byDeg[2].length,3:byDeg[3].length},groups:{1:groupDegree(1),2:groupDegree(2),3:groupDegree(3)}};
+}
+
+function renderCousinTier(deg,groups,fp){
+ const pt=lang==='pt',q=cousinQ.trim().toLowerCase();
+ const titles=pt
+  ?{1:['Primos de 1º grau','Compartilham os mesmos avós (filhos dos tios e tias)'],2:['Primos de 2º grau','Compartilham os mesmos bisavós (netos dos irmãos dos avós)'],3:['Primos de 3º grau','Compartilham os mesmos trisavós (bisnetos dos irmãos dos bisavós)']}
+  :{1:['1st Cousins',`Share grandparents with ${fp.n} (children of aunts & uncles)`],2:['2nd Cousins',`Share great-grandparents with ${fp.n} (grandchildren of grandparents’ siblings)`],3:['3rd Cousins',`Share 2× great-grandparents with ${fp.n} (great-grandchildren of great-grandparents’ siblings)`]};
+ const sharedLbl=pt
+  ?{1:'Avós em comum',2:'Bisavós em comum',3:'Trisavós em comum'}
+  :{1:'Shared grandparents',2:'Shared great-grandparents',3:'Shared 2× great-grandparents'};
+ let cardsHtml='',shown=0;
+ for(let g of groups){
+  let subHtml='';
+  if(deg===1){
+   let rowsHtml='';
+   for(let sg of g.sub.values()){
+    for(let r of sg.rows.values()){
+     let vis=q?r.items.filter(x=>(x.n+' '+pPlace(x)+' '+(r.parent?.n||'')).toLowerCase().includes(q)):r.items;
+     if(!vis.length)continue;
+     shown+=vis.length;
+     let coPars=[];
+     for(let c of vis)for(let p of parents(c.i))if(p.i!==r.parent.i&&!coPars.some(z=>z.i===p.i))coPars.push(p);
+     let bridge=relChip(r.parent)+(coPars.length===1?` <span>&amp;</span> ${relChip(coPars[0])}`:'');
+     rowsHtml+=`<div class="c-row"><div class="c-bridge">${bridge}</div><div class="c-arr">→</div><div class="c-cousins">${vis.map(cousinCard).join('')}</div></div>`;
+    }
+   }
+   if(!rowsHtml)continue;
+   subHtml=rowsHtml;
+  }else{
+   let sgsHtml='';
+   for(let sg of g.sub.values()){
+    let rowsHtml='';
+    for(let r of sg.rows.values()){
+     let vis=q?r.items.filter(x=>(x.n+' '+pPlace(x)+' '+(r.parent?.n||'')+' '+(sg.head?.n||'')).toLowerCase().includes(q)):r.items;
+     if(!vis.length)continue;
+     shown+=vis.length;
+     let chainPills=deg===3&&r.midChain.length>1?r.midChain.map(m=>relChip(m)).join(' <span>→</span> '):relChip(r.parent);
+     rowsHtml+=`<div class="c-row"><div class="c-bridge">${chainPills}</div><div class="c-arr">→</div><div class="c-cousins">${vis.map(cousinCard).join('')}</div></div>`;
+    }
+    if(!rowsHtml)continue;
+    let sibNote=g.fBelow?(pt?`irmão/irmã de ${g.fBelow.n}`:`sibling of ${g.fBelow.n}`):'';
+    sgsHtml+=`<div class="c-subgrp"><div class="c-subgrp-hd">${relChip(sg.head)}${sibNote?`<span>· ${sibNote}</span>`:''}</div>${rowsHtml}</div>`;
+   }
+   if(!sgsHtml)continue;
+   subHtml=sgsHtml;
+  }
+  let viaTxt=g.fBelow?(deg===1?(pt?`via ${g.fBelow.n}`:`via ${g.fBelow.n}`):(pt?`pais de ${g.fBelow.n}`:`parents of ${g.fBelow.n}`)):'';
+  cardsHtml+=`<div class="c-group${g.isMat?' maternal':''}"><div class="c-group-hd"><span class="c-group-tag">${sharedLbl[deg]}</span>${g.shared.map(s=>relChip(s)).join('<span>&amp;</span>')}${viaTxt?`<span class="c-via">${viaTxt}</span>`:''}</div>${subHtml}</div>`;
+ }
+ if(!cardsHtml)return '';
+ return `<div class="c-tier"><div class="c-tier-hd"><h2>${titles[deg][0]} (${shown})</h2><span>${titles[deg][1]}</span></div>${cardsHtml}</div>`;
+}
+
+function cousinBodyHtml(data,fp){
+ const pt=lang==='pt';
+ let tiers=[];
+ if(cousinFilter==='12'||cousinFilter==='1')tiers.push(renderCousinTier(1,data.groups[1],fp));
+ if(cousinFilter==='12'||cousinFilter==='2')tiers.push(renderCousinTier(2,data.groups[2],fp));
+ if(cousinPlus3||cousinFilter==='3')tiers.push(renderCousinTier(3,data.groups[3],fp));
+ let html=tiers.filter(Boolean).join('');
+ if(!html){
+  let msg=cousinQ?(pt?'Nenhum primo corresponde a esse filtro.':'No cousins match that search filter.'):(pt?`Ainda não há primos registrados neste grau para ${fp.n}. Experimente ativar “+ 3º grau” ou focar em outra geração.`:`No cousins recorded in this tier for ${fp.n} yet. Try toggling “+ 3rd Cousins” above or focusing on another person.`);
+  return `<div class="c-empty">${msg}</div>`;
+ }
+ return html;
+}
+
+function cousinView(){
+ const f=String(focusId),fp=P[f],pt=lang==='pt';
+ const data=computeCousinData(f);
+ const sibs=siblingsOf(f);
+ const c1=data.counts[1],c2=data.counts[2],c3=data.counts[3];
+ const branchCnt=data.groups[1].length+data.groups[2].length+(cousinPlus3?data.groups[3].length:0);
+ const sibHtml=sibs.length?`<div class="c-sibs"><strong>${pt?`Irmãos de ${fp.n}:`:`${fp.n}’s siblings:`}</strong> ${sibs.map(s=>relChip(s)).join('')}</div>`:'';
+ const stats=`<div class="fact-stats"><div class="fact-stat"><b>${c1}</b><small>${pt?'Primos de 1º grau':'1st Cousins'}</small></div><div class="fact-stat"><b>${c2}</b><small>${pt?'Primos de 2º grau':'2nd Cousins'}</small></div><div class="fact-stat"><b>${c3}</b><small>${pt?'Primos de 3º grau':'3rd Cousins'}</small></div><div class="fact-stat"><b>${branchCnt}</b><small>${pt?'Ramos familiares':'Shared branches'}</small></div></div>`;
+ const toolbar=`<div class="c-toolbar"><button class="${cousinFilter==='12'?'on':''}" onclick="cousinFilter='12';cousinView()">${pt?`1º e 2º grau (${c1+c2})`:`1st & 2nd (${c1+c2})`}</button><button class="${cousinFilter==='1'?'on':''}" onclick="cousinFilter='1';cousinView()">${pt?`1º grau (${c1})`:`1st Only (${c1})`}</button><button class="${cousinFilter==='2'?'on':''}" onclick="cousinFilter='2';cousinView()">${pt?`2º grau (${c2})`:`2nd Only (${c2})`}</button>${c3?`<button class="${cousinPlus3||cousinFilter==='3'?'on':''}" onclick="if(cousinFilter==='3'){cousinFilter='12';cousinPlus3=false}else{cousinPlus3=!cousinPlus3};cousinView()">${pt?`+ 3º grau (${c3})`:`+ 3rd Cousins (${c3})`}</button>`:''}<input type="search" id="cousinSearch" value="${cousinQ.replace(/"/g,'&quot;')}" placeholder="${pt?'Filtrar primos…':'Filter cousins…'}" aria-label="Filter cousins"></div>`;
+ main.innerHTML=bar()+`<div class="cousin-wrap"><div class="c-hero"><span class="c-kicker">${pt?'Mapa de primos':'Cousin Explorer'}</span><h1>${pt?`Primos · ${fp.n}`:`Cousin View · ${fp.n}`}</h1><p class="c-sub">${pt?'Agrupados pelos avós e bisavós em comum, mostrando exatamente por qual tio, tia ou ramo cada primo se conecta. Clique em ◎ para mudar o foco para qualquer primo.':'Grouped by shared grandparents and great-grandparents so you can immediately see which aunt, uncle, or family branch connects every cousin. Click ◎ on any cousin to pivot the view onto them.'}</p></div>${sibHtml}${stats}${toolbar}<div id="cousinResults">${cousinBodyHtml(data,fp)}</div></div><footer><button class="key-star" onclick="openNotable()"><i class="star" style="margin:0">★</i> ${T().notableAncestors}</button> <span class="key-lead">${T().probable}</span> · <button class="suggest-link" onclick="openSuggest()">${T().addOrModify}</button></footer>`;
+ const inp=$('#cousinSearch');
+ if(inp)inp.oninput=e=>{cousinQ=e.target.value;$('#cousinResults').innerHTML=cousinBodyHtml(data,fp)};
 }
 
 function renderTree(pos,w,h,lines,cards,note=''){
@@ -1140,6 +1339,7 @@ function circle(){
 }
 
 function tree(){
+ if(mode==='Cousins')return cousinView();
  if(mode==='Circle')return circle();
  const f=String(focusId),vis=x=>leads||!x.lead,colW=254,rowH=94;
  const vParents=k=>parents(k).filter(vis),vChildren=k=>children(k).filter(vis);
