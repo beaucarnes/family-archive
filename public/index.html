@@ -1085,9 +1085,26 @@ async function boot(){
  }
  if(!P[focusId]&&all.length)focusId=all[0].i;
  buildSearchIndex();
- let urlFocus=new URLSearchParams(location.search).get('focus')||(location.hash.startsWith('#focus=')?decodeURIComponent(location.hash.slice(7)):'');
+ let _sp=new URLSearchParams(location.search);
+ let urlFocus=_sp.get('focus')||(location.hash.startsWith('#focus=')?decodeURIComponent(location.hash.slice(7)):'');
  if(urlFocus&&P[urlFocus]){focusId=targetId=urlFocus;if(P[urlFocus].lead)leads=true}
- page(0)
+ let urlView=(_sp.get('view')||'').toLowerCase();
+ if(urlView==='cousins')mode='Cousins';
+ else if(urlView==='circle')mode='Circle';
+ let urlStory=_sp.get('story');
+ let urlTab=(_sp.get('tab')||'').toLowerCase();
+ let tabIdx=TAB_SLUGS.indexOf(urlTab);
+ if(urlStory!==null&&urlStory!==''&&stories[+urlStory]){
+  chapter=+urlStory;storyMode='read';storyLastFocus=String(focusId);page(4);
+ }else if(tabIdx>=0){
+  page(tabIdx);
+ }else{
+  page(0);
+ }
+ let urlPerson=_sp.get('person');
+ let urlRecord=_sp.get('record');
+ if(urlPerson&&P[urlPerson])show(urlPerson);
+ else if(urlRecord!==null&&urlRecord!==''&&S[+urlRecord])record(+urlRecord);
 }
 
 const pPlace=x=>pickLang(x.lMap);
@@ -1115,22 +1132,40 @@ function syncTipFades(){
 function changeGenerations(v){maxSteps=+v;targetId=focusId;z=0;dismissTip('gen');tree();syncTipFades()}
 let artifactPersonId=null;
 function openPersonArtifacts(id){dlg.close();artifactPersonId=String(id);allArtifacts=false;indexView=false;term='';page(1)}
-function shareUrl(id){
- if(location.protocol==='file:')return location.href.split('#')[0]+'#focus='+encodeURIComponent(id);
- let u=new URL(location.href);
- u.searchParams.set('focus',id);
- if(LANGS.length>1)u.searchParams.set('lang',lang);
+const TAB_SLUGS=['tree','artifacts','timeline','places','stories','people','facts'];
+function buildShareUrl(extra={}){
+ let f=extra.focus||focusId;
+ if(location.protocol==='file:')return location.href.split('#')[0]+'#focus='+encodeURIComponent(f);
+ let u=new URL(location.origin+location.pathname);
+ u.searchParams.set('focus',f);
+ if((CFG.languages||[]).length>1)if(LANGS.length>1)u.searchParams.set('lang',lang);
+ if(extra.tab&&extra.tab!=='tree')u.searchParams.set('tab',extra.tab);
+ if(extra.view&&extra.view!=='tree')u.searchParams.set('view',extra.view);
+ if(extra.story!==undefined&&extra.story!==null)u.searchParams.set('story',String(extra.story));
+ if(extra.person)u.searchParams.set('person',String(extra.person));
+ if(extra.record!==undefined&&extra.record!==null)u.searchParams.set('record',String(extra.record));
  return u.toString();
 }
-function copyFocusLink(id,btn){
- let u=shareUrl(id);
- if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(()=>{let old=btn.textContent;btn.textContent=T().copied;setTimeout(()=>btn.textContent=old,1800)})}
- else prompt(T().shareLink+':',u);
+function currentViewParams(id=focusId){
+ let p={focus:id};
+ if(curPage===4){p.tab='stories';if(storyMode==='read')p.story=chapter}
+ else if(curPage>0){p.tab=TAB_SLUGS[curPage]}
+ else if(mode==='Cousins'){p.view='cousins'}
+ else if(mode==='Circle'){p.view='circle'}
+ return p;
 }
-function syncUrl(id){
+function shareUrl(id){return buildShareUrl(currentViewParams(id))}
+function copyDeepLink(extra,btn){
+ let u=buildShareUrl(extra);
+ if(navigator.clipboard&&navigator.clipboard.writeText){
+  navigator.clipboard.writeText(u).then(()=>{if(btn){let old=btn.textContent;btn.textContent=T().copied;setTimeout(()=>btn.textContent=old,1800)}});
+ }else prompt(T().shareLink+':',u);
+}
+function copyFocusLink(id,btn){copyDeepLink(currentViewParams(id),btn)}
+function syncUrl(id=focusId){
  try{
   if(location.protocol==='file:')location.hash='focus='+encodeURIComponent(id);
-  else{let u=new URL(location.href);u.searchParams.set('focus',id);if(LANGS.length>1)u.searchParams.set('lang',lang);history.replaceState(null,'',u.pathname+u.search)}
+  else{let u=new URL(buildShareUrl(currentViewParams(id)));history.replaceState(null,'',u.pathname+u.search)}
  }catch(e){}
 }
 function openSuggest(personName=''){
@@ -1250,7 +1285,7 @@ function show(i,fromBack=false){
   let artHtml=arts.length?`<p><small>${T().artifacts} (${arts.length})</small> <button style="padding:3px 9px;font-size:11px;margin-left:6px" onclick="openPersonArtifacts('${x.i}')">${T().viewArtifactsTab}</button></p><div class="person-arts">${arts.map(sid=>`<button onclick="inspect(${sid})"><img loading="lazy" src="${photos[sid]}" alt=""><span>${S[sid].yr} · ${sTitle(S[sid])}</span></button>`).join('')}</div>`:'';
   let wikiSrcs=x.s.map(sid=>S[sid]).filter(s=>s&&s.u&&s.u.includes('wikipedia.org'));
   let wikiHtml=wikiSrcs.length?`<div style="display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px">${wikiSrcs.map(s=>`<a href="${s.u}" target="_blank" rel="noreferrer" style="display:inline-flex;align-items:center;gap:5px;padding:4px 11px;border-radius:999px;background:#eef3ef;border:1px solid #c6d6cc;color:#1b4d37;font:600 12px system-ui;text-decoration:none">📖 ${sTitle(s).replace(/[<>]/g,'')} ↗</a>`).join('')}</div>`:'';
-  pop('<small>'+rel(i)+(i==focusId?'':T().rel.of+P[focusId].n)+'</small><h2>'+x.n+star(i)+'</h2>'+(i==focusId?'':'<button class="on makeFocus" data-id="'+i+'" onclick="setFocus(this.dataset.id)">'+T().makeFocus+'</button>')+[x.d,pPlace(x)].filter(Boolean).join(' · ')+(showPhotos&&pic!==undefined&&photos[pic]?'<button class="portrait" onclick="record('+pic+')"><img src="'+photos[pic]+'" alt="'+x.n+'"></button>':'')+'<p>'+(x.lead?'<b>'+T().probableLead+'</b>':'')+pBio(x).split('~').join('</p><p>')+'</p>'+wikiHtml+'<button onclick="locate(\''+i+'\')">'+T().locateTree+'</button>'+(relHtml?'<div class="rel-box">'+relHtml+'</div>':'')+artHtml+storyLinks('persons',i)+'<p><small>'+T().evidence+'</small></p>'+x.s.filter(sid=>S[sid]).map(src).join(''))
+  pop('<small>'+rel(i)+(i==focusId?'':T().rel.of+P[focusId].n)+'</small><h2>'+x.n+star(i)+'</h2>'+(i==focusId?'':'<button class="on makeFocus" data-id="'+i+'" onclick="setFocus(this.dataset.id)">'+T().makeFocus+'</button>')+[x.d,pPlace(x)].filter(Boolean).join(' · ')+(showPhotos&&pic!==undefined&&photos[pic]?'<button class="portrait" onclick="record('+pic+')"><img src="'+photos[pic]+'" alt="'+x.n+'"></button>':'')+'<p>'+(x.lead?'<b>'+T().probableLead+'</b>':'')+pBio(x).split('~').join('</p><p>')+'</p>'+wikiHtml+'<button onclick="locate(\''+i+'\')">'+T().locateTree+'</button> <button style="margin-left:6px" onclick="copyDeepLink({person:\''+i+'\'},this)">'+T().shareLink+'</button>'+(relHtml?'<div class="rel-box">'+relHtml+'</div>':'')+artHtml+storyLinks('persons',i)+'<p><small>'+T().evidence+'</small></p>'+x.s.filter(sid=>S[sid]).map(src).join(''))
  },fromBack)
 }
 
@@ -1262,7 +1297,7 @@ function src(id){
 function record(id,fromBack=false){
  openModal({t:'r',id},()=>{
   let s=S[id];
-  pop('<small>'+s.yr+'</small><h2>'+sTitle(s)+'</h2><p>'+sNotes(s)+'</p>'+(photos[id]?'<button class="scan" onclick="inspect('+id+')"><img src="'+photos[id]+'" alt="'+sTitle(s)+'">'+T().enlargeImg+'</button>':'')+(s.u?'<a href="'+s.u+'" target="_blank" rel="noreferrer">'+T().openOriginal+'</a>':'')+storyLinks('refs',id)+'<p><small>'+T().peopleInRecord+'</small></p>'+all.filter(x=>x.s.includes(id)).map(link).join(''))
+  pop('<small>'+s.yr+'</small><h2>'+sTitle(s)+'</h2><p>'+sNotes(s)+'</p>'+(photos[id]?'<button class="scan" onclick="inspect('+id+')"><img src="'+photos[id]+'" alt="'+sTitle(s)+'">'+T().enlargeImg+'</button>':'')+(s.u?'<a href="'+s.u+'" target="_blank" rel="noreferrer">'+T().openOriginal+'</a> ':'')+'<button onclick="copyDeepLink({record:'+id+'},this)">'+T().shareLink+'</button>'+storyLinks('refs',id)+'<p><small>'+T().peopleInRecord+'</small></p>'+all.filter(x=>x.s.includes(id)).map(link).join(''))
  },fromBack)
 }
 
@@ -2013,8 +2048,9 @@ function page(i){
  let scopePill=fpName?`<button class="nav-for" onclick="let el=$('#findFocus');if(el){el.focus();el.select()}" title="${pt?'Trocar pessoa em foco':'Switch focused person'}">${pt?'Para':'For'} ${fpName} ▾</button>`:'';
  $('nav').innerHTML=scopePill+navOrder.map(k=>'<button class="'+(i==k?'on':'')+'" onclick="page('+k+')">'+T().tabs[k]+'</button>').join('');
  scrollTo(0,0);
- if(i===4)return reader();
- if(!i)return tree();
+ if(i===4){reader();syncUrl();return}
+ if(!i){tree();syncUrl();return}
+ syncUrl();
  let title=i===6?T().pageTitles[6]+' · '+fpName:T().pageTitles[i];
  let h='<small>'+T().tabs[i]+' · '+(pt?'Para ':'For ')+fpName+'</small><h1>'+title+'</h1>';
  if(i===6)h+=factsPage();
@@ -2110,7 +2146,7 @@ function storyExcerpt(st){let bs=stBlocks(st);let p=bs.find(b=>typeof b==='strin
 function storyThumb(st){let bs=stBlocks(st);let im=bs.find(b=>Array.isArray(b)&&photos[b[0]]);return im?im[0]:null}
 function storyReadMin(st){let words=stBlocks(st).filter(b=>typeof b==='string').join(' ').split(/\s+/).filter(Boolean).length;return Math.max(1,Math.round(words/200))}
 function readChapter(j){chapter=j;storyMode='read';storyLastFocus=String(focusId);dlg.close();$('#hits').innerHTML='';$('#q').value='';page(4);scrollTo(0,0)}
-function browseStories(){storyMode='browse';reader();scrollTo(0,0)}
+function browseStories(){storyMode='browse';reader();syncUrl();scrollTo(0,0)}
 function renderStoryCards(vis){
  let pt=lang==='pt',q=storyQ.trim().toLowerCase();
  let filtered=vis.filter(([s])=>{
@@ -2156,7 +2192,7 @@ function reader(){
   let st=stories[chapter];
   if(!st){storyMode='browse';return reader()}
   let blocks=stBlocks(st);
-  main.innerHTML=`<div class="reader-wrap"><div class="reader-top"><button onclick="browseStories()">← ${pt?`Histórias de ${fpName} (${vis.length})`:`All ${vis.length} stories for ${fpName}`}</button></div>
+  main.innerHTML=`<div class="reader-wrap"><div class="reader-top"><button onclick="browseStories()">← ${pt?`Histórias de ${fpName} (${vis.length})`:`All ${vis.length} stories for ${fpName}`}</button><button onclick="copyDeepLink({tab:'stories',story:${chapter}},this)">${pt?'Copiar link da história':'Share story'}</button></div>
   <article id="chapter"><small>${stDate(st)}</small><h1>${stTitle(st)}</h1>
   ${blocks.map(b=>typeof b==='string'?'<p>'+b+'</p>':`<figure><button onclick="inspect(${b[0]})"><img src="${photos[b[0]]}" alt="${sTitle(S[b[0]])}"><span>${T().enlarge}</span></button><figcaption><b>${sTitle(S[b[0]])}</b> · ${b[1]}</figcaption></figure>`).join('')}
   <div class="names">${st.persons.filter(id=>P[id]).map(id=>`<button onclick="show('${id}')">${av(id)}${P[id].n}</button>`).join('')}</div>
@@ -2166,7 +2202,7 @@ function reader(){
  let prevIdx=vis[(curPos-1+vis.length)%vis.length][1];
  let nextIdx=vis[(curPos+1)%vis.length][1];
  let st=stories[chapter],blocks=stBlocks(st);
- main.innerHTML=`<div class="reader-wrap"><div class="reader-top"><button onclick="browseStories()">← ${pt?`Todas as ${vis.length} histórias de ${fpName}`:`All ${vis.length} stories for ${fpName}`}</button><span class="reader-pos">${pt?`História ${curPos+1} de ${vis.length}`:`Story ${curPos+1} of ${vis.length}`}</span>${vis.length>1?`<button onclick="readChapter(${prevIdx})">← ${pt?'Anterior':'Prev'}</button><button onclick="readChapter(${nextIdx})">${pt?'Próxima':'Next'} →</button>`:''}</div>
+ main.innerHTML=`<div class="reader-wrap"><div class="reader-top"><button onclick="browseStories()">← ${pt?`Todas as ${vis.length} histórias de ${fpName}`:`All ${vis.length} stories for ${fpName}`}</button><button onclick="copyDeepLink({tab:'stories',story:${chapter}},this)">${pt?'Copiar link da história':'Share story'}</button><span class="reader-pos">${pt?`História ${curPos+1} de ${vis.length}`:`Story ${curPos+1} of ${vis.length}`}</span>${vis.length>1?`<button onclick="readChapter(${prevIdx})">← ${pt?'Anterior':'Prev'}</button><button onclick="readChapter(${nextIdx})">${pt?'Próxima':'Next'} →</button>`:''}</div>
  <article id="chapter"><small>${stDate(st)}</small><h1>${stTitle(st)}</h1>
  ${blocks.map(b=>typeof b==='string'?'<p>'+b+'</p>':`<figure><button onclick="inspect(${b[0]})"><img src="${photos[b[0]]}" alt="${sTitle(S[b[0]])}"><span>${T().enlarge}</span></button><figcaption><b>${sTitle(S[b[0]])}</b> · ${b[1]}</figcaption></figure>`).join('')}
  <div class="names">${st.persons.filter(id=>P[id]).map(id=>`<button onclick="show('${id}')">${av(id)}${P[id].n}</button>`).join('')}</div>
