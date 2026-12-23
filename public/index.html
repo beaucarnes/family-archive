@@ -64,7 +64,39 @@ input[hidden],div[hidden]{display:none!important}
 #hits .hit-empty,#hits .hit-more{padding:12px 14px;margin:0;font:13px system-ui;color:#53665c}
 .wiki-btn{display:inline-flex;align-items:center;gap:5px;margin:0 0 0 6px;vertical-align:middle;background:#f4f0e4;border:1px solid #cfc7b0;color:var(--ink);font-weight:500}
 .wiki-btn:hover{background:#e6e0cc}
-@media(max-width:800px){#q,#q:focus{width:155px}}
+nav{align-items:center;background:#f4f0e6;border:1px solid #e2dccb;border-radius:28px;padding:3px 4px;gap:2px}
+nav button{background:transparent;padding:7px 12px;font-size:13.5px}
+nav button.on{background:var(--ink);color:white}
+nav .nav-for{display:inline-flex;align-items:center;gap:5px;background:#e8eee7;color:var(--ink);border-radius:22px;padding:6px 11px;font:600 12px system-ui;margin-right:3px;white-space:nowrap;border:1px solid #cdd9ce}
+nav .nav-for:hover{background:#dae6da}
+.stories-shell{max-width:1080px;margin:0 auto;padding:4vh 22px 8vh}
+.stories-hd{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.stories-hd h1{margin:6px 0 4px}
+.stories-count{display:inline-block;padding:4px 11px;border-radius:999px;background:#e8efe9;color:var(--ink);font:600 12.5px system-ui;margin-left:8px;vertical-align:middle}
+.stories-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:14px 0 22px;padding:12px 14px;background:#f3efe4;border:1px solid #e2dccb;border-radius:12px}
+.stories-bar input{flex:1;min-width:210px;padding:8px 13px;font-size:13.5px;background:#fffdf7}
+.era-pills{display:flex;gap:5px;flex-wrap:wrap}
+.era-pills button{padding:6px 11px;font-size:12.5px;border-radius:999px}
+.stories-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.story-card{display:flex;flex-direction:column;text-align:left;padding:0;border-radius:12px;background:#fffdf8;border:1px solid #dfdace;overflow:hidden;box-shadow:0 3px 12px #2c24140a;transition:transform .14s ease,box-shadow .14s ease,border-color .14s ease}
+.story-card:hover{transform:translateY(-2px);box-shadow:0 10px 24px #203e3718;border-color:#b8c7be;background:#fffdf8}
+.story-thumb{height:155px;background:#ece8dc;display:flex;align-items:center;justify-content:center;overflow:hidden;border-bottom:1px solid #e6e1d4}
+.story-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.story-accent{height:6px;background:linear-gradient(90deg,#20483e,#92542e)}
+.story-body{padding:16px 18px 15px;display:flex;flex-direction:column;flex:1;gap:7px}
+.story-date{font:600 11px/1.3 system-ui;letter-spacing:.9px;text-transform:uppercase;color:#92542e}
+.story-title{font:20px/1.25 Georgia;color:var(--ink);margin:0}
+.story-excerpt{font:14px/1.55 Georgia;color:#3d5048;margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.story-foot{margin-top:auto;padding-top:10px;border-top:1px solid #efeae0;display:flex;align-items:center;justify-content:space-between;gap:8px;font:12px system-ui;color:#5a6e64}
+.reader-wrap{max-width:760px;margin:0 auto;padding:3vh 22px 10vh}
+.reader-top{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 14px;margin:0 -14px 26px;background:#f8f6efee;backdrop-filter:blur(6px);border-bottom:1px solid #e0dcd0}
+.reader-top .reader-pos{margin-left:auto;font:12.5px system-ui;color:#53665c}
+.reader-wrap article{max-width:none}
+.reader-nav{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:30px}
+.reader-nav button{text-align:left;padding:15px 16px;border-radius:10px;font:17px/1.3 Georgia;background:#fffdf8}
+.reader-nav button.r-next{text-align:right}
+.reader-nav small{display:block;margin-bottom:4px;color:#92542e}
+@media(max-width:800px){#q,#q:focus{width:155px}.stories-grid{grid-template-columns:1fr}.reader-nav{grid-template-columns:1fr}nav .nav-for{font-size:11.5px;padding:5px 9px}}
 .lang-seg[hidden]{display:none}.lang-seg{display:inline-flex;align-items:center;gap:2px;border-radius:30px;background:#e7e8de;padding:3px}.lang-seg button{border:0;background:none;padding:5px 10px;font:600 12px system-ui;letter-spacing:.4px}.lang-seg [aria-pressed=true]{background:var(--ink);color:white}
 @media(max-width:800px){header strong{font-size:20px}nav{order:3;width:100%}button{padding:8px 10px}#stage{height:calc(100dvh - 265px)}#q{width:140px}}
 .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}.gallery button,.scan{border-radius:7px;text-align:left;padding:12px;display:block}.gallery img,.scan img{width:100%;height:165px;object-fit:contain;background:#efece3;display:block;margin-bottom:10px}.scan img{height:285px}dialog:has(.scan){width:min(630px,95vw)}.book{max-width:1110px;display:grid;grid-template-columns:29% 1fr;margin:auto;padding:7vh 3vw 10vh;gap:7%}.contents{position:sticky;top:24px;align-self:start;max-height:90vh;overflow:auto}.contents small{display:block;margin:0 10px 20px}.contents button{display:flex;width:100%;gap:10px;text-align:left;background:none;border:none;border-top:1px solid #dbdace;border-radius:0;padding:16px 10px;font:17px/1.25 Georgia}.contents i{font:12px system-ui;opacity:.7;margin-top:3px}.contents button[aria-current=true]{background:#214e43;color:white}.contents button:hover{box-shadow:inset 4px 0 #ab7046}article{max-width:645px;min-width:0}article>small{color:#94512f}article h1{letter-spacing:-.035em;margin:16px 0 30px;text-wrap:balance}article p{font:20px/1.63 Georgia;color:#303d35}article p:first-of-type:first-letter{float:left;font-size:3.4em;line-height:.85;padding:6px 7px 1px 0;color:#97603a}figure{margin:30px 0}figure button{width:100%;position:relative;border-radius:4px;background:#e7e3d8;padding:16px}figure button img{width:100%;max-height:460px;object-fit:contain;display:block}figure span{position:absolute;right:10px;bottom:10px;background:#18372f;color:white;padding:6px 11px;border-radius:25px}figcaption{font:14px/1.55 system-ui;margin-top:10px}.names,.tools{display:flex;flex-wrap:wrap;gap:6px}.names{margin:30px 0}summary{cursor:pointer;font:15px system-ui;padding:16px 0;border-top:1px solid #ccc}.next{margin-top:25px;text-align:left;font:25px/1.5 Georgia;border-radius:5px;width:100%;padding:20px}dialog:has(.sheet){width:97vw;max-width:1500px;padding:12px}.sheet{height:65dvh;overflow:auto;position:relative;background:#232822;cursor:grab;margin:10px 0}.sheet img{display:block;margin:auto}.tools{align-items:center}.scan{width:100%}#hits{max-width:95vw}.gallery button{overflow-wrap:anywhere}
@@ -1931,11 +1963,23 @@ function factsPage(){
    cards.push(`<div class="fact-card"><h4>${pt?'Geografia da linhagem':'Geographic & transatlantic roots'}</h4><p>${desc}</p></div>`);
   }
  }else{
-  let revWar=lin.filter(x=>x.i!==f&&/Revolutionary War|American Revolution|Lexington Alarm|Yorktown|Continental Line/i.test(pBio(x)));
+  let revWar=lin.filter(x=>{
+   if(x.i===f)return false;
+   let y=yrOf(x.d),b=pBio(x);
+   if(y&&(y<1700||y>1770))return false;
+   if(!y&&(ancGen.get(x.i)||0)<5)return false;
+   return /\b(Revolutionary War|American Revolution|Lexington Alarm|Yorktown|Continental Line|Continental Army|DAR Patriot)\b/i.test(b)&&!/\b(family tree|uniting|descends? from)\b/i.test(b);
+  });
   if(revWar.length){
    cards.push(`<div class="fact-card"><h4>${revWar.length} Revolutionary War ${revWar.length===1?'patriot':'patriots'} in this lineage</h4><p>Direct ancestors who fought for American independence, served in colonial militias, or stood at Lexington, Fort Moultrie, Guilford Courthouse, and Yorktown.</p><div class="rel-chips">${revWar.slice(0,10).map(x=>relChip(x)).join('')}</div></div>`);
   }
-  let civilWar=lin.filter(x=>x.i!==f&&/Civil War|Union Army|Confederate|Infantry|Regiment/i.test(pBio(x))&&!/Revolutionary/i.test(pBio(x)));
+  let civilWar=lin.filter(x=>{
+   if(x.i===f)return false;
+   let y=yrOf(x.d),b=pBio(x);
+   if(y&&(y<1795||y>1852))return false;
+   if(!y&&(ancGen.get(x.i)||0)<3)return false;
+   return /\b(Civil War|Union Army|Confederate|Infantry|Regiment)\b/i.test(b)&&!/\b(Revolutionary|family tree|uniting|descends? from)\b/i.test(b);
+  });
   if(civilWar.length){
    cards.push(`<div class="fact-card"><h4>${civilWar.length} Civil War ${civilWar.length===1?'veteran':'veterans'}</h4><p>Ancestors whose lives were shaped by the American Civil War across Michigan, Arkansas, Mississippi, Georgia, and Tennessee.</p><div class="rel-chips">${civilWar.slice(0,10).map(x=>relChip(x)).join('')}</div></div>`);
   }
@@ -1965,12 +2009,14 @@ function factsPage(){
 let mapScope='us';
 function page(i){
  curPage=i;focusBar();
- $('nav').innerHTML=navOrder.map(k=>'<button class="'+(i==k?'on':'')+'" onclick="page('+k+')">'+T().tabs[k]+'</button>').join('');
+ let pt=lang==='pt',fpName=P[focusId]?P[focusId].n:'';
+ let scopePill=fpName?`<button class="nav-for" onclick="let el=$('#findFocus');if(el){el.focus();el.select()}" title="${pt?'Trocar pessoa em foco':'Switch focused person'}">${pt?'Para':'For'} ${fpName} ▾</button>`:'';
+ $('nav').innerHTML=scopePill+navOrder.map(k=>'<button class="'+(i==k?'on':'')+'" onclick="page('+k+')">'+T().tabs[k]+'</button>').join('');
  scrollTo(0,0);
  if(i===4)return reader();
  if(!i)return tree();
- let title=i===6?T().pageTitles[6]+' · '+P[focusId].n:T().pageTitles[i];
- let h='<small>'+T().pageKicker+'　 /　0'+(navOrder.indexOf(i)+1)+'</small><h1>'+title+'</h1>';
+ let title=i===6?T().pageTitles[6]+' · '+fpName:T().pageTitles[i];
+ let h='<small>'+T().tabs[i]+' · '+(pt?'Para ':'For ')+fpName+'</small><h1>'+title+'</h1>';
  if(i===6)h+=factsPage();
  if(i===1)h+=artifacts();
  if(i===5)h+=directory();
@@ -2052,28 +2098,81 @@ function directLineageSet(f=String(focusId)){
  q=[f];while(q.length){let k=q.pop();for(let c of children(k))if(!s.has(c.i)){s.add(c.i);q.push(c.i)}}
  return s
 }
-function storyVisible(st){if(allStories)return true;let set=directLineageSet();return st.persons.some(id=>set.has(String(id)))}
+let storyMode='browse',storyQ='',storyEra='all',storyLastFocus=null;
+function storyVisible(st){let set=directLineageSet();return st.persons.some(id=>set.has(String(id)))}
 function storyLinks(key,id){
  let r=stories.map((st,j)=>st[key].map(String).includes(String(id))?row(stTitle(st),'readChapter('+j+')',stDate(st)):'' ).join('');
  return r?`<p><small>${T().familyStories}</small></p>`+r:''
 }
-function readChapter(j){chapter=j;if(!storyVisible(stories[j]))allStories=true;dlg.close();$('#hits').innerHTML='';$('#q').value='';page(4);if(innerWidth<800)$('#chapter').scrollIntoView()}
+function storyStartYear(st){let m=(stDate(st)||'').match(/\b(1[4-9]\d{2}|20\d{2})\b/);return m?+m[1]:9999}
+function storyEraKey(st){let y=storyStartYear(st);if(y>=1900&&y<9000)return '1900';if(y>=1800&&y<1900)return '1800';if(y>=1700&&y<1800)return '1700';if(y<1700)return '1600';return 'other'}
+function storyExcerpt(st){let bs=stBlocks(st);let p=bs.find(b=>typeof b==='string');return p||''}
+function storyThumb(st){let bs=stBlocks(st);let im=bs.find(b=>Array.isArray(b)&&photos[b[0]]);return im?im[0]:null}
+function storyReadMin(st){let words=stBlocks(st).filter(b=>typeof b==='string').join(' ').split(/\s+/).filter(Boolean).length;return Math.max(1,Math.round(words/200))}
+function readChapter(j){chapter=j;storyMode='read';storyLastFocus=String(focusId);dlg.close();$('#hits').innerHTML='';$('#q').value='';page(4);scrollTo(0,0)}
+function browseStories(){storyMode='browse';reader();scrollTo(0,0)}
+function renderStoryCards(vis){
+ let pt=lang==='pt',q=storyQ.trim().toLowerCase();
+ let filtered=vis.filter(([s])=>{
+  if(storyEra!=='all'&&storyEraKey(s)!==storyEra)return false;
+  if(q&&!(s._q||'').includes(q))return false;
+  return true;
+ });
+ if(!filtered.length){
+  return `<p style="font:15px/1.6 Georgia;color:#53665c;padding:18px 0">${pt?'Nenhuma história corresponde a este filtro.':'No stories match that filter.'}</p>`;
+ }
+ return `<div class="stories-grid">${filtered.map(([s,i])=>{
+  let tid=storyThumb(s),ex=storyExcerpt(s),mins=storyReadMin(s);
+  let pplCount=s.persons.filter(id=>P[id]).length;
+  return `<button class="story-card" onclick="readChapter(${i})">${tid!==null?`<div class="story-thumb"><img loading="lazy" src="${photos[tid]}" alt=""></div>`:'<div class="story-accent"></div>'}<div class="story-body"><div class="story-date">${stDate(s)}</div><h3 class="story-title">${stTitle(s)}</h3><p class="story-excerpt">${ex}</p><div class="story-foot"><span>${mins} ${pt?'min de leitura':'min read'}</span><span>${pplCount} ${pplCount===1?(pt?'pessoa':'person'):(pt?'pessoas':'people')}</span></div></div></button>`;
+ }).join('')}</div>`;
+}
 function reader(){
+ let pt=lang==='pt',fpName=P[focusId].n;
+ if(storyLastFocus!==String(focusId)){storyMode='browse';storyQ='';storyEra='all';storyLastFocus=String(focusId)}
  let vis=stories.map((s,i)=>[s,i]).filter(([s])=>storyVisible(s));
  if(!vis.length){
-  main.innerHTML=`<section class="story"><small>${T().familyStories}</small><h1>${T().storiesEmptyTitle}</h1><p>${fmt(T().storiesEmptyBody,{n:P[focusId].n,a:stories.length})}</p><button class="on" onclick="allStories=true;reader()">${fmt(T().showAllStories,{a:stories.length})}</button></section>`;
+  main.innerHTML=`<section class="stories-shell"><small>${T().tabs[4]} · ${pt?'Para':'For'} ${fpName}</small><h1>${T().storiesEmptyTitle}</h1><p style="max-width:620px;color:#4f645a">${pt?`Ainda não há histórias registradas na linhagem direta de ${fpName}. Experimente focar um pai, avô ou outro parente para explorar suas histórias.`:`No stories are recorded for ${fpName}’s direct lineage yet. Try focusing on a parent, grandparent, or another relative to browse their stories.`}</p></section>`;
   return
  }
- if(!vis.some(([,i])=>i===chapter))chapter=vis[0][1];
- let curPos=vis.findIndex(([,i])=>i===chapter),nextIdx=vis[(curPos+1)%vis.length][1];
+ if(storyMode==='browse'){
+  let eras=[
+   ['all',pt?'Todas':'All'],
+   ['1900',pt?'1900–hoje':'1900s–present'],
+   ['1800',pt?'Século XIX':'1800s'],
+   ['1700',pt?'Século XVIII':'1700s'],
+   ['1600',pt?'1600 e antes':'1600s & earlier']
+  ].filter(([k])=>k==='all'||vis.some(([s])=>storyEraKey(s)===k));
+  if(!eras.some(([k])=>k===storyEra))storyEra='all';
+  let countTxt=vis.length===1?(pt?'1 história':'1 story'):(pt?`${vis.length} histórias`:`${vis.length} stories`);
+  main.innerHTML=`<div class="stories-shell"><div class="stories-hd"><div><small>${T().tabs[4]} · ${pt?'Para':'For'} ${fpName}</small><h1>${T().familyStories}<span class="stories-count">${countTxt}</span></h1></div></div>
+  <div class="stories-bar"><input type="search" id="storyFilter" placeholder="${pt?'Filtrar histórias por palavra, lugar ou ancestral…':'Filter stories by keyword, place, or ancestor…'}" aria-label="Filter stories" value="${storyQ.replace(/"/g,'&quot;')}" oninput="storyQ=this.value;$('#storyGridWrap').innerHTML=renderStoryCards(stories.map((s,i)=>[s,i]).filter(([s])=>storyVisible(s)))"><div class="era-pills">${eras.map(([k,lbl])=>`<button class="${storyEra===k?'on':''}" onclick="storyEra='${k}';reader()">${lbl}</button>`).join('')}</div></div>
+  <div id="storyGridWrap">${renderStoryCards(vis)}</div></div>`;
+  return
+ }
+ let curPos=vis.findIndex(([,i])=>i===chapter);
+ if(curPos<0){
+  // Story was opened directly (e.g., from search or a spouse's profile)
+  let st=stories[chapter];
+  if(!st){storyMode='browse';return reader()}
+  let blocks=stBlocks(st);
+  main.innerHTML=`<div class="reader-wrap"><div class="reader-top"><button onclick="browseStories()">← ${pt?`Histórias de ${fpName} (${vis.length})`:`All ${vis.length} stories for ${fpName}`}</button></div>
+  <article id="chapter"><small>${stDate(st)}</small><h1>${stTitle(st)}</h1>
+  ${blocks.map(b=>typeof b==='string'?'<p>'+b+'</p>':`<figure><button onclick="inspect(${b[0]})"><img src="${photos[b[0]]}" alt="${sTitle(S[b[0]])}"><span>${T().enlarge}</span></button><figcaption><b>${sTitle(S[b[0]])}</b> · ${b[1]}</figcaption></figure>`).join('')}
+  <div class="names">${st.persons.filter(id=>P[id]).map(id=>`<button onclick="show('${id}')">${av(id)}${P[id].n}</button>`).join('')}</div>
+  <details><summary>${T().sourcesForStory} (${st.refs.length})</summary>${st.refs.map(src).join('')}</details></article></div>`;
+  return
+ }
+ let prevIdx=vis[(curPos-1+vis.length)%vis.length][1];
+ let nextIdx=vis[(curPos+1)%vis.length][1];
  let st=stories[chapter],blocks=stBlocks(st);
- let scopeNote=allStories?`${fmt(T().showingAll,{a:stories.length})} · <button style="padding:3px 9px;font-size:12px" onclick="allStories=false;reader()">${fmt(T().filterTo,{n:P[focusId].n})}</button>`:`${fmt(T().showingOfFor,{a:vis.length,b:stories.length,n:P[focusId].n})}${vis.length<stories.length?` · <button style="padding:3px 9px;font-size:12px" onclick="allStories=true;reader()">${T().showAll}</button>`:''}`;
- main.innerHTML=`<div class="book"><div class="contents"><small>${T().familyStories}</small><div style="font:12px/1.45 system-ui;color:#53665c;margin:0 10px 14px">${scopeNote}</div>${vis.map(([s,i],pos)=>`<button aria-current="${chapter===i}" onclick="readChapter(${i})"><i>${String(pos+1).padStart(2,'0')}</i>${stTitle(s)}</button>`).join('')}</div>
+ main.innerHTML=`<div class="reader-wrap"><div class="reader-top"><button onclick="browseStories()">← ${pt?`Todas as ${vis.length} histórias de ${fpName}`:`All ${vis.length} stories for ${fpName}`}</button><span class="reader-pos">${pt?`História ${curPos+1} de ${vis.length}`:`Story ${curPos+1} of ${vis.length}`}</span>${vis.length>1?`<button onclick="readChapter(${prevIdx})">← ${pt?'Anterior':'Prev'}</button><button onclick="readChapter(${nextIdx})">${pt?'Próxima':'Next'} →</button>`:''}</div>
  <article id="chapter"><small>${stDate(st)}</small><h1>${stTitle(st)}</h1>
  ${blocks.map(b=>typeof b==='string'?'<p>'+b+'</p>':`<figure><button onclick="inspect(${b[0]})"><img src="${photos[b[0]]}" alt="${sTitle(S[b[0]])}"><span>${T().enlarge}</span></button><figcaption><b>${sTitle(S[b[0]])}</b> · ${b[1]}</figcaption></figure>`).join('')}
  <div class="names">${st.persons.filter(id=>P[id]).map(id=>`<button onclick="show('${id}')">${av(id)}${P[id].n}</button>`).join('')}</div>
  <details><summary>${T().sourcesForStory} (${st.refs.length})</summary>${st.refs.map(src).join('')}</details>
- <button class="next" onclick="readChapter(${nextIdx})"><small>${curPos+1<vis.length?T().nextStory:T().backToStart}</small><br>${stTitle(stories[nextIdx])} →</button></article></div>`
+ ${vis.length>1?`<div class="reader-nav"><button onclick="readChapter(${prevIdx})"><small>← ${pt?'História anterior':'Previous story'}</small>${stTitle(stories[prevIdx])}</button><button class="r-next" onclick="readChapter(${nextIdx})"><small>${curPos+1<vis.length?T().nextStory:T().backToStart} →</small>${stTitle(stories[nextIdx])}</button></div>`:''}
+ </article></div>`
 }
 function inspect(id,fromBack=false){
  openModal({t:'i',id},()=>{
