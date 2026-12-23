@@ -1162,12 +1162,13 @@ function copyDeepLink(extra,btn){
  }else prompt(T().shareLink+':',u);
 }
 function copyFocusLink(id,btn){copyDeepLink(currentViewParams(id),btn)}
-function syncUrl(id=focusId){
+function syncUrl(id=focusId,extra={}){
  try{
   if(location.protocol==='file:')location.hash='focus='+encodeURIComponent(id);
-  else{let u=new URL(buildShareUrl(currentViewParams(id)));history.replaceState(null,'',u.pathname+u.search)}
+  else{let u=new URL(buildShareUrl({...currentViewParams(id),...extra}));history.replaceState(null,'',u.pathname+u.search)}
  }catch(e){}
 }
+dlg.addEventListener('close',()=>syncUrl());
 function openSuggest(personName=''){
  let an=pickLang(CFG.archiveName)||'Family Archive';
  let subj=encodeURIComponent(lang==='pt'?(personName?`${an} — Atualização para ${personName}`:`${an} — Adicionar ou Corrigir`):(personName?`${an} — Update for ${personName}`:`${an} — Add or Modify`));
@@ -1271,6 +1272,7 @@ const link=x=>row(x.n,"show('"+x.i+"')",rel(x.i)+(x.d?' · '+x.d:''),x.lead?'lea
 function pop(h){$('#hits').innerHTML='';$('#q').value='';$('#dlgBack').hidden=!modalStack.length;$('#body').innerHTML=h;if(!dlg.open)dlg.showModal();dlg.scrollTop=0}
 
 function show(i,fromBack=false){
+ syncUrl(focusId,{person:String(i)});
  if(!fromBack&&window.event&&(window.event.metaKey||window.event.ctrlKey||window.event.shiftKey)){window.event.preventDefault();setFocus(i);return}
  openModal({t:'p',id:String(i)},()=>{
   let x=P[i],pic=portraits[String(i)];
@@ -1285,7 +1287,7 @@ function show(i,fromBack=false){
   let artHtml=arts.length?`<p><small>${T().artifacts} (${arts.length})</small> <button style="padding:3px 9px;font-size:11px;margin-left:6px" onclick="openPersonArtifacts('${x.i}')">${T().viewArtifactsTab}</button></p><div class="person-arts">${arts.map(sid=>`<button onclick="inspect(${sid})"><img loading="lazy" src="${photos[sid]}" alt=""><span>${S[sid].yr} · ${sTitle(S[sid])}</span></button>`).join('')}</div>`:'';
   let wikiSrcs=x.s.map(sid=>S[sid]).filter(s=>s&&s.u&&s.u.includes('wikipedia.org'));
   let wikiHtml=wikiSrcs.length?`<div style="display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px">${wikiSrcs.map(s=>`<a href="${s.u}" target="_blank" rel="noreferrer" style="display:inline-flex;align-items:center;gap:5px;padding:4px 11px;border-radius:999px;background:#eef3ef;border:1px solid #c6d6cc;color:#1b4d37;font:600 12px system-ui;text-decoration:none">📖 ${sTitle(s).replace(/[<>]/g,'')} ↗</a>`).join('')}</div>`:'';
-  pop('<small>'+rel(i)+(i==focusId?'':T().rel.of+P[focusId].n)+'</small><h2>'+x.n+star(i)+'</h2>'+(i==focusId?'':'<button class="on makeFocus" data-id="'+i+'" onclick="setFocus(this.dataset.id)">'+T().makeFocus+'</button>')+[x.d,pPlace(x)].filter(Boolean).join(' · ')+(showPhotos&&pic!==undefined&&photos[pic]?'<button class="portrait" onclick="record('+pic+')"><img src="'+photos[pic]+'" alt="'+x.n+'"></button>':'')+'<p>'+(x.lead?'<b>'+T().probableLead+'</b>':'')+pBio(x).split('~').join('</p><p>')+'</p>'+wikiHtml+'<button onclick="locate(\''+i+'\')">'+T().locateTree+'</button> <button style="margin-left:6px" onclick="copyDeepLink({person:\''+i+'\'},this)">'+T().shareLink+'</button>'+(relHtml?'<div class="rel-box">'+relHtml+'</div>':'')+artHtml+storyLinks('persons',i)+'<p><small>'+T().evidence+'</small></p>'+x.s.filter(sid=>S[sid]).map(src).join(''))
+  pop('<small>'+rel(i)+(i==focusId?'':T().rel.of+P[focusId].n)+'</small><h2>'+x.n+star(i)+'</h2>'+(i==focusId?'':'<button class="on makeFocus" data-id="'+i+'" onclick="setFocus(this.dataset.id)">'+T().makeFocus+'</button>')+[x.d,pPlace(x)].filter(Boolean).join(' · ')+(showPhotos&&pic!==undefined&&photos[pic]?'<button class="portrait" onclick="record('+pic+')"><img src="'+photos[pic]+'" alt="'+x.n+'"></button>':'')+'<p>'+(x.lead?'<b>'+T().probableLead+'</b>':'')+pBio(x).split('~').join('</p><p>')+'</p>'+wikiHtml+'<button onclick="locate(\''+i+'\')">'+T().locateTree+'</button>'+(relHtml?'<div class="rel-box">'+relHtml+'</div>':'')+artHtml+storyLinks('persons',i)+'<p><small>'+T().evidence+'</small></p>'+x.s.filter(sid=>S[sid]).map(src).join(''))
  },fromBack)
 }
 
@@ -1295,9 +1297,10 @@ function src(id){
 }
 
 function record(id,fromBack=false){
+ syncUrl(focusId,{record:id});
  openModal({t:'r',id},()=>{
   let s=S[id];
-  pop('<small>'+s.yr+'</small><h2>'+sTitle(s)+'</h2><p>'+sNotes(s)+'</p>'+(photos[id]?'<button class="scan" onclick="inspect('+id+')"><img src="'+photos[id]+'" alt="'+sTitle(s)+'">'+T().enlargeImg+'</button>':'')+(s.u?'<a href="'+s.u+'" target="_blank" rel="noreferrer">'+T().openOriginal+'</a> ':'')+'<button onclick="copyDeepLink({record:'+id+'},this)">'+T().shareLink+'</button>'+storyLinks('refs',id)+'<p><small>'+T().peopleInRecord+'</small></p>'+all.filter(x=>x.s.includes(id)).map(link).join(''))
+  pop('<small>'+s.yr+'</small><h2>'+sTitle(s)+'</h2><p>'+sNotes(s)+'</p>'+(photos[id]?'<button class="scan" onclick="inspect('+id+')"><img src="'+photos[id]+'" alt="'+sTitle(s)+'">'+T().enlargeImg+'</button>':'')+(s.u?'<a href="'+s.u+'" target="_blank" rel="noreferrer">'+T().openOriginal+'</a>':'')+storyLinks('refs',id)+'<p><small>'+T().peopleInRecord+'</small></p>'+all.filter(x=>x.s.includes(id)).map(link).join(''))
  },fromBack)
 }
 
@@ -1581,7 +1584,7 @@ function _relationship(f,k){
 
 const historyIds=[];
 function focusBar(){
- $('#context').innerHTML=`<button ${historyIds.length?'':'disabled'} onclick="setFocus(historyIds.pop(),true)">${T().back}</button><div class="choose"><label for="findFocus">${T().focus}</label><input type="search" role="combobox" aria-autocomplete="list" aria-controls="matches" aria-expanded="false" id="findFocus" autocomplete="off" placeholder="${T().searchNames}" aria-label="${T().focus}"><div id="matches" role="listbox"></div></div><button class="bio" onclick="show(focusId)">${T().viewProfile}</button><button onclick="openPrintView()">${T().print}</button><button onclick="copyFocusLink(focusId,this)">${T().shareLink}</button><button onclick="setFocus('1')">${T().home}</button>`;
+ $('#context').innerHTML=`<button ${historyIds.length?'':'disabled'} onclick="setFocus(historyIds.pop(),true)">${T().back}</button><div class="choose"><label for="findFocus">${T().focus}</label><input type="search" role="combobox" aria-autocomplete="list" aria-controls="matches" aria-expanded="false" id="findFocus" autocomplete="off" placeholder="${T().searchNames}" aria-label="${T().focus}"><div id="matches" role="listbox"></div></div><button class="bio" onclick="show(focusId)">${T().viewProfile}</button><button onclick="openPrintView()">${T().print}</button><button onclick="setFocus('1')">${T().home}</button>`;
  let inp=$('#findFocus'),panel=$('#matches'),idx=-1,hits=[];
  inp.value=P[focusId].n;
  function close(){panel.innerHTML='';inp.setAttribute('aria-expanded','false');inp.removeAttribute('aria-activedescendant');inp.value=P[focusId].n}
@@ -1607,7 +1610,7 @@ function setFocus(i,back=false){
  direction=parents(i).some(x=>leads||!x.lead)?'Ancestors':children(i).length?'Descendants':'Ancestors';
  z=0;page(curPage);syncTipFades()
 }
-function switchView(m){mode=m;targetId=focusId;z=0;tree()}
+function switchView(m){mode=m;targetId=focusId;z=0;tree();syncUrl()}
 let cousinFilter='12',cousinPlus3=false,cousinQ='';
 function bar(){
  const isC=mode==='Cousins';
@@ -2192,7 +2195,7 @@ function reader(){
   let st=stories[chapter];
   if(!st){storyMode='browse';return reader()}
   let blocks=stBlocks(st);
-  main.innerHTML=`<div class="reader-wrap"><div class="reader-top"><button onclick="browseStories()">← ${pt?`Histórias de ${fpName} (${vis.length})`:`All ${vis.length} stories for ${fpName}`}</button><button onclick="copyDeepLink({tab:'stories',story:${chapter}},this)">${pt?'Copiar link da história':'Share story'}</button></div>
+  main.innerHTML=`<div class="reader-wrap"><div class="reader-top"><button onclick="browseStories()">← ${pt?`Histórias de ${fpName} (${vis.length})`:`All ${vis.length} stories for ${fpName}`}</button></div>
   <article id="chapter"><small>${stDate(st)}</small><h1>${stTitle(st)}</h1>
   ${blocks.map(b=>typeof b==='string'?'<p>'+b+'</p>':`<figure><button onclick="inspect(${b[0]})"><img src="${photos[b[0]]}" alt="${sTitle(S[b[0]])}"><span>${T().enlarge}</span></button><figcaption><b>${sTitle(S[b[0]])}</b> · ${b[1]}</figcaption></figure>`).join('')}
   <div class="names">${st.persons.filter(id=>P[id]).map(id=>`<button onclick="show('${id}')">${av(id)}${P[id].n}</button>`).join('')}</div>
@@ -2202,7 +2205,7 @@ function reader(){
  let prevIdx=vis[(curPos-1+vis.length)%vis.length][1];
  let nextIdx=vis[(curPos+1)%vis.length][1];
  let st=stories[chapter],blocks=stBlocks(st);
- main.innerHTML=`<div class="reader-wrap"><div class="reader-top"><button onclick="browseStories()">← ${pt?`Todas as ${vis.length} histórias de ${fpName}`:`All ${vis.length} stories for ${fpName}`}</button><button onclick="copyDeepLink({tab:'stories',story:${chapter}},this)">${pt?'Copiar link da história':'Share story'}</button><span class="reader-pos">${pt?`História ${curPos+1} de ${vis.length}`:`Story ${curPos+1} of ${vis.length}`}</span>${vis.length>1?`<button onclick="readChapter(${prevIdx})">← ${pt?'Anterior':'Prev'}</button><button onclick="readChapter(${nextIdx})">${pt?'Próxima':'Next'} →</button>`:''}</div>
+ main.innerHTML=`<div class="reader-wrap"><div class="reader-top"><button onclick="browseStories()">← ${pt?`Todas as ${vis.length} histórias de ${fpName}`:`All ${vis.length} stories for ${fpName}`}</button><span class="reader-pos">${pt?`História ${curPos+1} de ${vis.length}`:`Story ${curPos+1} of ${vis.length}`}</span>${vis.length>1?`<button onclick="readChapter(${prevIdx})">← ${pt?'Anterior':'Prev'}</button><button onclick="readChapter(${nextIdx})">${pt?'Próxima':'Next'} →</button>`:''}</div>
  <article id="chapter"><small>${stDate(st)}</small><h1>${stTitle(st)}</h1>
  ${blocks.map(b=>typeof b==='string'?'<p>'+b+'</p>':`<figure><button onclick="inspect(${b[0]})"><img src="${photos[b[0]]}" alt="${sTitle(S[b[0]])}"><span>${T().enlarge}</span></button><figcaption><b>${sTitle(S[b[0]])}</b> · ${b[1]}</figcaption></figure>`).join('')}
  <div class="names">${st.persons.filter(id=>P[id]).map(id=>`<button onclick="show('${id}')">${av(id)}${P[id].n}</button>`).join('')}</div>
