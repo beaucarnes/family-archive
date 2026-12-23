@@ -1218,7 +1218,7 @@ function show(i,fromBack=false){
   let artHtml=arts.length?`<p><small>${T().artifacts} (${arts.length})</small> <button style="padding:3px 9px;font-size:11px;margin-left:6px" onclick="openPersonArtifacts('${x.i}')">${T().viewArtifactsTab}</button></p><div class="person-arts">${arts.map(sid=>`<button onclick="inspect(${sid})"><img loading="lazy" src="${photos[sid]}" alt=""><span>${S[sid].yr} · ${sTitle(S[sid])}</span></button>`).join('')}</div>`:'';
   let wikiSrcs=x.s.map(sid=>S[sid]).filter(s=>s&&s.u&&s.u.includes('wikipedia.org'));
   let wikiHtml=wikiSrcs.length?`<div style="display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px">${wikiSrcs.map(s=>`<a href="${s.u}" target="_blank" rel="noreferrer" style="display:inline-flex;align-items:center;gap:5px;padding:4px 11px;border-radius:999px;background:#eef3ef;border:1px solid #c6d6cc;color:#1b4d37;font:600 12px system-ui;text-decoration:none">📖 ${sTitle(s).replace(/[<>]/g,'')} ↗</a>`).join('')}</div>`:'';
-  pop('<small>'+rel(i)+(i==focusId?'':T().rel.of+P[focusId].n)+'</small><h2>'+x.n+star(i)+'</h2>'+(i==focusId?'':'<button class="on makeFocus" data-id="'+i+'" onclick="setFocus(this.dataset.id)">'+T().makeFocus+'</button>')+[x.d,pPlace(x)].filter(Boolean).join(' · ')+(showPhotos&&pic!==undefined&&photos[pic]?'<button class="portrait" onclick="record('+pic+')"><img src="'+photos[pic]+'" alt="'+x.n+'"></button>':'')+'<p>'+(x.lead?'<b>'+T().probableLead+'</b>':'')+pBio(x).split('~').join('</p><p>')+'</p>'+wikiHtml+'<button onclick="locate(\''+i+'\')">'+T().locateTree+'</button>'+wikiLinksHtml(x)+(relHtml?'<div class="rel-box">'+relHtml+'</div>':'')+artHtml+storyLinks('persons',i)+'<p><small>'+T().evidence+'</small></p>'+x.s.filter(sid=>S[sid]).map(src).join(''))
+  pop('<small>'+rel(i)+(i==focusId?'':T().rel.of+P[focusId].n)+'</small><h2>'+x.n+star(i)+'</h2>'+(i==focusId?'':'<button class="on makeFocus" data-id="'+i+'" onclick="setFocus(this.dataset.id)">'+T().makeFocus+'</button>')+[x.d,pPlace(x)].filter(Boolean).join(' · ')+(showPhotos&&pic!==undefined&&photos[pic]?'<button class="portrait" onclick="record('+pic+')"><img src="'+photos[pic]+'" alt="'+x.n+'"></button>':'')+'<p>'+(x.lead?'<b>'+T().probableLead+'</b>':'')+pBio(x).split('~').join('</p><p>')+'</p>'+wikiHtml+'<button onclick="locate(\''+i+'\')">'+T().locateTree+'</button>'+(relHtml?'<div class="rel-box">'+relHtml+'</div>':'')+artHtml+storyLinks('persons',i)+'<p><small>'+T().evidence+'</small></p>'+x.s.filter(sid=>S[sid]).map(src).join(''))
  },fromBack)
 }
 
@@ -1462,20 +1462,6 @@ document.addEventListener('pointerdown',e=>{
  if(hitsEl&&hitsEl.innerHTML&&!hitsEl.contains(e.target)&&e.target!==qEl)hitsEl.innerHTML='';
 });
 
-function wikiLinksHtml(x){
- if(!x||!x.s)return '';
- let seen=new Set,out=[];
- for(let sid of x.s){
-  let s=S[sid];
-  if(!s||!/wikipedia\.org\/wiki\//i.test(s.u||'')||seen.has(s.u))continue;
-  seen.add(s.u);
-  let t=sTitle(s).replace(/^Wikipedia\s*[·:—-]\s*/i,'').trim();
-  let isSelf=!t||foldText(x.n).includes(foldText(t.split('(')[0].trim()))||foldText(t).includes(foldText(x.n.split(' ').slice(-1)[0]));
-  let lbl=isSelf?(lang==='pt'?'Wikipédia ↗':'Wikipedia ↗'):`Wikipedia · ${escHtml(t)} ↗`;
-  out.push(`<a class="wiki-btn" href="${escHtml(s.u)}" target="_blank" rel="noreferrer">${lbl}</a>`);
- }
- return out.join('');
-}
 function locate(i){dlg.close();mode='Tree';targetId=String(i);z=0;if(P[i].lead)leads=true;page(0);if(!document.querySelector('.card[data-id="'+i+'"]'))setFocus(i)}
 
 let mode='Tree',direction='Ancestors',targetId='1',maxSteps=4;
