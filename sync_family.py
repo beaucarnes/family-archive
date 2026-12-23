@@ -9,7 +9,8 @@ Credentials are loaded from `.env` in the repo root (or environment variables):
   FAMILY_PASSWORD=<your-password>
 
 Server-side Firebase Storage Security Rules enforce that each account can ONLY
-write inside `families/<slug>/**` and receives 403 Forbidden anywhere else.
+write inside `families/<slug>/**` (and read `families/<slug>/**` even when
+read-password protection is enabled for that family).
 
 Usage:
   python3 sync_family.py pull    # Download your family's live data locally into public/families/<slug>/
@@ -55,16 +56,18 @@ def sign_in(api_key: str, email: str, password: str) -> str:
         raise SystemExit(f"Firebase Auth sign-in failed ({e.code}): {e.read().decode()}")
 
 
-def list_remote_objects(bucket: str, prefix: str) -> dict:
+def list_remote_objects(bucket: str, prefix: str, id_token: str | None = None) -> dict:
     """Returns {object_name: size_int} for all objects under prefix."""
     out = {}
     page_token = None
+    headers = {"Authorization": f"Bearer {id_token}"} if id_token else {}
     while True:
         qs = {"prefix": prefix}
         if page_token:
             qs["pageToken"] = page_token
         url = f"https://firebasestorage.googleapis.com/v0/b/{bucket}/o?{urllib.parse.urlencode(qs)}"
-        with urllib.request.urlopen(url) as resp:
+        req = urllib.request.Request(url, headers=headers)
+        with urllib.request.urlopen(req) as resp:
             data = json.loads(resp.read().decode())
         for item in data.get("items", []):
             out[item["name"]] = int(item.get("size", -1))
@@ -91,19 +94,33 @@ def upload_file(bucket: str, id_token: str, obj_name: str, local_path: Path, con
         return resp.status
 
 
-def download_file(bucket: str, obj_name: str, local_path: Path):
+def download_file(bucket: str, obj_name: str, local_path: Path, id_token: str | None = None):
     encoded = urllib.parse.quote(obj_name, safe="")
     url = f"https://firebasestorage.googleapis.com/v0/b/{bucket}/o/{encoded}?alt=media"
+    headers = {"Authorization": f"Bearer {id_token}"} if id_token else {}
+    req = urllib.request.Request(url, headers=headers)
     local_path.parent.mkdir(parents=True, exist_ok=True)
-    with urllib.request.urlopen(url) as resp:
+    with urllib.request.urlopen(req) as resp:
         local_path.write_bytes(resp.read())
 
 
-def cmd_pull(slug: str, bucket: str):
+def cmd_pull(slug: str, bucket: str, api_key: str, email: str = "", password: str = ""):
+    token = None
+    if email and password:
+        print(f"Signing in as {email} ...")
+        token = sign_in(api_key, email, password)
     prefix = f"families/{slug}/"
     local_dir = ROOT / "public" / "families" / slug
     local_dir.mkdir(parents=True, exist_ok=True)
-    remote = list_remote_objects(bucket, prefix)
+    try:
+        remote = list_remote_objects(bucket, prefix, id_token=token)
+    except urllib.error.HTTPError as e:
+        if e.code in (401, 403) and not token:
+            raise SystemExit(
+                f"Archive '{slug}' is password-protected ({e.code}). "
+                "Set FAMILY_EMAIL and FAMILY_PASSWORD in .env (or pass --email/--password) to pull."
+            )
+        raise
     if not remote:
         print(f"No remote files found under {prefix}")
         return
@@ -116,7 +133,7 @@ def cmd_pull(slug: str, bucket: str):
         tasks.append((name, dst))
     print(f"Pulling {len(tasks)} of {len(remote)} files for '{slug}' -> {local_dir} ...")
     with concurrent.futures.ThreadPoolExecutor(max_workers=8) as ex:
-        futs = [ex.submit(download_file, bucket, name, dst) for name, dst in tasks]
+        futs = [ex.submit(download_file, bucket, name, dst, token) for name, dst in tasks]
         for f in concurrent.futures.as_completed(futs):
             f.result()
     print(f"Done! Preview locally with: python3 serve_local.py  ->  http://localhost:8765/{slug}")
@@ -130,7 +147,7 @@ def cmd_push(slug: str, bucket: str, api_key: str, email: str, password: str, fo
     print(f"Signing in as {email} ...")
     token = sign_in(api_key, email, password)
     prefix = f"families/{slug}/"
-    remote = {} if force else list_remote_objects(bucket, prefix)
+    remote = {} if force else list_remote_objects(bucket, prefix, id_token=token)
 
     to_upload = [
         (prefix + "config.json", local_dir / "config.json", "application/json"),
@@ -180,7 +197,7 @@ def main():
     api_key = os.environ.get("FIREBASE_API_KEY", DEFAULT_API_KEY)
 
     if args.action == "pull":
-        cmd_pull(slug, bucket)
+        cmd_pull(slug, bucket, api_key, email=args.email, password=args.password)
     else:
         if not args.email or not args.password:
             raise SystemExit("Set FAMILY_EMAIL and FAMILY_PASSWORD in .env (or pass --email/--password)")
