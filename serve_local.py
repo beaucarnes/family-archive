@@ -38,7 +38,10 @@ class SPAHandler(http.server.SimpleHTTPRequestHandler):
         super().__init__(*args, directory=str(ROOT), **kwargs)
 
     def end_headers(self):
-        self.send_header("Cache-Control", "no-cache")
+        if self.path.split("?", 1)[0].startswith("/era/"):
+            self.send_header("Cache-Control", "public, max-age=31536000, immutable")
+        else:
+            self.send_header("Cache-Control", "no-cache")
         self.send_header("Access-Control-Allow-Headers", "Authorization, Content-Type")
         super().end_headers()
 
@@ -63,6 +66,13 @@ class SPAHandler(http.server.SimpleHTTPRequestHandler):
                     self.end_headers()
                     self.wfile.write(b'{"error":"password_required"}')
                     return
+
+        if clean_path.startswith("/era/"):
+            era = ROOT / rel
+            if not (era.is_file() and era.suffix.lower() == ".jpg" and era.resolve().parent == (ROOT / "era").resolve()):
+                self.send_error(404, "Not Found")
+                return
+            return super().do_GET()
 
         target = ROOT / rel
         if not rel or (not target.exists() or target.is_dir()):

@@ -143,6 +143,7 @@ dialog.chron-open{width:min(1020px,97vw);padding:16px;background:#e6dbbf}
 .chron-main{border-right:1px solid #b9a77f;padding-right:22px}
 .chron-fig{margin:0 0 14px;padding:9px;background:#fbf6e9;border:1px solid #8a7a5c;box-shadow:4px 4px 0 #d6c7a2}
 .chron-fig .chron-imgbtn{display:block;width:100%;padding:0;border:0;background:none;border-radius:0;cursor:zoom-in}
+.chron-fig img.chron-era{aspect-ratio:16/10;object-position:center}
 .chron-fig img,.chron-fig svg{display:block;width:100%;max-height:380px;object-fit:cover;object-position:center 25%;filter:sepia(.6) contrast(1.06) saturate(.8) brightness(.98)}
 .chron-fig figcaption{font:italic 12.5px/1.4 Georgia,serif;margin-top:7px;color:#4d3f2c}
 .chron-lead p{font:15.5px/1.58 Georgia,serif;text-align:justify;hyphens:auto;margin:0 0 11px}
@@ -1487,7 +1488,9 @@ const CHRON_WORLD=[
 [1998,'Google','is founded.','O Google','é fundado.'],
 [2001,'Terrorist attacks','strike New York and Washington.','Ataques terroristas','atingem Nova York e Washington.'],
 [2003,'The Human Genome Project','is completed.','O Projeto Genoma Humano','é concluído.'],
-[2005,'Hurricane Katrina','devastates the Gulf Coast.','O furacão Katrina','devasta a Costa do Golfo.']
+[2005,'Hurricane Katrina','devastates the Gulf Coast.','O furacão Katrina','devasta a Costa do Golfo.'],
+[2007,'Apple’s iPhone','goes on sale.','O iPhone da Apple','chega às lojas.'],
+[2008,'Barack Obama','is elected President amid a global financial crisis.','Barack Obama','é eleito presidente em meio à crise financeira global.']
 ];
 const CHRON_BR=[
 [1500,'Pedro Álvares Cabral','reaches the coast of Brazil.','Pedro Álvares Cabral','chega ao litoral do Brasil.'],
@@ -1532,7 +1535,8 @@ const CHRON_BR=[
 [1985,'Military rule','ends with a civilian presidency.','O regime militar','termina com um presidente civil.'],
 [1988,'A new Constitution','is promulgated.','A nova Constituição','é promulgada.'],
 [1994,'The Plano Real','launches a new currency; Brazil wins a fourth World Cup.','O Plano Real','lança a nova moeda; o Brasil é tetracampeão.'],
-[2002,'Brazil','wins a fifth World Cup.','O Brasil','conquista o pentacampeonato.']
+[2002,'Brazil','wins a fifth World Cup.','O Brasil','conquista o pentacampeonato.'],
+[2007,'Brazil','is chosen to host the 2014 World Cup.','O Brasil','é escolhido sede da Copa do Mundo de 2014.']
 ];
 const chronStep=(tbl,y)=>{let v=null;for(const r of tbl){if(y>=r[0])v=r;else break}return v};
 const chronInterp=(tbl,y)=>{if(y<=tbl[0][0])return tbl[0][1];for(let i=1;i<tbl.length;i++)if(y<=tbl[i][0]){let [a,va]=tbl[i-1],[b,vb]=tbl[i];return va+(vb-va)*(y-a)/(b-a)}return tbl[tbl.length-1][1]};
@@ -1540,7 +1544,7 @@ const CHRON_USPOP=[[1700,.25],[1750,1.17],[1776,2.5],[1790,3.93],[1800,5.31],[18
 const CHRON_ENGPOP=[[1400,2.5],[1500,2.6],[1550,3.0],[1600,4.1],[1650,5.3],[1700,5.2],[1750,5.9],[1800,8.7]];
 const CHRON_BRPOP=[[1500,.05],[1600,.1],[1700,.3],[1750,1.5],[1800,3.25],[1819,4.4],[1850,7.2],[1872,9.93],[1890,14.33],[1900,17.44],[1920,30.64],[1940,41.24],[1950,51.94],[1960,70.07],[1970,93.14],[1980,119.0],[1991,146.8],[2000,169.8],[2010,190.8]];
 const CHRON_STATES=[1787,1787,1787,1788,1788,1788,1788,1788,1788,1788,1788,1789,1790,1791,1792,1796,1803,1812,1816,1817,1818,1819,1820,1821,1836,1837,1845,1845,1846,1848,1850,1858,1859,1861,1863,1864,1867,1876,1889,1889,1889,1889,1890,1890,1896,1907,1912,1912,1959,1959];
-const CHRON_STAMP=[[1845,'5¢'],[1851,'3¢'],[1883,'2¢'],[1917,'3¢'],[1919,'2¢'],[1932,'3¢'],[1958,'4¢'],[1963,'5¢'],[1968,'6¢'],[1971,'8¢'],[1974,'10¢'],[1975,'13¢'],[1978,'15¢'],[1981,'18¢'],[1982,'20¢'],[1985,'22¢'],[1988,'25¢'],[1991,'29¢'],[1995,'32¢'],[1999,'33¢'],[2001,'34¢'],[2002,'37¢']];
+const CHRON_STAMP=[[1845,'5¢'],[1851,'3¢'],[1883,'2¢'],[1917,'3¢'],[1919,'2¢'],[1932,'3¢'],[1958,'4¢'],[1963,'5¢'],[1968,'6¢'],[1971,'8¢'],[1974,'10¢'],[1975,'13¢'],[1978,'15¢'],[1981,'18¢'],[1982,'20¢'],[1985,'22¢'],[1988,'25¢'],[1991,'29¢'],[1995,'32¢'],[1999,'33¢'],[2001,'34¢'],[2002,'37¢'],[2006,'39¢'],[2007,'41¢'],[2008,'42¢']];
 const CHRON_PRES=[[1789,'George Washington'],[1797,'John Adams'],[1801,'Thomas Jefferson'],[1809,'James Madison'],[1817,'James Monroe'],[1825,'John Quincy Adams'],[1829,'Andrew Jackson'],[1837,'Martin Van Buren'],[1841,'John Tyler']];
 const CHRON_ENGMON=[[1399,'Henry IV'],[1413,'Henry V'],[1422,'Henry VI'],[1461,'Edward IV'],[1483,'Richard III'],[1485,'Henry VII'],[1509,'Henry VIII'],[1547,'Edward VI'],[1553,'Mary I'],[1558,'Elizabeth I'],[1603,'James I'],[1625,'Charles I'],[1649,'Commonwealth'],[1660,'Charles II'],[1685,'James II'],[1689,'William & Mary'],[1702,'Anne'],[1714,'George I'],[1727,'George II'],[1760,'George III']];
 const CHRON_PTMON=[[1385,'João I'],[1433,'Duarte I'],[1438,'Afonso V'],[1481,'João II'],[1495,'Manuel I'],[1521,'João III'],[1557,'Sebastião'],[1578,'Henrique'],[1580,'Filipe I'],[1598,'Filipe II'],[1621,'Filipe III'],[1640,'João IV'],[1656,'Afonso VI'],[1683,'Pedro II'],[1706,'João V'],[1750,'José I'],[1777,'Maria I'],[1816,'João VI'],[1822,'Pedro I'],[1831,'Pedro II']];
@@ -1555,7 +1559,7 @@ function chronBirth(d){
 function chronDeath(d){let m=String(d||'').match(/[–—-]\s*(?:(?:c\.|ca\.|abt\.?|about|bef\.|aft\.|bet\.)\s*)?(\d{4})/);return m?+m[1]:null}
 const chronApprox=d=>/\b(c\.|ca\.|about|abt|fl\.)|\?/i.test(String(d||''));
 function chronYear(id){let c=CHRON[String(id)];if(c&&c.year)return +c.year;let x=P[id];return x?chronBirth(x.d):null}
-function chronEligible(id){let y=chronYear(id);return !!(P[id]&&y&&y<=2005)}
+function chronEligible(id){let y=chronYear(id);return !!(P[id]&&y&&y<=2008)}
 function chronAlive(k,y){
  let x=P[k];if(!x)return false;let b=chronBirth(x.d);if(!b||b>y)return false;
  let dd=chronDeath(x.d);if(dd)return dd>=y;
@@ -1690,25 +1694,23 @@ function chronAuto(x,y){
  if(paras[1])lead.push(chronFirstSentences(paras[1],2));
  return {dateLabel:dl.label,place:pPlace(x)||place,headline:fmt(fl?t.hlFl:t.hlBorn,{n:x.n}),deck:chronClean(x.i,nReason(x.i))||t.autoDeck,leadStory:lead,elsewhere:null,worldHeadlines:null,stats:null,auto:true};
 }
-function chronSvg(y){
- const t=CT(),ink='#4a3826',fill='#e3d3ae',pale='#efe3c6';
- let era,body;
- if(y<1600){era=lang==='pt'?'séculos XV–XVI':'1400s–1500s';
-  body=`<path d="M0 270 Q120 225 240 255 T480 245 T600 255 V340 H0Z" fill="${fill}"/><g fill="${pale}" stroke="${ink}" stroke-width="2.5"><rect x="190" y="150" width="220" height="110"/><rect x="160" y="110" width="60" height="150"/><rect x="380" y="110" width="60" height="150"/><rect x="270" y="90" width="60" height="170"/></g><g fill="${ink}"><path d="M160 110h12v-14h12v14h12v-14h12v14h12v-14h0z"/><path d="M380 110h12v-14h12v14h12v-14h12v14h12v-14z"/><path d="M270 90h12v-14h12v14h12v-14h12v14h12v-14z"/><path d="M280 260v-46a20 20 0 0 1 40 0v46z"/><rect x="183" y="140" width="12" height="22" rx="6"/><rect x="403" y="140" width="12" height="22" rx="6"/><rect x="293" y="118" width="14" height="26" rx="7"/></g><path d="M300 76V38" stroke="${ink}" stroke-width="2.5"/><path d="M300 40 L338 50 L300 60Z" fill="#8a5a2e" stroke="${ink}" stroke-width="1.5"/><path d="M60 300 Q300 285 540 300" stroke="${ink}" stroke-width="1.2" fill="none" opacity=".5"/>`}
- else if(y<1700){era=lang==='pt'?'século XVII':'1600s';
-  body=`<g stroke="${ink}" stroke-width="1.4" fill="none" opacity=".55">${[255,272,289,306].map(v=>`<path d="M0 ${v} q25 -9 50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0"/>`).join('')}</g><path d="M150 230 H460 L425 275 H185Z" fill="#8a6a44" stroke="${ink}" stroke-width="2.5"/><path d="M160 230 l-12 -22 h60 v22z M400 230 v-30 h52 l10 30z" fill="#a07e56" stroke="${ink}" stroke-width="2"/><g stroke="${ink}" stroke-width="3"><path d="M245 230V70"/><path d="M335 230V55"/><path d="M415 230V105"/></g><g fill="${pale}" stroke="${ink}" stroke-width="2"><path d="M205 90 Q245 105 285 90 V150 Q245 165 205 150Z"/><path d="M200 160 Q245 176 290 160 V215 Q245 228 200 215Z"/><path d="M292 75 Q335 92 378 75 V140 Q335 156 292 140Z"/><path d="M287 150 Q335 168 383 150 V212 Q335 226 287 212Z"/><path d="M385 118 Q415 130 445 118 V200 Q415 212 385 200Z"/></g><path d="M335 55 l26 7 -26 7z" fill="#8a5a2e"/>`}
- else if(y<1800){era=lang==='pt'?'século XVIII':'1700s';
-  body=`<path d="M0 285 H600 V340 H0Z" fill="${fill}"/><g fill="${pale}" stroke="${ink}" stroke-width="2.5"><rect x="190" y="170" width="220" height="115"/><path d="M180 172 L300 105 L420 172Z"/><rect x="275" y="80" width="50" height="92"/><path d="M270 82 L300 30 L330 82Z"/></g><g fill="${ink}" opacity=".85">${[212,252,338,378].map(v=>`<rect x="${v}" y="195" width="18" height="30"/>`).join('')}<path d="M285 285v-45a15 15 0 0 1 30 0v45z"/><circle cx="300" cy="125" r="9"/></g><g fill="#9c8a62" stroke="${ink}" stroke-width="1.5"><circle cx="100" cy="225" r="42"/><circle cx="510" cy="220" r="46"/></g><g stroke="${ink}" stroke-width="3"><path d="M100 265v20"/><path d="M510 265v20"/></g>`}
- else if(y<1900){era=lang==='pt'?'século XIX':'1800s';
-  body=`<g stroke="${ink}" stroke-width="2"><path d="M0 288 H600"/><path d="M0 300 H600"/>${Array.from({length:20},(_,i)=>`<path d="M${i*32} 286 v16"/>`).join('')}</g><g fill="#7d6444" stroke="${ink}" stroke-width="2.5"><rect x="170" y="190" width="200" height="70" rx="8"/><rect x="370" y="150" width="90" height="110"/><path d="M200 190 V140 h30 l10 -20 h-50 l10 20 h0z"/><rect x="380" y="165" width="70" height="40" fill="${pale}"/><path d="M120 262 L170 230 V262Z"/></g><g fill="${pale}" stroke="${ink}" stroke-width="3"><circle cx="215" cy="268" r="20"/><circle cx="280" cy="268" r="20"/><circle cx="345" cy="268" r="20"/><circle cx="420" cy="262" r="26"/></g><path d="M196 268 H364" stroke="${ink}" stroke-width="4"/><g fill="${pale}" stroke="${ink}" stroke-width="1.5" opacity=".9"><circle cx="215" cy="100" r="18"/><circle cx="185" cy="72" r="24"/><circle cx="145" cy="52" r="28"/><circle cx="95" cy="44" r="30"/></g>`}
- else{era=lang==='pt'?'séculos XX–XXI':'1900s–2000s';
-  body=`<path d="M0 270 Q150 255 300 265 T600 262 V340 H0Z" fill="${fill}"/><g fill="${pale}" stroke="${ink}" stroke-width="2.5"><rect x="250" y="175" width="170" height="95"/><path d="M238 178 L335 118 L432 178Z"/><rect x="380" y="128" width="18" height="34"/></g><g fill="${ink}" opacity=".85"><rect x="272" y="200" width="26" height="28"/><rect x="372" y="200" width="26" height="28"/><rect x="320" y="222" width="30" height="48"/></g><g stroke="${ink}" stroke-width="3" fill="none"><path d="M140 270 L160 120 L180 270"/><path d="M147 220 H173 M152 180 H168"/></g><g fill="${pale}" stroke="${ink}" stroke-width="2"><circle cx="160" cy="112" r="6"/>${[0,90,180,270].map(a=>`<path transform="rotate(${a+20} 160 112)" d="M160 112 L160 62 L172 68 L166 112Z"/>`).join('')}</g><g stroke="${ink}" stroke-width="2">${[460,490,520,550,580].map(v=>`<path d="M${v} 262 v-30"/>`).join('')}<path d="M450 242 H590 M450 252 H590"/></g>`}
- return {html:`<svg viewBox="0 0 600 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${fmt(t.illus,{e:era})}"><rect width="600" height="340" fill="${pale}"/><g stroke="${ink}" opacity=".08">${Array.from({length:34},(_,i)=>`<path d="M0 ${i*10+5} H600"/>`).join('')}</g>${body}<rect x="9" y="9" width="582" height="322" fill="none" stroke="${ink}" stroke-width="2"/><rect x="15" y="15" width="570" height="310" fill="none" stroke="${ink}" stroke-width=".8"/></svg>`,caption:fmt(t.illus,{e:era})};
+function chronEra(y){
+ const t=CT(),pt=lang==='pt',br=CFG.mapMode==='br';
+ let f,era;
+ if(br&&y>=1500){f='era_brazil.jpg';era=pt?(y<1822?'Brasil colonial · sertão nordestino':y<1900?'Brasil imperial · sertão nordestino':'Sertão nordestino · século XX'):(y<1822?'Colonial Brazil · Northeast sertão':y<1900?'Imperial Brazil · Northeast sertão':'Northeast Brazil · 20th century')}
+ else if(y<1600){f='era_1400_1500.jpg';era=pt?'séculos XV–XVI':'1400s–1500s'}
+ else if(y<1700){f='era_1600.jpg';era=pt?'século XVII':'1600s'}
+ else if(y<1800){f='era_1700.jpg';era=pt?'século XVIII':'1700s'}
+ else if(y<1900){f='era_1800.jpg';era=pt?'século XIX':'1800s'}
+ else{f='era_1900.jpg';era=pt?'séculos XX–XXI':'1900s–2000s'}
+ const cap=fmt(t.illus,{e:era});
+ return {html:`<img class="chron-era" src="/era/${f}" alt="${cap.replace(/"/g,'&quot;')}" loading="eager" decoding="async">`,caption:cap};
 }
 function chronImage(x,pre,y){
  const ok=sid=>sid!==undefined&&sid!==null&&S[sid]&&photos[sid];
  const pic=sid=>({sid,html:`<button class="chron-imgbtn" onclick="inspect(${sid})"><img src="${photos[sid]}" alt="${String(sTitle(S[sid])).replace(/"/g,'&quot;')}"></button>`});
  if(pre&&ok(pre.imageSourceId))return {...pic(pre.imageSourceId),caption:pre.imageCaption||sTitle(S[pre.imageSourceId])};
+ if(pre&&typeof pre.image==='string'&&/^\/era\/era_[a-z0-9_]+\.jpg$/.test(pre.image))return {html:`<img class="chron-era" src="${pre.image}" alt="" loading="eager" decoding="async">`,caption:pre.imageCaption||chronEra(y).caption};
  const pr=portraits[String(x.i)];
  if(ok(pr))return {...pic(pr),caption:sTitle(S[pr])};
  const own=x.s.find(sid=>ok(sid));
@@ -1716,7 +1718,18 @@ function chronImage(x,pre,y){
  const kin=[...parents(x.i),...[...(CHRON_SPADJ.get(String(x.i))||[])].map(k=>P[k]).filter(Boolean)].filter(p=>chronAllowed(x.i,p.i));
  for(const k of kin){const p2=portraits[String(k.i)];if(ok(p2))return {...pic(p2),caption:sTitle(S[p2])+' — '+k.n}}
  for(const k of kin){const a=k.s.find(sid=>ok(sid));if(a!==undefined)return {...pic(a),caption:sTitle(S[a])+' — '+k.n}}
- return chronSvg(y);
+ return chronEra(y);
+}
+// Localize a pre-rendered edition: fields may be plain strings or {en,pt} maps; lists may be per-language arrays or arrays of bilingual items
+function chronLoc(ed){
+ if(!ed)return null;
+ const L=v=>(v&&typeof v==='object'&&!Array.isArray(v))?pickLang(v):(v==null?'':String(v));
+ const isLangMap=v=>v&&typeof v==='object'&&!Array.isArray(v)&&Object.keys(v).some(k=>(CFG.languages||[]).some(l=>l.code===k)||k==='en'||k==='pt');
+ const arr=v=>{if(isLangMap(v)){v=v[lang]||v[CFG.defaultLang]||v.en||Object.values(v).find(Array.isArray)}return Array.isArray(v)?v:null};
+ const items=(v,a,b)=>{const r=arr(v);return r?r.map(o=>(o&&typeof o==='object'&&!(a in o)&&isLangMap(o))?pickLang(o):o).map(o=>o&&typeof o==='object'?{[a]:L(o[a]),[b]:L(o[b])}:o).filter(o=>o&&(o[a]||o[b])):null};
+ const ls=arr(ed.leadStory);
+ return {...ed,dateLabel:L(ed.dateLabel),place:L(ed.place),headline:L(ed.headline),deck:L(ed.deck),imageCaption:L(ed.imageCaption),
+  leadStory:ls?ls.map(L).filter(Boolean):[],worldHeadlines:items(ed.worldHeadlines,'bold','text'),elsewhere:items(ed.elsewhere,'bold','text'),stats:items(ed.stats,'value','label')};
 }
 function chronBtn(i){return chronEligible(i)?`<button class="chron-btn" onclick="openChronicle('${String(i).replace(/'/g,"\\'")}')">📰 ${CT().btn}</button>`:''}
 function openChronicle(id,fromBack=false){
@@ -1724,7 +1737,7 @@ function openChronicle(id,fromBack=false){
  syncUrl(focusId,{chronicle:id});
  openModal({t:'ch',id},()=>{
   chronPrep();
-  const x=P[id],pre=CHRON[id]||null,y=chronYear(id),t=CT(),fl=/^fl\./i.test(x.d);
+  const x=P[id],pre=chronLoc(CHRON[id]||null),y=chronYear(id),t=CT(),fl=/^fl\./i.test(x.d);
   const ed=pre?pre:chronAuto(x,y);
   const roster=chronRoster(id,y);
   const rosterKeys=new Set(roster.map(r=>r.k));
