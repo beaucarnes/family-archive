@@ -1,6 +1,6 @@
 <!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>Family Archive</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f8f6ef;color:#203e37;font:16px Georgia;--ink:#20483e;--gold:#92542e}header,footer,aside{display:flex;align-items:center;gap:10px;padding:14px 3vw;flex-wrap:wrap}header{border-bottom:1px solid #deded2;background:#fffcf6}header strong{font:italic 25px Georgia;margin-right:auto}button,input,select,a{font:14px system-ui;color:inherit;border:1px solid #d4d8cd;background:#fffdf7;border-radius:26px;padding:9px 15px;cursor:pointer}button:hover,a:hover{background:#e3ecdf}button.on{background:var(--ink);color:white}small,aside,footer,label{font:13px system-ui;color:#53665c}small{letter-spacing:1.4px;text-transform:uppercase;font-size:11px}nav{display:flex;overflow:auto;gap:4px}nav button{border:0}h1,h2,h3{font-weight:400;margin:12px 0}h1{font-size:clamp(32px,4vw,56px)}h2{font-size:30px}p{line-height:1.6}section{max-width:930px;padding:5vh 22px;margin:auto}#stage{height:calc(100dvh - 185px);min-height:420px;overflow:auto;background:radial-gradient(ellipse at 20% 10%,#dceae090,transparent 60%),radial-gradient(ellipse at 85% 90%,#efdcc285,transparent 70%);cursor:grab}#paper{position:relative}#paper svg{position:absolute;inset:0}.card{position:absolute;width:192px;height:74px;border-radius:9px;text-align:left;padding:7px 10px;box-shadow:0 3px 10px #483b1d0a;border-left:4px solid #54836c;font:16.5px Georgia;line-height:1.05}.card span{display:block;font:11px system-ui;margin-top:4px;opacity:.83}.lead{color:var(--gold);border-color:#bd9064;border-style:dashed}.root{background:var(--ink);color:white}.root:hover{background:#356455}aside b{margin-right:auto}footer{justify-content:center}.row{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid #dbdace;padding:16px 0;border-radius:0;background:transparent;font:21px Georgia}.row em{display:inline-block;min-width:80px;color:#997048}.row span{display:block;font:13px system-ui;margin-top:5px}dialog{width:min(595px,96vw);padding:25px;border:none;border-radius:14px;background:#fffdf6;color:inherit}dialog::backdrop{background:#102e2866}dialog>button{float:right}#dlgBack{float:left;margin-right:8px}#body{clear:both}a{display:inline-block;margin:8px 0;text-decoration:none}.story{max-width:660px;font-size:20px}.story h2{margin-top:42px}.pin{cursor:pointer}.pin:hover{stroke:#222;stroke-width:4}#q{width:170px}#hits{position:absolute;z-index:3;background:#fffdf7;box-shadow:0 8px 30px #0002;max-height:50vh;overflow:auto;width:300px;right:2vw;padding:0 15px}
+*{box-sizing:border-box}body{margin:0;background:#f8f6ef;color:#203e37;font:16px Georgia;--ink:#20483e;--gold:#92542e}header,footer,aside{display:flex;align-items:center;gap:10px;padding:14px 3vw;flex-wrap:wrap}header{border-bottom:1px solid #deded2;background:#fffcf6}header strong{font:italic 25px Georgia;margin-right:auto}button,input,select,a{font:14px system-ui;color:inherit;border:1px solid #d4d8cd;background:#fffdf7;border-radius:26px;padding:9px 15px;cursor:pointer}button:hover,a:hover{background:#e3ecdf}button.on{background:var(--ink);color:white}small,aside,footer,label{font:13px system-ui;color:#53665c}small{letter-spacing:1.4px;text-transform:uppercase;font-size:11px}nav{display:flex;overflow:auto;gap:4px}nav button{border:0}h1,h2,h3{font-weight:400;margin:12px 0}h1{font-size:clamp(32px,4vw,56px)}h2{font-size:30px}p{line-height:1.6}section{max-width:930px;padding:5vh 22px;margin:auto}#stage{height:calc(100dvh - 185px);min-height:420px;overflow:auto;background:radial-gradient(ellipse at 20% 10%,#dceae090,transparent 60%),radial-gradient(ellipse at 85% 90%,#efdcc285,transparent 70%);cursor:grab}#paper{position:relative}#paper svg{position:absolute;inset:0}.card{position:absolute;width:192px;height:74px;border-radius:9px;text-align:left;padding:7px 10px;box-shadow:0 3px 10px #483b1d0a;border-left:4px solid #54836c;font:16.5px Georgia;line-height:1.05}.card span{display:block;font:11px system-ui;margin-top:4px;opacity:.83}.lead{color:var(--gold);border-color:#bd9064;border-style:dashed}.card.disputed-node:not(.root){border-color:#a94438;border-style:dashed;background:#fdf6f4}.rel-grp.disputed>small{color:#8c3228}.rel-grp.disputed .rel-chip{color:#8c3228;border-color:#c98076;border-style:dashed;background:#fdf6f4}.disp-toggle{color:#8c3228;font-weight:500}.root{background:var(--ink);color:white}.root:hover{background:#356455}aside b{margin-right:auto}footer{justify-content:center}.row{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid #dbdace;padding:16px 0;border-radius:0;background:transparent;font:21px Georgia}.row em{display:inline-block;min-width:80px;color:#997048}.row span{display:block;font:13px system-ui;margin-top:5px}dialog{width:min(595px,96vw);padding:25px;border:none;border-radius:14px;background:#fffdf6;color:inherit}dialog::backdrop{background:#102e2866}dialog>button{float:right}#dlgBack{float:left;margin-right:8px}#body{clear:both}a{display:inline-block;margin:8px 0;text-decoration:none}.story{max-width:660px;font-size:20px}.story h2{margin-top:42px}.pin{cursor:pointer}.pin:hover{stroke:#222;stroke-width:4}#q{width:170px}#hits{position:absolute;z-index:3;background:#fffdf7;box-shadow:0 8px 30px #0002;max-height:50vh;overflow:auto;width:300px;right:2vw;padding:0 15px}
 
 .cousin-wrap{max-width:980px;width:100%;padding:26px 22px 48px;margin:0 auto}
 .c-kicker{font:600 11px system-ui;letter-spacing:1.4px;text-transform:uppercase;color:#92542e}
@@ -126,6 +126,46 @@ nav .nav-for:hover{background:#dae6da}
 .person-arts{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;margin:8px 0 14px}.person-arts button{padding:6px;border-radius:7px;background:#f2efe5;border:1px solid #dedad0;text-align:left;display:flex;flex-direction:column;gap:4px}.person-arts button:hover{background:#dfe9df}.person-arts img{width:100%;height:86px;object-fit:cover;border-radius:4px;background:#e6e2d7}.person-arts span{font:11px/1.25 system-ui;color:#2c443c;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .suggest-link{border:0;background:none;padding:0 2px;border-radius:0;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:3px;opacity:.85}.suggest-link:hover{background:none;color:var(--ink);opacity:1}.star{color:#c48824;margin-left:4px;font-style:normal;font-size:.92em;vertical-align:baseline}.root .star{color:#f5cd73}.key-star{display:inline-flex;align-items:center;gap:4px;background:#f5eedc;border:1px solid #dfd2b2;color:#6c4b14;padding:2px 9px;border-radius:14px;font-size:12px;font-weight:500;cursor:pointer}.key-star:hover{background:#ebdbb5;border-color:#c6ad75}.key-lead{display:inline-flex;align-items:center;background:#fffdf7;border:1px dashed #bd9064;color:var(--gold);padding:2px 9px;border-radius:14px;font-size:12px;font-weight:500}.tip{font:12px system-ui;color:#3c584c;background:#eaf1e8;border:1px solid #cddbcc;padding:4px 10px;border-radius:14px;transition:opacity 2.5s ease;pointer-events:none}.tip.fade{opacity:0}.dir-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}.dir-bar input{flex:1;min-width:180px}.dir-letters{display:flex;flex-wrap:wrap;gap:4px;margin:12px 0 18px}.dir-letters a{margin:0;padding:4px 8px;font:12px system-ui;border-radius:8px;background:#f2efe5;border:1px solid #ddd9cc}.dir-letters a:hover{background:var(--ink);color:white}.dir-grp h3{margin:28px 0 4px;padding:8px 14px;background:#e6ede4;border-left:4px solid var(--ink);border-radius:6px;font:700 13px/1.2 system-ui;letter-spacing:1.4px;text-transform:uppercase;color:var(--ink);display:flex;align-items:center;justify-content:space-between}.dir-grp h3 span{font:600 11px system-ui;letter-spacing:0;text-transform:none;background:#fffdf7;color:#4a6056;padding:2px 8px;border-radius:10px;border:1px solid #d1dcd0}.cal-months{display:flex;flex-wrap:wrap;gap:5px;margin:10px 0 14px}.cal-months button{padding:5px 10px;font-size:12px}.cal-months button.on{background:var(--ink);color:white}.print-sheet{font-family:Georgia,serif;color:#1d352e}.print-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}.print-col h4{margin:0 0 6px;font:600 11px system-ui;text-transform:uppercase;letter-spacing:1px;color:#5a6e64}.print-card{border:1px solid #cfd6cb;border-radius:7px;padding:7px 9px;margin-bottom:6px;background:#fffdf8;font-size:13px;line-height:1.25}.print-card small{display:block;font:11px system-ui;color:#5c7066;text-transform:none;letter-spacing:0;margin-top:2px}.otd{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 3vw;background:#f5eedc;border-bottom:1px solid #e2d5b5;font:13px/1.45 system-ui;color:#4a3717}.otd[hidden]{display:none}.otd strong{color:#7c4d12;text-transform:uppercase;letter-spacing:.9px;font-size:11px}.otd .otd-btn{padding:3px 10px;font-size:12px;border-color:#d4c094;background:#fffdf7;color:#3d2c0f}.otd .otd-btn:hover{background:#ebdbb5}.otd .otd-x{margin-left:auto;border:0;background:none;padding:2px 6px;font-size:15px;color:#7c6334}.otd .otd-x:hover{background:#ebdbb5}body:has(#stage){height:100dvh;display:flex;flex-direction:column;overflow:hidden}body:has(#stage) main{flex:1;min-height:0;display:flex;flex-direction:column}body:has(#stage) #stage{flex:1;min-height:0;height:auto}body:has(#stage) .wheel{flex:1;min-height:0}body:has(#stage) .wheel .key{height:100%}@media(max-width:940px){body:has(#stage){height:auto;overflow:auto}body:has(#stage) #stage{min-height:320px;height:62dvh}}.map-leg{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin:8px 0 14px;font:12px system-ui;color:#53665c}.map-leg span{display:inline-flex;align-items:center;gap:5px}.map-leg i{display:inline-block;width:10px;height:10px;border-radius:50%}.map-leg i.arr{width:18px;height:0;border-radius:0;border-top:2px dashed #92542e}.fact-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:12px 0 18px}.fact-stat{background:#f3efe4;border:1px solid #e0dacb;border-radius:9px;padding:10px 12px;text-align:left}.fact-stat b{display:block;font:20px/1.15 Georgia;color:var(--ink)}.fact-stat small{display:block;margin-top:3px;font:11px system-ui;letter-spacing:.7px;color:#5a6e64}.fact-card{background:#fffdf7;border:1px solid #e2ddd0;border-left:4px solid #54836c;border-radius:9px;padding:12px 14px;margin:10px 0}.fact-card.gold{border-left-color:#c48824;background:#fdfaf1}.fact-card h4{margin:0 0 5px;font:17px/1.25 Georgia;color:var(--ink)}.fact-card p{margin:0 0 8px;font:14px/1.55 system-ui;color:#334941}.fact-card .rel-chips{margin-top:4px}.facts-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));gap:12px}.facts-grid .fact-card{margin:0}@media(max-width:700px){.print-grid{grid-template-columns:1fr 1fr}}@media print{header,#context,#hits,main,dialog>button,.no-print{display:none!important}dialog{position:static!important;width:100%!important;max-width:none!important;padding:0!important;box-shadow:none!important;overflow:visible!important}dialog::backdrop{display:none!important}}.suggest-list{margin:10px 0 16px;padding-left:20px;line-height:1.65;font-size:16px}.suggest-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}.suggest-actions a{background:var(--ink);color:white;border-color:var(--ink);margin:0}.suggest-actions a:hover{background:#356455}
 @media(max-width:700px){#context{justify-content:center;gap:5px}.choose{order:-1;width:100%;justify-content:center}.choose input{width:75%}#matches{width:90%;left:5%}#stage{height:calc(100dvh - 313px);min-height:300px}.key{height:auto}.wheel #stage{height:min(95vw,56dvh)}}
+
+.chron-btn{display:inline-flex;align-items:center;gap:6px;background:#f4ecd8;border:1px solid #b9a77f;color:#3a2a18;font-family:Georgia,serif}
+.chron-btn:hover{background:#e9dcbc;border-color:#8a7a5c;color:#2b2118}
+dialog.chron-open{width:min(1020px,97vw);padding:16px;background:#e6dbbf}
+.chron,.chron *{color:inherit}.chron{background:#f4ecd8;color:#2b2118;font-family:Georgia,'Times New Roman',serif;padding:20px 26px 24px;border:1px solid #cdbf9c;box-shadow:inset 0 0 70px #dccba4,0 2px 10px #5b463022;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.chron-tools{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin:0 0 10px}
+.chron-tools button{font-family:Georgia,serif}
+.chron-top{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:end;font:700 10.5px/1.3 Georgia,serif;letter-spacing:1.3px;text-transform:uppercase;border-bottom:1px solid #2b2118;padding-bottom:5px}
+.chron-top span:nth-child(2){text-align:center}.chron-top span:last-child{text-align:right}
+.chron-mast{text-align:center;font-family:'Old English Text MT','Engravers Old English','UnifrakturMaguntia','Goudy Text MT',Georgia,serif;font-weight:900;font-size:clamp(30px,6.4vw,64px);line-height:1.02;letter-spacing:.5px;margin:10px 0 2px}
+.chron-sub{text-align:center;font:italic 12px/1.4 Georgia,serif;border-bottom:4px double #2b2118;padding-bottom:7px;margin-bottom:12px;color:#4a3b28}
+.chron-hl{font:800 clamp(24px,3.9vw,42px)/1.08 Georgia,serif;text-align:center;margin:6px 0 8px;color:#1f1710}
+.chron-deck{font:italic 16.5px/1.38 Georgia,serif;text-align:center;margin:0 auto 14px;max-width:780px;border-bottom:1px solid #8a7a5c;padding-bottom:12px;color:#3a2c1c}
+.chron-cols{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px}
+.chron-main{border-right:1px solid #b9a77f;padding-right:22px}
+.chron-fig{margin:0 0 14px;padding:9px;background:#fbf6e9;border:1px solid #8a7a5c;box-shadow:4px 4px 0 #d6c7a2}
+.chron-fig .chron-imgbtn{display:block;width:100%;padding:0;border:0;background:none;border-radius:0;cursor:zoom-in}
+.chron-fig img,.chron-fig svg{display:block;width:100%;max-height:380px;object-fit:cover;object-position:center 25%;filter:sepia(.6) contrast(1.06) saturate(.8) brightness(.98)}
+.chron-fig figcaption{font:italic 12.5px/1.4 Georgia,serif;margin-top:7px;color:#4d3f2c}
+.chron-lead p{font:15.5px/1.58 Georgia,serif;text-align:justify;hyphens:auto;margin:0 0 11px}
+.chron-lead p:first-child::first-letter{float:left;font:900 62px/.8 Georgia,serif;margin:7px 9px 0 0;color:#3a2a18}
+.chron-box{border-top:4px double #2b2118;padding-top:8px;margin-bottom:16px}
+.chron-box h4{font:800 12.5px Georgia,serif;letter-spacing:1.7px;text-transform:uppercase;margin:0 0 7px}
+.chron-box ul{list-style:none;margin:0;padding:0}
+.chron-box li{font:13.5px/1.45 Georgia,serif;padding:5px 0;border-bottom:1px dotted #a8977a}
+.chron-box li:last-child{border-bottom:0}
+.chron-box li b{font-weight:800}
+.chron-roster li{display:block}
+.chron-roster .chron-name{padding:0;border:0;background:none;border-radius:0;font:700 13.5px Georgia,serif;color:#2b2118;text-align:left;text-decoration:underline;text-decoration-color:#b9a77f;text-underline-offset:3px;cursor:pointer}
+.chron-roster .chron-name:hover{color:#7a4a1c;background:none}
+.chron-roster small{display:block;font:italic 12px Georgia,serif;color:#5a4a33;margin-top:1px}
+.chron-empty{font:italic 13px Georgia,serif;color:#5a4a33}
+.chron-stats{display:grid;grid-template-columns:repeat(3,1fr);border:2px solid #2b2118;margin-top:16px;background:#f8f1df}
+.chron-stats div{text-align:center;padding:10px 8px;border-right:1px solid #2b2118}
+.chron-stats div:last-child{border-right:0}
+.chron-stats b{display:block;font:800 21px/1.15 Georgia,serif;color:#1f1710}
+.chron-stats small{display:block;margin-top:3px;font:10.5px/1.3 Georgia,serif;letter-spacing:1px;text-transform:uppercase;color:#4a3b28}
+.chron-foot{margin-top:12px;text-align:center;font:italic 11px Georgia,serif;color:#5a4a33}
+@media(max-width:760px){.chron{padding:14px}.chron-cols{grid-template-columns:1fr}.chron-main{border-right:0;padding-right:0}.chron-top{grid-template-columns:1fr}.chron-top span{text-align:left!important}.chron-stats b{font-size:17px}}
+@media print{dialog.chron-open{background:none!important}.chron{box-shadow:none;border:0;padding:0}.chron-tools{display:none!important}.chron-fig img,.chron-fig svg{max-height:300px}}
 </style>
 <header><strong id="brandTitle">Family Archive</strong><nav></nav><div class="lang-seg" id="langSeg" role="group" aria-label="Language" hidden></div><input type=search id=q placeholder="Search archive…" aria-label="Find a person"></header><div id=hits></div><div id=context></div><main>Opening family archive…</main><dialog><button id="dlgClose" onclick="dlg.close()">Close ×</button><button id="dlgBack" hidden onclick="modalBack()">← Back</button><div id=body></div></dialog>
 <script>
@@ -455,6 +495,10 @@ const I18N={
   steps:'Generations',
   all:'All',
   photos:'Photos',
+  showDisputed:'Show disputed leads',
+  possibleParent:'Possible parent (unproven)',
+  possibleChild:'Possible child (unproven)',
+  unprovenTag:'unproven',
   fit:'Fit',
   tip:'Tip: Focus on any person to expand their tree',
   tipGen:'Tip: Increase Generations (or choose All) to see deeper ancestors',
@@ -594,6 +638,10 @@ const I18N={
   steps:'Gerações',
   all:'Todas',
   photos:'Fotos',
+  showDisputed:'Mostrar pistas em aberto',
+  possibleParent:'Possível genitor (não comprovado)',
+  possibleChild:'Possível filho(a) (não comprovado)',
+  unprovenTag:'não comprovado',
   fit:'Ajustar',
   tip:'Dica: Selecione ou clique com Cmd/Ctrl em alguém para focar sua árvore',
   tipGen:'Dica: Aumente Gerações (ou escolha Todas) para ver ancestrais mais antigos',
@@ -915,7 +963,7 @@ const T=()=>{
 const L=(en,alt)=>lang===(LANGS[1]?LANGS[1].code:'pt')?(alt||en):(en||alt);
 const fmt=(s,vars)=>Object.entries(vars||{}).reduce((a,[k,v])=>a.replaceAll('%'+k,v),s);
 
-let db,P,S,E,MAPS,all,photos,edges,stories,PAR_MAP,CHD_MAP,ADOPT_SET,FORMER_SET,SPOUSE_SET,LIN_CACHE,REL_CACHE,REL_FOCUS;const EMPTY=[];
+let db,P,S,E,MAPS,all,photos,edges,stories,PAR_MAP,CHD_MAP,DISP_PAR_MAP,DISP_CHD_MAP,ADOPT_SET,FORMER_SET,SPOUSE_SET,LIN_CACHE,REL_CACHE,REL_FOCUS;const EMPTY=[];let showDisputed=false;
 const navOrder=[0,6,4,1,2,3,5];
 const rows=q=>db.exec(q)[0]?.values||[];
 let portraits={};
@@ -1033,11 +1081,16 @@ async function boot(){
   }
  }
  all=Object.values(P);
- PAR_MAP=new Map;CHD_MAP=new Map;ADOPT_SET=new Set;FORMER_SET=new Set;SPOUSE_SET=new Set;LIN_CACHE=new Map;REL_CACHE=new Map;REL_FOCUS='';
+ PAR_MAP=new Map;CHD_MAP=new Map;DISP_PAR_MAP=new Map;DISP_CHD_MAP=new Map;ADOPT_SET=new Set;FORMER_SET=new Set;SPOUSE_SET=new Set;LIN_CACHE=new Map;REL_CACHE=new Map;REL_FOCUS='';showDisputed=false;
  for(let [a,b,t] of edges){
   let ka=String(a),kb=String(b);
   if(t==='former spouse'){FORMER_SET.add(ka+'|'+kb);FORMER_SET.add(kb+'|'+ka);continue}
   if(t==='spouse'){SPOUSE_SET.add(ka+'|'+kb);SPOUSE_SET.add(kb+'|'+ka);continue}
+  if(t==='disputed'){
+   if(P[kb]){if(!DISP_PAR_MAP.has(ka))DISP_PAR_MAP.set(ka,[]);DISP_PAR_MAP.get(ka).push(P[kb])}
+   if(P[ka]){if(!DISP_CHD_MAP.has(kb))DISP_CHD_MAP.set(kb,[]);DISP_CHD_MAP.get(kb).push(P[ka])}
+   continue
+  }
   if(t==='adoptive')ADOPT_SET.add(ka+'|'+kb);
   if(t==='parent'||t==='adoptive'||!t){
    if(P[kb]){if(!PAR_MAP.has(ka))PAR_MAP.set(ka,[]);PAR_MAP.get(ka).push(P[kb])}
@@ -1087,6 +1140,8 @@ async function boot(){
   });
  }
 
+ CHRON={};CHRON_GEN=null;
+ try{for(const [pid,yr,dl,js] of rows('SELECT person,year,date_label,edition_json FROM chronicles')){try{const ed=JSON.parse(js||'{}');ed.year=ed.year||yr;ed.dateLabel=ed.dateLabel||dl;CHRON[String(pid)]=ed}catch(e){}}}catch(e){CHRON={}}
  for(const [id,hasBlob] of rows('SELECT source, content IS NOT NULL FROM artifacts')){
   let cached;
   Object.defineProperty(photos,id,{enumerable:true,get(){
@@ -1124,6 +1179,8 @@ async function boot(){
  let urlRecord=_sp.get('record');
  if(urlPerson&&P[urlPerson])show(urlPerson);
  else if(urlRecord!==null&&urlRecord!==''&&S[+urlRecord])record(+urlRecord);
+ let urlChron=_sp.get('chronicle');
+ if(urlChron&&P[urlChron]&&chronEligible(urlChron))openChronicle(urlChron);
 }
 
 const pPlace=x=>pickLang(x.lMap);
@@ -1163,6 +1220,7 @@ function buildShareUrl(extra={}){
  if(extra.story!==undefined&&extra.story!==null)u.searchParams.set('story',String(extra.story));
  if(extra.line)u.searchParams.set('line',String(extra.line));
  if(extra.person)u.searchParams.set('person',String(extra.person));
+ if(extra.chronicle)u.searchParams.set('chronicle',String(extra.chronicle));
  if(extra.record!==undefined&&extra.record!==null)u.searchParams.set('record',String(extra.record));
  return u.toString();
 }
@@ -1218,7 +1276,7 @@ let modalStack=[],modalCur=null;
 dlg.addEventListener('close',()=>{modalStack=[];modalCur=null});
 window.addEventListener('keydown',e=>{if(!dlg.open||!modalStack.length)return;if((e.altKey&&e.key==='ArrowLeft')||(e.metaKey&&e.key==='[')||(e.key==='Backspace'&&!['INPUT','TEXTAREA'].includes(document.activeElement?.tagName))){e.preventDefault();modalBack()}});
 function openModal(view,fn,fromBack=false){if(!fromBack&&dlg.open&&modalCur)modalStack.push(modalCur);modalCur=view;fn()}
-function modalBack(){let prev=modalStack.pop();if(!prev)return dlg.close();if(prev.t==='p')show(prev.id,true);else if(prev.t==='r')record(prev.id,true);else if(prev.t==='i')inspect(prev.id,true);else if(prev.t==='n')openNotable(prev.all,true);else if(prev.t==='cal')openCalendar(prev.m,prev.all,true);else if(prev.t==='pr')openPrintView(true)}
+function modalBack(){let prev=modalStack.pop();if(!prev)return dlg.close();if(prev.t==='p')show(prev.id,true);else if(prev.t==='r')record(prev.id,true);else if(prev.t==='i')inspect(prev.id,true);else if(prev.t==='n')openNotable(prev.all,true);else if(prev.t==='cal')openCalendar(prev.m,prev.all,true);else if(prev.t==='pr')openPrintView(true);else if(prev.t==='ch')openChronicle(prev.id,true)}
 
 function openCalendar(monthIdx=new Date().getMonth(),showAll=false,fromBack=false){
  openModal({t:'cal',m:monthIdx,all:showAll},()=>{
@@ -1286,29 +1344,432 @@ function openNotable(showAll=false,fromBack=false){
 
 const parents=i=>PAR_MAP.get(String(i))||EMPTY;
 const children=i=>CHD_MAP.get(String(i))||EMPTY;
+const dispParents=i=>DISP_PAR_MAP.get(String(i))||EMPTY;
+const dispChildren=i=>DISP_CHD_MAP.get(String(i))||EMPTY;
+const hasDisputed=()=>DISP_PAR_MAP.size>0;
 const rel=relationship;
 const row=(t,c,s='',cl='',img='')=>'<button class="row '+cl+(img?' has-av':'')+'" onclick="'+c+'">'+img+'<div class="rtext">'+t+'<span>'+s+'</span></div></button>';
 const link=x=>row(x.n,"show('"+x.i+"')",rel(x.i)+(x.d?' · '+x.d:''),x.lead?'lead':'',av(x.i));
 
-function pop(h){$('#hits').innerHTML='';$('#q').value='';$('#dlgBack').hidden=!modalStack.length;$('#body').innerHTML=h;if(!dlg.open)dlg.showModal();dlg.scrollTop=0}
+function pop(h){dlg.classList.remove('chron-open');$('#hits').innerHTML='';$('#q').value='';$('#dlgBack').hidden=!modalStack.length;$('#body').innerHTML=h;if(!dlg.open)dlg.showModal();dlg.scrollTop=0}
+
+
+/* ===== Birth-Year Chronicle ===== */
+let CHRON={},CHRON_GEN=null,CHRON_SEC=null,CHRON_WALL=null,CHRON_SPADJ=null,CHRON_NAMES=null;
+const CHRON_TXT={
+ en:{btn:'Birth-Year Chronicle',mast:'The Family Chronicle',sub:'Printed from the family archive · A birth-year edition',alive:'Family Alive in %y',world:'World Headlines',elsewhere:'Elsewhere in the Tree',stats:'The Year in Figures',print:'Print / Save PDF',back:'← Back',newborn:'newborn',age:'age %a',edition:'Birth-Year Edition',firstRec:'First-Record Edition',none:'No other relatives in this branch are recorded alive in %y.',noElse:'The archive records no other dated news in this branch for %y.',born:'is born this year.',died:'dies this year.',autoDeck:'A special birth-year edition from the family archive',bornOn:'was born on %d',bornIn:'was born in %y',to:' to %p',fl:'first appears in the surviving records in %y.',hlBorn:'%n Is Born',hlFl:'%n Enters the Record',kin:'The archive records %c relatives in this branch alive in %y, among them %l.',foot:'This edition was set automatically from the archive’s records; names link back to each person’s profile.',footPre:'A bespoke edition written from the archive’s records; the roster is computed live.',illus:'Archival illustration · %e',and:' and ',popUS:'U.S. population',popCol:'Pop. of British America',states:'States in the Union',stamp:'First-class stamp',pres:'President',monarch:'Monarch of England',popEng:'Pop. of England',toDecl:'Years to Independence',sinceDecl:'Years since Independence',popBr:'Est. population of Brazil',eraBr:'Period in Brazil',capBr:'Capital of Brazil',monPt:'Monarch of Portugal',mil:' million',th:' thousand'},
+ pt:{btn:'Crônica do Ano',mast:'A Crônica da Família',sub:'Impresso a partir do arquivo da família · Edição do ano de nascimento',alive:'Família viva em %y',world:'Manchetes do mundo',elsewhere:'Enquanto isso, na árvore',stats:'O ano em números',print:'Imprimir / Salvar PDF',back:'← Voltar',newborn:'recém-nascido(a)',age:'%a anos',edition:'Edição do Ano de Nascimento',firstRec:'Edição do Primeiro Registro',none:'Nenhum outro parente deste ramo está registrado vivo em %y.',noElse:'O arquivo não registra outras notícias datadas deste ramo em %y.',born:'nasce neste ano.',died:'falece neste ano.',autoDeck:'Uma edição especial do ano de nascimento, feita a partir do arquivo da família',bornOn:'nasceu em %d',bornIn:'nasceu em %y',to:', filho(a) de %p',fl:'aparece pela primeira vez nos registros em %y.',hlBorn:'Nasce %n',hlFl:'%n surge nos registros',kin:'O arquivo registra %c parentes deste ramo vivos em %y, entre eles %l.',foot:'Esta edição foi composta automaticamente a partir dos registros do arquivo; os nomes levam ao perfil de cada pessoa.',footPre:'Edição especial escrita a partir dos registros do arquivo; a lista de parentes é calculada ao vivo.',illus:'Ilustração de arquivo · %e',and:' e ',popUS:'População dos EUA',popCol:'Pop. da América britânica',states:'Estados da União',stamp:'Selo de carta (EUA)',pres:'Presidente dos EUA',monarch:'Monarca da Inglaterra',popEng:'Pop. da Inglaterra',toDecl:'Anos até a Independência dos EUA',sinceDecl:'Anos desde a Independência dos EUA',popBr:'População estimada do Brasil',eraBr:'Período no Brasil',capBr:'Capital do Brasil',monPt:'Monarca de Portugal',mil:' milhões',th:' mil'}
+};
+const CT=()=>CHRON_TXT[lang]||CHRON_TXT.en;
+// Compact historical lookup: [year, bold EN, text EN, bold PT, text PT]
+const CHRON_WORLD=[
+[1415,'Henry V','defeats the French at Agincourt.','Henrique V','derrota os franceses em Agincourt.'],
+[1431,'Joan of Arc','is burned at the stake in Rouen.','Joana d’Arc','é queimada na fogueira em Rouen.'],
+[1453,'Constantinople','falls to the Ottoman Turks.','Constantinopla','cai diante dos turcos otomanos.'],
+[1455,'Gutenberg’s Bible','is printed at Mainz.','A Bíblia de Gutenberg','é impressa em Mainz.'],
+[1469,'Ferdinand and Isabella','marry, uniting Aragon and Castile.','Fernando e Isabel','se casam, unindo Aragão e Castela.'],
+[1476,'William Caxton','sets up England’s first printing press.','William Caxton','instala a primeira prensa da Inglaterra.'],
+[1485,'Henry Tudor','wins at Bosworth Field and becomes Henry VII.','Henrique Tudor','vence em Bosworth e torna-se Henrique VII.'],
+[1492,'Christopher Columbus','reaches the Caribbean.','Cristóvão Colombo','chega ao Caribe.'],
+[1498,'Vasco da Gama','reaches India by sea.','Vasco da Gama','chega à Índia por mar.'],
+[1517,'Martin Luther','posts his Ninety-Five Theses.','Martinho Lutero','publica suas 95 Teses.'],
+[1519,'Magellan’s fleet','sets out to circle the globe.','A frota de Fernão de Magalhães','parte para dar a volta ao mundo.'],
+[1521,'Hernán Cortés','captures Tenochtitlan.','Hernán Cortés','conquista Tenochtitlan.'],
+[1534,'The Act of Supremacy','makes Henry VIII head of the English church.','O Ato de Supremacia','faz de Henrique VIII chefe da Igreja inglesa.'],
+[1543,'Copernicus','publishes his sun-centered system.','Copérnico','publica seu sistema heliocêntrico.'],
+[1555,'The Peace of Augsburg','settles religion in the Empire.','A Paz de Augsburgo','resolve a questão religiosa no Império.'],
+[1558,'Elizabeth I','becomes Queen of England.','Elizabeth I','torna-se rainha da Inglaterra.'],
+[1565,'St. Augustine, Florida,','is founded by Spain.','Santo Agostinho, na Flórida,','é fundada pela Espanha.'],
+[1571,'The Holy League','defeats the Ottoman fleet at Lepanto.','A Santa Liga','derrota a frota otomana em Lepanto.'],
+[1582,'The Gregorian calendar','is introduced.','O calendário gregoriano','é introduzido.'],
+[1588,'The Spanish Armada','is defeated.','A Armada Espanhola','é derrotada.'],
+[1600,'The East India Company','is chartered in London.','A Companhia das Índias Orientais','é fundada em Londres.'],
+[1607,'Jamestown','is founded in Virginia.','Jamestown','é fundada na Virgínia.'],
+[1611,'The King James Bible','is published.','A Bíblia do Rei Jaime','é publicada.'],
+[1618,'The Thirty Years’ War','begins.','A Guerra dos Trinta Anos','começa.'],
+[1620,'The Mayflower','lands its Pilgrims at Plymouth.','O Mayflower','desembarca os peregrinos em Plymouth.'],
+[1630,'John Winthrop’s fleet','founds Boston.','A frota de John Winthrop','funda Boston.'],
+[1636,'Harvard College','is founded.','O Harvard College','é fundado.'],
+[1642,'The English Civil War','begins.','A Guerra Civil Inglesa','começa.'],
+[1648,'The Peace of Westphalia','ends the Thirty Years’ War.','A Paz de Vestfália','encerra a Guerra dos Trinta Anos.'],
+[1649,'King Charles I','is executed in London.','O rei Carlos I','é executado em Londres.'],
+[1660,'Charles II','is restored to the throne.','Carlos II','é restaurado ao trono.'],
+[1664,'New Amsterdam','becomes English New York.','Nova Amsterdã','torna-se a inglesa Nova York.'],
+[1666,'The Great Fire','sweeps London.','O Grande Incêndio','devasta Londres.'],
+[1675,'King Philip’s War','erupts in New England.','A Guerra do Rei Filipe','eclode na Nova Inglaterra.'],
+[1682,'William Penn','founds Philadelphia.','William Penn','funda a Filadélfia.'],
+[1687,'Isaac Newton','publishes the Principia.','Isaac Newton','publica os Principia.'],
+[1688,'The Glorious Revolution','brings William and Mary to power.','A Revolução Gloriosa','leva Guilherme e Maria ao poder.'],
+[1692,'The Salem witch trials','grip Massachusetts.','Os julgamentos das bruxas de Salem','abalam Massachusetts.'],
+[1701,'Yale','is founded in Connecticut.','Yale','é fundada em Connecticut.'],
+[1707,'The Acts of Union','create Great Britain.','Os Atos de União','criam a Grã-Bretanha.'],
+[1718,'New Orleans','is founded by the French.','Nova Orleans','é fundada pelos franceses.'],
+[1720,'The South Sea Bubble','bursts in London.','A Bolha dos Mares do Sul','estoura em Londres.'],
+[1732,'Georgia','is chartered as the last of the thirteen colonies.','A Geórgia','é fundada como última das treze colônias.'],
+[1740,'The Great Awakening','sweeps the colonies.','O Grande Despertar','varre as colônias.'],
+[1745,'Bonnie Prince Charlie','leads the Jacobite rising.','O príncipe Carlos Eduardo','lidera o levante jacobita.'],
+[1752,'Britain','adopts the Gregorian calendar.','A Grã-Bretanha','adota o calendário gregoriano.'],
+[1754,'The French and Indian War','begins.','A Guerra Franco-Indígena','começa.'],
+[1755,'An earthquake','destroys Lisbon.','Um terremoto','destrói Lisboa.'],
+[1763,'The Treaty of Paris','ends the Seven Years’ War.','O Tratado de Paris','encerra a Guerra dos Sete Anos.'],
+[1765,'The Stamp Act','angers the American colonies.','A Lei do Selo','revolta as colônias americanas.'],
+[1770,'The Boston Massacre','inflames the colonies.','O Massacre de Boston','inflama as colônias.'],
+[1773,'The Boston Tea Party','protests British taxes.','A Festa do Chá de Boston','protesta contra impostos britânicos.'],
+[1775,'Shots at Lexington and Concord','open the Revolution.','Os tiros de Lexington e Concord','iniciam a Revolução.'],
+[1776,'The Declaration of Independence','is signed.','A Declaração de Independência','é assinada.'],
+[1781,'Cornwallis','surrenders at Yorktown.','Cornwallis','se rende em Yorktown.'],
+[1783,'The Treaty of Paris','recognizes American independence.','O Tratado de Paris','reconhece a independência americana.'],
+[1787,'The U.S. Constitution','is signed in Philadelphia.','A Constituição dos EUA','é assinada na Filadélfia.'],
+[1789,'George Washington','is inaugurated; the Bastille falls in Paris.','George Washington','toma posse; a Bastilha cai em Paris.'],
+[1793,'Eli Whitney','invents the cotton gin.','Eli Whitney','inventa o descaroçador de algodão.'],
+[1800,'Washington, D.C.,','becomes the national capital.','Washington, D.C.,','torna-se a capital dos EUA.'],
+[1803,'The Louisiana Purchase','doubles the United States.','A Compra da Louisiana','dobra o território dos EUA.'],
+[1804,'Lewis and Clark','set out for the Pacific.','Lewis e Clark','partem rumo ao Pacífico.'],
+[1807,'Robert Fulton’s steamboat','plies the Hudson.','O barco a vapor de Robert Fulton','navega o rio Hudson.'],
+[1812,'The War of 1812','begins with Britain.','A Guerra de 1812','começa contra a Grã-Bretanha.'],
+[1815,'Napoleon','is defeated at Waterloo.','Napoleão','é derrotado em Waterloo.'],
+[1820,'The Missouri Compromise','is passed.','O Compromisso do Missouri','é aprovado.'],
+[1825,'The Erie Canal','opens.','O Canal Erie','é inaugurado.'],
+[1828,'Andrew Jackson','is elected President.','Andrew Jackson','é eleito presidente.'],
+[1830,'The Indian Removal Act','becomes law.','A Lei de Remoção dos Índios','entra em vigor.'],
+[1836,'The Alamo','falls in Texas.','O Álamo','cai no Texas.'],
+[1838,'The Trail of Tears','forces the Cherokee west.','A Trilha das Lágrimas','força os cherokees para o oeste.'],
+[1844,'Samuel Morse','sends the first long-distance telegraph message.','Samuel Morse','envia a primeira mensagem telegráfica de longa distância.'],
+[1846,'The Mexican–American War','begins.','A Guerra Mexicano-Americana','começa.'],
+[1848,'Gold','is discovered in California.','Ouro','é descoberto na Califórnia.'],
+[1854,'The Kansas–Nebraska Act','reopens the slavery fight.','A Lei Kansas–Nebraska','reabre a luta sobre a escravidão.'],
+[1857,'The Dred Scott decision','is handed down.','A decisão Dred Scott','é anunciada.'],
+[1859,'John Brown','raids Harpers Ferry.','John Brown','ataca Harpers Ferry.'],
+[1861,'The Civil War','begins at Fort Sumter.','A Guerra Civil Americana','começa no Forte Sumter.'],
+[1863,'The Emancipation Proclamation','takes effect; Gettysburg is fought.','A Proclamação de Emancipação','entra em vigor; trava-se Gettysburg.'],
+[1865,'The Civil War ends;','President Lincoln is assassinated.','A Guerra Civil termina;','o presidente Lincoln é assassinado.'],
+[1869,'The transcontinental railroad','is completed.','A ferrovia transcontinental','é concluída.'],
+[1871,'The Great Chicago Fire','burns the city.','O Grande Incêndio de Chicago','consome a cidade.'],
+[1876,'Alexander Graham Bell','patents the telephone.','Alexander Graham Bell','patenteia o telefone.'],
+[1879,'Thomas Edison','demonstrates a lasting light bulb.','Thomas Edison','demonstra uma lâmpada duradoura.'],
+[1883,'The Brooklyn Bridge','opens.','A Ponte do Brooklyn','é inaugurada.'],
+[1886,'The Statue of Liberty','is dedicated.','A Estátua da Liberdade','é inaugurada.'],
+[1889,'The Oklahoma Land Run','opens the Unassigned Lands.','A Corrida por Terras de Oklahoma','abre as terras não designadas.'],
+[1890,'Wounded Knee','ends the Plains wars in tragedy.','Wounded Knee','encerra tragicamente as guerras das Planícies.'],
+[1892,'Ellis Island','opens to immigrants.','Ellis Island','abre-se aos imigrantes.'],
+[1896,'The first modern Olympics','are held in Athens.','Os primeiros Jogos Olímpicos modernos','acontecem em Atenas.'],
+[1898,'The Spanish–American War','is fought.','A Guerra Hispano-Americana','é travada.'],
+[1901,'President McKinley','is assassinated.','O presidente McKinley','é assassinado.'],
+[1903,'The Wright brothers','make the first powered flight.','Os irmãos Wright','fazem o primeiro voo motorizado.'],
+[1906,'An earthquake','levels San Francisco.','Um terremoto','arrasa São Francisco.'],
+[1908,'Ford’s Model T','goes on sale.','O Ford Modelo T','chega ao mercado.'],
+[1912,'The Titanic','sinks in the North Atlantic.','O Titanic','afunda no Atlântico Norte.'],
+[1914,'The Great War','begins in Europe.','A Grande Guerra','começa na Europa.'],
+[1917,'The United States','enters the World War.','Os Estados Unidos','entram na Guerra Mundial.'],
+[1918,'The Armistice','ends the World War.','O Armistício','encerra a Guerra Mundial.'],
+[1920,'The 19th Amendment','gives women the vote.','A 19ª Emenda','garante o voto às mulheres.'],
+[1927,'Charles Lindbergh','flies solo across the Atlantic.','Charles Lindbergh','cruza o Atlântico sozinho.'],
+[1929,'The stock market','crashes.','A Bolsa de Nova York','quebra.'],
+[1933,'Franklin D. Roosevelt','launches the New Deal.','Franklin D. Roosevelt','lança o New Deal.'],
+[1935,'The Social Security Act','becomes law.','A Lei da Previdência Social','entra em vigor.'],
+[1939,'World War II','begins in Europe.','A Segunda Guerra Mundial','começa na Europa.'],
+[1941,'Pearl Harbor','is attacked.','Pearl Harbor','é atacada.'],
+[1944,'Allied forces','land at Normandy on D-Day.','As forças aliadas','desembarcam na Normandia no Dia D.'],
+[1945,'World War II','ends.','A Segunda Guerra Mundial','termina.'],
+[1947,'Jackie Robinson','breaks baseball’s color line.','Jackie Robinson','quebra a barreira racial do beisebol.'],
+[1950,'The Korean War','begins.','A Guerra da Coreia','começa.'],
+[1954,'Brown v. Board of Education','outlaws school segregation.','Brown v. Board of Education','proíbe a segregação escolar.'],
+[1957,'Sputnik','opens the Space Age.','O Sputnik','inaugura a Era Espacial.'],
+[1963,'President Kennedy','is assassinated in Dallas.','O presidente Kennedy','é assassinado em Dallas.'],
+[1969,'Apollo 11','lands on the Moon.','A Apollo 11','pousa na Lua.'],
+[1974,'President Nixon','resigns.','O presidente Nixon','renuncia.'],
+[1976,'The United States','celebrates its Bicentennial.','Os Estados Unidos','celebram seu bicentenário.'],
+[1981,'The space shuttle Columbia','makes its first flight.','O ônibus espacial Columbia','faz seu primeiro voo.'],
+[1986,'The Challenger','is lost after launch.','O Challenger','explode após o lançamento.'],
+[1989,'The Berlin Wall','falls.','O Muro de Berlim','cai.'],
+[1991,'The Soviet Union','dissolves.','A União Soviética','se dissolve.'],
+[1994,'Nelson Mandela','is elected President of South Africa.','Nelson Mandela','é eleito presidente da África do Sul.'],
+[1998,'Google','is founded.','O Google','é fundado.'],
+[2001,'Terrorist attacks','strike New York and Washington.','Ataques terroristas','atingem Nova York e Washington.'],
+[2003,'The Human Genome Project','is completed.','O Projeto Genoma Humano','é concluído.'],
+[2005,'Hurricane Katrina','devastates the Gulf Coast.','O furacão Katrina','devasta a Costa do Golfo.']
+];
+const CHRON_BR=[
+[1500,'Pedro Álvares Cabral','reaches the coast of Brazil.','Pedro Álvares Cabral','chega ao litoral do Brasil.'],
+[1532,'São Vicente','is founded by Martim Afonso de Sousa.','São Vicente','é fundada por Martim Afonso de Sousa.'],
+[1549,'Salvador','is founded as Brazil’s first capital.','Salvador','é fundada como primeira capital do Brasil.'],
+[1554,'São Paulo','is founded by Jesuit missionaries.','São Paulo','é fundada pelos jesuítas.'],
+[1565,'Rio de Janeiro','is founded.','O Rio de Janeiro','é fundado.'],
+[1585,'Filipeia (João Pessoa)','is founded in Paraíba.','Filipeia (João Pessoa)','é fundada na Paraíba.'],
+[1630,'The Dutch','seize Pernambuco.','Os holandeses','invadem Pernambuco.'],
+[1654,'The Dutch','are expelled from Pernambuco.','Os holandeses','são expulsos de Pernambuco.'],
+[1695,'Zumbi dos Palmares','is killed; gold is found in Minas Gerais.','Zumbi dos Palmares','é morto; descobre-se ouro em Minas Gerais.'],
+[1763,'The capital','moves from Salvador to Rio de Janeiro.','A capital','muda de Salvador para o Rio de Janeiro.'],
+[1792,'Tiradentes','is executed after the Inconfidência Mineira.','Tiradentes','é executado após a Inconfidência Mineira.'],
+[1808,'The Portuguese royal family','arrives in Brazil.','A família real portuguesa','chega ao Brasil.'],
+[1815,'Brazil','is raised to a kingdom united with Portugal.','O Brasil','é elevado a Reino Unido a Portugal e Algarves.'],
+[1822,'Dom Pedro','declares Brazil’s independence.','Dom Pedro','proclama a independência do Brasil.'],
+[1824,'Brazil’s first Constitution','is granted; the Confederation of the Equator rises in the Northeast.','A primeira Constituição','é outorgada; a Confederação do Equador agita o Nordeste.'],
+[1831,'Pedro I','abdicates in favor of his son.','Dom Pedro I','abdica em favor do filho.'],
+[1840,'Pedro II','is declared of age and crowned emperor.','Dom Pedro II','tem a maioridade declarada e assume o trono.'],
+[1850,'The Eusébio de Queirós Law','ends the Atlantic slave trade to Brazil.','A Lei Eusébio de Queirós','extingue o tráfico negreiro.'],
+[1864,'The Paraguayan War','begins.','A Guerra do Paraguai','começa.'],
+[1871,'The Law of the Free Womb','frees children born to enslaved mothers.','A Lei do Ventre Livre','liberta os filhos de mães escravizadas.'],
+[1877,'The Great Drought','devastates the Northeast (1877–79).','A Grande Seca','devasta o Nordeste (1877–79).'],
+[1888,'The Golden Law','abolishes slavery in Brazil.','A Lei Áurea','abole a escravidão no Brasil.'],
+[1889,'The Republic','is proclaimed.','A República','é proclamada.'],
+[1897,'The War of Canudos','ends in the sertão of Bahia.','A Guerra de Canudos','termina no sertão baiano.'],
+[1904,'The Vaccine Revolt','shakes Rio de Janeiro.','A Revolta da Vacina','agita o Rio de Janeiro.'],
+[1915,'A great drought','strikes the Northeast.','A seca de 1915','castiga o Nordeste.'],
+[1922,'The Modern Art Week','opens in São Paulo.','A Semana de Arte Moderna','acontece em São Paulo.'],
+[1930,'Getúlio Vargas','takes power in the Revolution of 1930.','Getúlio Vargas','assume o poder com a Revolução de 1930.'],
+[1932,'São Paulo','rises in the Constitutionalist Revolution.','São Paulo','se levanta na Revolução Constitucionalista.'],
+[1937,'The Estado Novo','is declared.','O Estado Novo','é instaurado.'],
+[1942,'Brazil','enters World War II.','O Brasil','entra na Segunda Guerra Mundial.'],
+[1950,'Brazil','hosts the World Cup at the new Maracanã.','O Brasil','sedia a Copa do Mundo no novo Maracanã.'],
+[1954,'President Vargas','dies in the Catete Palace.','O presidente Vargas','morre no Palácio do Catete.'],
+[1958,'Brazil','wins its first World Cup in Sweden.','O Brasil','conquista sua primeira Copa, na Suécia.'],
+[1960,'Brasília','is inaugurated as the new capital.','Brasília','é inaugurada como nova capital.'],
+[1964,'A military coup','overthrows President Goulart.','Um golpe militar','depõe o presidente Goulart.'],
+[1968,'Institutional Act No. 5','hardens the military regime.','O AI-5','endurece o regime militar.'],
+[1970,'Brazil','wins its third World Cup in Mexico.','O Brasil','conquista o tricampeonato no México.'],
+[1984,'The Diretas Já movement','fills the streets.','O movimento Diretas Já','toma as ruas.'],
+[1985,'Military rule','ends with a civilian presidency.','O regime militar','termina com um presidente civil.'],
+[1988,'A new Constitution','is promulgated.','A nova Constituição','é promulgada.'],
+[1994,'The Plano Real','launches a new currency; Brazil wins a fourth World Cup.','O Plano Real','lança a nova moeda; o Brasil é tetracampeão.'],
+[2002,'Brazil','wins a fifth World Cup.','O Brasil','conquista o pentacampeonato.']
+];
+const chronStep=(tbl,y)=>{let v=null;for(const r of tbl){if(y>=r[0])v=r;else break}return v};
+const chronInterp=(tbl,y)=>{if(y<=tbl[0][0])return tbl[0][1];for(let i=1;i<tbl.length;i++)if(y<=tbl[i][0]){let [a,va]=tbl[i-1],[b,vb]=tbl[i];return va+(vb-va)*(y-a)/(b-a)}return tbl[tbl.length-1][1]};
+const CHRON_USPOP=[[1700,.25],[1750,1.17],[1776,2.5],[1790,3.93],[1800,5.31],[1810,7.24],[1820,9.64],[1830,12.87],[1840,17.07],[1850,23.19],[1860,31.44],[1870,38.56],[1880,50.19],[1890,62.98],[1900,76.21],[1910,92.23],[1920,106.02],[1930,123.2],[1940,132.16],[1950,151.33],[1960,179.32],[1970,203.21],[1980,226.55],[1990,248.71],[2000,281.42],[2010,308.75]];
+const CHRON_ENGPOP=[[1400,2.5],[1500,2.6],[1550,3.0],[1600,4.1],[1650,5.3],[1700,5.2],[1750,5.9],[1800,8.7]];
+const CHRON_BRPOP=[[1500,.05],[1600,.1],[1700,.3],[1750,1.5],[1800,3.25],[1819,4.4],[1850,7.2],[1872,9.93],[1890,14.33],[1900,17.44],[1920,30.64],[1940,41.24],[1950,51.94],[1960,70.07],[1970,93.14],[1980,119.0],[1991,146.8],[2000,169.8],[2010,190.8]];
+const CHRON_STATES=[1787,1787,1787,1788,1788,1788,1788,1788,1788,1788,1788,1789,1790,1791,1792,1796,1803,1812,1816,1817,1818,1819,1820,1821,1836,1837,1845,1845,1846,1848,1850,1858,1859,1861,1863,1864,1867,1876,1889,1889,1889,1889,1890,1890,1896,1907,1912,1912,1959,1959];
+const CHRON_STAMP=[[1845,'5¢'],[1851,'3¢'],[1883,'2¢'],[1917,'3¢'],[1919,'2¢'],[1932,'3¢'],[1958,'4¢'],[1963,'5¢'],[1968,'6¢'],[1971,'8¢'],[1974,'10¢'],[1975,'13¢'],[1978,'15¢'],[1981,'18¢'],[1982,'20¢'],[1985,'22¢'],[1988,'25¢'],[1991,'29¢'],[1995,'32¢'],[1999,'33¢'],[2001,'34¢'],[2002,'37¢']];
+const CHRON_PRES=[[1789,'George Washington'],[1797,'John Adams'],[1801,'Thomas Jefferson'],[1809,'James Madison'],[1817,'James Monroe'],[1825,'John Quincy Adams'],[1829,'Andrew Jackson'],[1837,'Martin Van Buren'],[1841,'John Tyler']];
+const CHRON_ENGMON=[[1399,'Henry IV'],[1413,'Henry V'],[1422,'Henry VI'],[1461,'Edward IV'],[1483,'Richard III'],[1485,'Henry VII'],[1509,'Henry VIII'],[1547,'Edward VI'],[1553,'Mary I'],[1558,'Elizabeth I'],[1603,'James I'],[1625,'Charles I'],[1649,'Commonwealth'],[1660,'Charles II'],[1685,'James II'],[1689,'William & Mary'],[1702,'Anne'],[1714,'George I'],[1727,'George II'],[1760,'George III']];
+const CHRON_PTMON=[[1385,'João I'],[1433,'Duarte I'],[1438,'Afonso V'],[1481,'João II'],[1495,'Manuel I'],[1521,'João III'],[1557,'Sebastião'],[1578,'Henrique'],[1580,'Filipe I'],[1598,'Filipe II'],[1621,'Filipe III'],[1640,'João IV'],[1656,'Afonso VI'],[1683,'Pedro II'],[1706,'João V'],[1750,'José I'],[1777,'Maria I'],[1816,'João VI'],[1822,'Pedro I'],[1831,'Pedro II']];
+const CHRON_BRERA=[[1500,'Colonial Brazil','Brasil Colônia'],[1815,'United Kingdom with Portugal','Reino Unido'],[1822,'Empire of Brazil','Império'],[1889,'Old Republic','República Velha'],[1930,'Vargas Era','Era Vargas'],[1946,'Republic of 1946','República de 1946'],[1964,'Military regime','Regime militar'],[1985,'New Republic','Nova República']];
+
+function chronBirth(d){
+ let s=String(d||'').trim();
+ if(!s||/^(d\.|died|bef\.?|aft\.?|m\.|falec|fal\.)/i.test(s))return null;
+ let m=s.match(/^(?:(?:b\.|born|bap\.?|bapt\.?|n\.|nasc\.?|c\.|ca\.|circa|abt\.?|about|fl\.)\s*)*(\d{4})/i);
+ return m?+m[1]:null;
+}
+function chronDeath(d){let m=String(d||'').match(/[–—-]\s*(?:(?:c\.|ca\.|abt\.?|about|bef\.|aft\.|bet\.)\s*)?(\d{4})/);return m?+m[1]:null}
+const chronApprox=d=>/\b(c\.|ca\.|about|abt|fl\.)|\?/i.test(String(d||''));
+function chronYear(id){let c=CHRON[String(id)];if(c&&c.year)return +c.year;let x=P[id];return x?chronBirth(x.d):null}
+function chronEligible(id){let y=chronYear(id);return !!(P[id]&&y&&y<=2005)}
+function chronAlive(k,y){
+ let x=P[k];if(!x)return false;let b=chronBirth(x.d);if(!b||b>y)return false;
+ let dd=chronDeath(x.d);if(dd)return dd>=y;
+ if(/\bd\.|died|falec/i.test(x.d))return false;
+ return y-b<=85;
+}
+function chronPrep(){
+ if(CHRON_GEN)return;
+ CHRON_SPADJ=new Map;
+ const add=(a,b)=>{if(a===b)return;if(!CHRON_SPADJ.has(a))CHRON_SPADJ.set(a,new Set);CHRON_SPADJ.get(a).add(b)};
+ for(const [a,b,t] of edges)if(t==='spouse'||t==='former spouse'){add(String(a),String(b));add(String(b),String(a))}
+ for(const x of all){const ps=parents(x.i);for(const p of ps)for(const q of ps)if(p.i!==q.i)add(p.i,q.i)}
+ const root=String(CFG.chronicleRoot||CFG.defaultFocus||'1');
+ CHRON_GEN=new Map;
+ if(P[root]){CHRON_GEN.set(root,0);const q=[root];for(let h=0;h<q.length;h++){const k=q[h],g=CHRON_GEN.get(k);
+  for(const p of parents(k))if(!CHRON_GEN.has(p.i)){CHRON_GEN.set(p.i,g+1);q.push(p.i)}
+  for(const c of children(k))if(!CHRON_GEN.has(c.i)){CHRON_GEN.set(c.i,g-1);q.push(c.i)}
+  for(const s of (CHRON_SPADJ.get(k)||[]))if(!CHRON_GEN.has(s)){CHRON_GEN.set(s,g);q.push(s)}}}
+ CHRON_SEC=new Map;
+ const secOf=k=>{
+  if(CHRON_SEC.has(k))return CHRON_SEC.get(k);
+  const b=(P[k]&&P[k].branch)||'shared';CHRON_SEC.set(k,b);
+  if(b==='shared'){const ps=parents(k);if(ps.length){const s=new Set(ps.map(p=>secOf(p.i)));if(s.size===1){const v=[...s][0];if(v!=='shared')CHRON_SEC.set(k,v)}}}
+  return CHRON_SEC.get(k)};
+ for(const x of all)secOf(x.i);
+ CHRON_WALL=new Set(Array.isArray(CFG.chronicleWalls)?CFG.chronicleWalls:[]);
+ if(!Array.isArray(CFG.chronicleWalls))for(const [a,b,t] of edges)if(t==='former spouse'){
+  const o=String(a)===root?String(b):String(b)===root?String(a):null;
+  if(o&&P[o]){const s=CHRON_SEC.get(o);if(s&&s!=='shared'&&s!==CHRON_SEC.get(root))CHRON_WALL.add(s)}}
+ CHRON_WALL.delete('shared');
+ CHRON_NAMES=all.map(x=>{const toks=String(x.n).replace(/[“”"(),.]/g,' ').split(/\s+/).filter(t=>t&&!/^(Sr|Jr|Dr|Sgt|Rev|Capt|Lt|Hon|Pvt|Deacon|Elder|Governor|Esq|II|III|IV|V)$/.test(t));
+  const pats=new Set;if(toks.length>=2){pats.add(toks.join(' '));pats.add(toks[0]+' '+toks[toks.length-1])}
+  return [x.i,[...pats].filter(p=>p.length>=7)]});
+}
+function chronCross(x){x=String(x);const g=CHRON_GEN.get(x);return (g!==undefined&&g<=0)||(P[x].branch==='shared'&&CHRON_SEC.get(x)!=='shared')}
+function chronAllowed(x,k){
+ x=String(x);k=String(k);if(x===k)return true;
+ const sx=CHRON_SEC.get(x),sk=CHRON_SEC.get(k);
+ if(chronCross(x)){if(CHRON_WALL.has(sx))return sk===sx;return !CHRON_WALL.has(sk)}
+ return sk===sx;
+}
+// Drop any sentence that names someone outside the allowed pool (keeps auto text inside the boundary rules)
+function chronClean(x,text){
+ const root=String(CFG.chronicleRoot||CFG.defaultFocus||'1');
+ const bad=[];
+ for(const [k,pats] of CHRON_NAMES)if(!chronAllowed(x,k))bad.push(...pats);
+ if(CHRON_WALL.has(CHRON_SEC.get(String(x)))){if(P[root])bad.push(P[root].n.split(/\s+/)[0])}
+ else for(const [a,b,t] of edges)if(t==='former spouse'){const o=String(a)===root?String(b):String(b)===root?String(a):null;if(o&&P[o])bad.push(P[o].n.split(/\s+/)[0])}
+ const norm=s=>s.replace(/[“”"(),.]/g,' ').replace(/\s+/g,' ');
+ return String(text||'').split(/(?<=[.!?])\s+/).filter(s=>{const n=' '+norm(s)+' ';return !bad.some(p=>n.includes(' '+p+' ')||n.includes(' '+p+'’')||n.includes(' '+p+"'"))}).join(' ');
+}
+function chronDist(x,block){
+ x=String(x);const D=new Map([[x,0]]),q=[x];
+ for(let h=0;h<q.length;h++){const a=q[h],d=D.get(a);if(d>=6)continue;
+  for(const b of [...parents(a).map(p=>p.i),...children(a).map(c=>c.i),...(CHRON_SPADJ.get(a)||[])]){
+   if(D.has(b)||(block&&block.has(b))||!chronAllowed(x,b))continue;D.set(b,d+1);q.push(b)}}
+ return D;
+}
+function chronRoster(x,y){
+ x=String(x);const block=new Set(CHRON_SPADJ.get(x)||[]);const st=[...children(x)];
+ while(st.length){const c=st.pop();if(block.has(c.i))continue;block.add(c.i);st.push(...children(c.i))}
+ const D=chronDist(x,block);
+ return [...D.keys()].filter(k=>k!==x&&chronAlive(k,y)).sort((a,b)=>D.get(a)-D.get(b)||chronBirth(P[a].d)-chronBirth(P[b].d)).slice(0,10)
+  .map(k=>({k,age:y-chronBirth(P[k].d),approx:chronApprox(P[k].d),rel:_relationship(x,k)}));
+}
+function chronElsewhere(x,y,rosterKeys){
+ x=String(x);const t=CT(),D=chronDist(x,null),near=k=>D.has(String(k))?D.get(String(k)):99,out=[],seen=new Set([x]);
+ const evs=(E||[]).filter(e=>+e[0]===y&&e[2]&&P[e[2]]&&String(e[2])!==x&&chronAllowed(x,e[2])).sort((a,b)=>near(a[2])-near(b[2]));
+ for(const e of evs){const k=String(e[2]);if(seen.has(k))continue;const txt=chronClean(x,pickLang(e[1]));if(!txt)continue;seen.add(k);const pl=pickLang(e[5]);out.push({bold:(pl||P[k].n)+' —',text:txt});if(out.length>=2)return out}
+ const pool=all.filter(p=>!seen.has(String(p.i))&&chronAllowed(x,p.i));
+ const bd=pool.filter(p=>chronBirth(p.d)===y||chronDeath(p.d)===y).sort((a,b)=>near(a.i)-near(b.i));
+ for(const p of bd){if(out.length>=2)return out;seen.add(String(p.i));out.push({bold:p.n,text:chronBirth(p.d)===y?t.born:t.died})}
+ const nb=pool.filter(p=>!seen.has(String(p.i))&&!rosterKeys.has(String(p.i))&&notable.has(String(p.i))&&chronAlive(p.i,y)).sort((a,b)=>near(a.i)-near(b.i));
+ for(const p of nb){if(out.length>=2)return out;const r=chronClean(x,nReason(p.i));if(!r)continue;out.push({bold:p.n+', '+(y-chronBirth(p.d))+(lang==='pt'?' anos —':' —'),text:r})}
+ return out;
+}
+function chronHeadlines(y){
+ const pick=(arr,n,w)=>arr.map(r=>[Math.abs(r[0]-y),r]).filter(([d])=>d<=w).sort((a,b)=>a[0]-b[0]||a[1][0]-b[1][0]).slice(0,n).map(([,r])=>r);
+ const br=CFG.mapMode==='br';
+ let list=br?[...pick(CHRON_BR,2,20),...pick(CHRON_WORLD,2,15)]:pick(CHRON_WORLD,4,15);
+ if(list.length<3)list=[...list,...pick(br?CHRON_BR:CHRON_WORLD,4,80).filter(r=>!list.includes(r))].slice(0,4);
+ list.sort((a,b)=>a[0]-b[0]);
+ const pt=lang==='pt';
+ return list.map(r=>({bold:(r[0]===y?'':r[0]+' · ')+(pt?r[3]:r[1]),text:pt?r[4]:r[2]}));
+}
+function chronStats(y){
+ const t=CT(),pt=lang==='pt',br=CFG.mapMode==='br';
+ const mil=v=>v>=1?'c. '+(v>=10?Math.round(v):v.toFixed(1)).toString().replace('.',pt?',':'.')+t.mil:'c. '+Math.round(v*1000)+t.th;
+ if(br){
+  const s=[];
+  if(y>=1500)s.push({value:mil(chronInterp(CHRON_BRPOP,y)),label:t.popBr});
+  const era=chronStep(CHRON_BRERA,y);s.push({value:era?(pt?era[2]:era[1]):(pt?'Antes de Cabral':'Before Cabral'),label:t.eraBr});
+  if(y>=1889)s.push({value:y>=1960?'Brasília':'Rio de Janeiro',label:t.capBr});
+  else{const m=chronStep(CHRON_PTMON,y);s.push({value:m?m[1]:'—',label:y>=1822?(pt?'Imperador':'Emperor'):t.monPt})}
+  if(s.length<3)s.push({value:String(y-1500).replace('-',''),label:y<1500?(pt?'Anos antes de Cabral':'Years before Cabral'):(pt?'Anos desde Cabral':'Years since Cabral')});
+  return s.slice(0,3);
+ }
+ if(y<1776){
+  const m=chronStep(CHRON_ENGMON,y);
+  return [{value:m?m[1]:'—',label:t.monarch},{value:mil(chronInterp(CHRON_ENGPOP,y)),label:t.popEng},
+   y>=1700?{value:mil(chronInterp(CHRON_USPOP,y)),label:t.popCol}:{value:String(1776-y),label:t.toDecl}];
+ }
+ const st=CHRON_STATES.filter(v=>v<=y).length;
+ const third=y>=1845?{value:chronStep(CHRON_STAMP,y)[1],label:t.stamp}:(y>=1789?{value:chronStep(CHRON_PRES,y)[1],label:t.pres}:{value:String(y-1776),label:t.sinceDecl});
+ return [{value:mil(chronInterp(CHRON_USPOP,y)),label:t.popUS},{value:String(st||13),label:t.states},third];
+}
+function chronDateLabel(x,y,place){
+ const pt=lang==='pt',bio=pBio(x).replace(/<[^>]+>/g,'');
+ let m=null,mi=-1,day=0;
+ if(pt){const re=new RegExp('(\\d{1,2})º?\\s+de\\s+('+I18N.pt.months.join('|')+')\\s+de\\s+(\\d{4})','i');const r=bio.match(re);if(r&&+r[3]===y){mi=I18N.pt.months.findIndex(n=>n.toLowerCase()===r[2].toLowerCase());day=+r[1]}}
+ else{const re=new RegExp('('+I18N.en.months.join('|')+')\\s+(\\d{1,2}),\\s+(\\d{4})');const r=bio.match(re);if(r&&+r[3]===y){mi=I18N.en.months.indexOf(r[1]);day=+r[2]}}
+ if(mi>=0&&day>=1&&day<=31){
+  const dt=new Date(Date.UTC(y,mi,day));
+  const opts=y>=1752?{weekday:'long',year:'numeric',month:'long',day:'numeric',timeZone:'UTC'}:{year:'numeric',month:'long',day:'numeric',timeZone:'UTC'};
+  let lbl=dt.toLocaleDateString(pt?'pt-BR':'en-US',opts);if(pt)lbl=lbl.charAt(0).toUpperCase()+lbl.slice(1);
+  return {exact:lbl,label:lbl};
+ }
+ return {exact:'',label:y+(place?' · '+place:'')};
+}
+const chronFirstSentences=(s,n)=>String(s||'').split(/(?<=[.!?])\s+/).slice(0,n).join(' ');
+function chronAuto(x,y){
+ const t=CT(),pt=lang==='pt',fl=/^fl\./i.test(x.d);
+ const place=(pPlace(x)||'').split(/\s+(?:to|para|até)\s+|;|→/)[0].trim();
+ const dl=chronDateLabel(x,y,place);
+ const ps=parents(x.i).filter(p=>chronAllowed(x.i,p.i)).map(p=>p.n);
+ const parTxt=ps.length>1?ps.slice(0,-1).join(', ')+t.and+ps[ps.length-1]:(ps[0]||'');
+ const lead=[];
+ const dateline=place?place.toUpperCase()+'—':'';
+ lead.push(dateline+x.n+' '+(fl?fmt(t.fl,{y}):(dl.exact?fmt(t.bornOn,{d:dl.exact}):fmt(t.bornIn,{y}))+(parTxt?fmt(t.to,{p:parTxt}):'')+'.'));
+ const paras=pBio(x).replace(/<[^>]+>/g,'').split('~').map(s=>chronClean(x.i,s.trim())).filter(Boolean);
+ if(paras[0])lead.push(chronFirstSentences(paras[0],3));
+ if(paras[1])lead.push(chronFirstSentences(paras[1],2));
+ return {dateLabel:dl.label,place:pPlace(x)||place,headline:fmt(fl?t.hlFl:t.hlBorn,{n:x.n}),deck:chronClean(x.i,nReason(x.i))||t.autoDeck,leadStory:lead,elsewhere:null,worldHeadlines:null,stats:null,auto:true};
+}
+function chronSvg(y){
+ const t=CT(),ink='#4a3826',fill='#e3d3ae',pale='#efe3c6';
+ let era,body;
+ if(y<1600){era=lang==='pt'?'séculos XV–XVI':'1400s–1500s';
+  body=`<path d="M0 270 Q120 225 240 255 T480 245 T600 255 V340 H0Z" fill="${fill}"/><g fill="${pale}" stroke="${ink}" stroke-width="2.5"><rect x="190" y="150" width="220" height="110"/><rect x="160" y="110" width="60" height="150"/><rect x="380" y="110" width="60" height="150"/><rect x="270" y="90" width="60" height="170"/></g><g fill="${ink}"><path d="M160 110h12v-14h12v14h12v-14h12v14h12v-14h0z"/><path d="M380 110h12v-14h12v14h12v-14h12v14h12v-14z"/><path d="M270 90h12v-14h12v14h12v-14h12v14h12v-14z"/><path d="M280 260v-46a20 20 0 0 1 40 0v46z"/><rect x="183" y="140" width="12" height="22" rx="6"/><rect x="403" y="140" width="12" height="22" rx="6"/><rect x="293" y="118" width="14" height="26" rx="7"/></g><path d="M300 76V38" stroke="${ink}" stroke-width="2.5"/><path d="M300 40 L338 50 L300 60Z" fill="#8a5a2e" stroke="${ink}" stroke-width="1.5"/><path d="M60 300 Q300 285 540 300" stroke="${ink}" stroke-width="1.2" fill="none" opacity=".5"/>`}
+ else if(y<1700){era=lang==='pt'?'século XVII':'1600s';
+  body=`<g stroke="${ink}" stroke-width="1.4" fill="none" opacity=".55">${[255,272,289,306].map(v=>`<path d="M0 ${v} q25 -9 50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0"/>`).join('')}</g><path d="M150 230 H460 L425 275 H185Z" fill="#8a6a44" stroke="${ink}" stroke-width="2.5"/><path d="M160 230 l-12 -22 h60 v22z M400 230 v-30 h52 l10 30z" fill="#a07e56" stroke="${ink}" stroke-width="2"/><g stroke="${ink}" stroke-width="3"><path d="M245 230V70"/><path d="M335 230V55"/><path d="M415 230V105"/></g><g fill="${pale}" stroke="${ink}" stroke-width="2"><path d="M205 90 Q245 105 285 90 V150 Q245 165 205 150Z"/><path d="M200 160 Q245 176 290 160 V215 Q245 228 200 215Z"/><path d="M292 75 Q335 92 378 75 V140 Q335 156 292 140Z"/><path d="M287 150 Q335 168 383 150 V212 Q335 226 287 212Z"/><path d="M385 118 Q415 130 445 118 V200 Q415 212 385 200Z"/></g><path d="M335 55 l26 7 -26 7z" fill="#8a5a2e"/>`}
+ else if(y<1800){era=lang==='pt'?'século XVIII':'1700s';
+  body=`<path d="M0 285 H600 V340 H0Z" fill="${fill}"/><g fill="${pale}" stroke="${ink}" stroke-width="2.5"><rect x="190" y="170" width="220" height="115"/><path d="M180 172 L300 105 L420 172Z"/><rect x="275" y="80" width="50" height="92"/><path d="M270 82 L300 30 L330 82Z"/></g><g fill="${ink}" opacity=".85">${[212,252,338,378].map(v=>`<rect x="${v}" y="195" width="18" height="30"/>`).join('')}<path d="M285 285v-45a15 15 0 0 1 30 0v45z"/><circle cx="300" cy="125" r="9"/></g><g fill="#9c8a62" stroke="${ink}" stroke-width="1.5"><circle cx="100" cy="225" r="42"/><circle cx="510" cy="220" r="46"/></g><g stroke="${ink}" stroke-width="3"><path d="M100 265v20"/><path d="M510 265v20"/></g>`}
+ else if(y<1900){era=lang==='pt'?'século XIX':'1800s';
+  body=`<g stroke="${ink}" stroke-width="2"><path d="M0 288 H600"/><path d="M0 300 H600"/>${Array.from({length:20},(_,i)=>`<path d="M${i*32} 286 v16"/>`).join('')}</g><g fill="#7d6444" stroke="${ink}" stroke-width="2.5"><rect x="170" y="190" width="200" height="70" rx="8"/><rect x="370" y="150" width="90" height="110"/><path d="M200 190 V140 h30 l10 -20 h-50 l10 20 h0z"/><rect x="380" y="165" width="70" height="40" fill="${pale}"/><path d="M120 262 L170 230 V262Z"/></g><g fill="${pale}" stroke="${ink}" stroke-width="3"><circle cx="215" cy="268" r="20"/><circle cx="280" cy="268" r="20"/><circle cx="345" cy="268" r="20"/><circle cx="420" cy="262" r="26"/></g><path d="M196 268 H364" stroke="${ink}" stroke-width="4"/><g fill="${pale}" stroke="${ink}" stroke-width="1.5" opacity=".9"><circle cx="215" cy="100" r="18"/><circle cx="185" cy="72" r="24"/><circle cx="145" cy="52" r="28"/><circle cx="95" cy="44" r="30"/></g>`}
+ else{era=lang==='pt'?'séculos XX–XXI':'1900s–2000s';
+  body=`<path d="M0 270 Q150 255 300 265 T600 262 V340 H0Z" fill="${fill}"/><g fill="${pale}" stroke="${ink}" stroke-width="2.5"><rect x="250" y="175" width="170" height="95"/><path d="M238 178 L335 118 L432 178Z"/><rect x="380" y="128" width="18" height="34"/></g><g fill="${ink}" opacity=".85"><rect x="272" y="200" width="26" height="28"/><rect x="372" y="200" width="26" height="28"/><rect x="320" y="222" width="30" height="48"/></g><g stroke="${ink}" stroke-width="3" fill="none"><path d="M140 270 L160 120 L180 270"/><path d="M147 220 H173 M152 180 H168"/></g><g fill="${pale}" stroke="${ink}" stroke-width="2"><circle cx="160" cy="112" r="6"/>${[0,90,180,270].map(a=>`<path transform="rotate(${a+20} 160 112)" d="M160 112 L160 62 L172 68 L166 112Z"/>`).join('')}</g><g stroke="${ink}" stroke-width="2">${[460,490,520,550,580].map(v=>`<path d="M${v} 262 v-30"/>`).join('')}<path d="M450 242 H590 M450 252 H590"/></g>`}
+ return {html:`<svg viewBox="0 0 600 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${fmt(t.illus,{e:era})}"><rect width="600" height="340" fill="${pale}"/><g stroke="${ink}" opacity=".08">${Array.from({length:34},(_,i)=>`<path d="M0 ${i*10+5} H600"/>`).join('')}</g>${body}<rect x="9" y="9" width="582" height="322" fill="none" stroke="${ink}" stroke-width="2"/><rect x="15" y="15" width="570" height="310" fill="none" stroke="${ink}" stroke-width=".8"/></svg>`,caption:fmt(t.illus,{e:era})};
+}
+function chronImage(x,pre,y){
+ const ok=sid=>sid!==undefined&&sid!==null&&S[sid]&&photos[sid];
+ const pic=sid=>({sid,html:`<button class="chron-imgbtn" onclick="inspect(${sid})"><img src="${photos[sid]}" alt="${String(sTitle(S[sid])).replace(/"/g,'&quot;')}"></button>`});
+ if(pre&&ok(pre.imageSourceId))return {...pic(pre.imageSourceId),caption:pre.imageCaption||sTitle(S[pre.imageSourceId])};
+ const pr=portraits[String(x.i)];
+ if(ok(pr))return {...pic(pr),caption:sTitle(S[pr])};
+ const own=x.s.find(sid=>ok(sid));
+ if(own!==undefined)return {...pic(own),caption:sTitle(S[own])};
+ const kin=[...parents(x.i),...[...(CHRON_SPADJ.get(String(x.i))||[])].map(k=>P[k]).filter(Boolean)].filter(p=>chronAllowed(x.i,p.i));
+ for(const k of kin){const p2=portraits[String(k.i)];if(ok(p2))return {...pic(p2),caption:sTitle(S[p2])+' — '+k.n}}
+ for(const k of kin){const a=k.s.find(sid=>ok(sid));if(a!==undefined)return {...pic(a),caption:sTitle(S[a])+' — '+k.n}}
+ return chronSvg(y);
+}
+function chronBtn(i){return chronEligible(i)?`<button class="chron-btn" onclick="openChronicle('${String(i).replace(/'/g,"\\'")}')">📰 ${CT().btn}</button>`:''}
+function openChronicle(id,fromBack=false){
+ id=String(id);if(!P[id]||!chronEligible(id))return;
+ syncUrl(focusId,{chronicle:id});
+ openModal({t:'ch',id},()=>{
+  chronPrep();
+  const x=P[id],pre=CHRON[id]||null,y=chronYear(id),t=CT(),fl=/^fl\./i.test(x.d);
+  const ed=pre?pre:chronAuto(x,y);
+  const roster=chronRoster(id,y);
+  const rosterKeys=new Set(roster.map(r=>r.k));
+  const img=chronImage(x,pre,y);
+  const world=(pre&&Array.isArray(pre.worldHeadlines)&&pre.worldHeadlines.length)?pre.worldHeadlines:chronHeadlines(y);
+  const els=(pre&&Array.isArray(pre.elsewhere))?pre.elsewhere:chronElsewhere(id,y,rosterKeys);
+  const stats=(pre&&Array.isArray(pre.stats)&&pre.stats.length)?pre.stats:chronStats(y);
+  const lead=[...(ed.leadStory||[])];
+  if(!pre&&roster.length&&lead.length<3){const names=roster.slice(0,3).map(r=>P[r.k].n);lead.push(fmt(t.kin,{c:roster.length,y,l:names.length>1?names.slice(0,-1).join(', ')+t.and+names[names.length-1]:names[0]}))}
+  const li=(a)=>`<li><b>${a.bold}</b> ${a.text}</li>`;
+  const rosterHtml=roster.length?roster.map(r=>`<li><button class="chron-name" onclick="show('${r.k}')">${P[r.k].n}</button><small>${r.rel} · ${r.age<=0?t.newborn:(r.approx?'c. ':'')+fmt(t.age,{a:r.age})}</small></li>`).join(''):`<li class="chron-empty">${fmt(t.none,{y})}</li>`;
+  const html=`<div class="chron"><div class="chron-tools no-print"><button onclick="modalBack()">${t.back}</button><button class="on" onclick="window.print()">🖨 ${t.print}</button></div>
+<div class="chron-top"><span>${ed.dateLabel||y}</span><span>${pickLang(CFG.archiveName)||''}</span><span>${fl?t.firstRec:t.edition} · ${y}</span></div>
+<div class="chron-mast">${t.mast}</div><div class="chron-sub">${ed.place?ed.place+' · ':''}${t.sub}</div>
+<h2 class="chron-hl">${ed.headline}</h2><p class="chron-deck">${ed.deck||''}</p>
+<div class="chron-cols"><div class="chron-main"><figure class="chron-fig">${img.html}<figcaption>${img.caption||''}</figcaption></figure><div class="chron-lead">${lead.map(p=>'<p>'+p+'</p>').join('')}</div></div>
+<aside><div class="chron-box chron-roster"><h4>${fmt(t.alive,{y})}</h4><ul>${rosterHtml}</ul></div>
+<div class="chron-box"><h4>${t.world}</h4><ul>${world.map(li).join('')}</ul></div>
+<div class="chron-box"><h4>${t.elsewhere}</h4><ul>${els.length?els.map(li).join(''):`<li class="chron-empty">${fmt(t.noElse,{y})}</li>`}</ul></div></aside></div>
+<div class="chron-stats">${stats.slice(0,3).map(s=>`<div><b>${s.value}</b><small>${s.label}</small></div>`).join('')}</div>
+<div class="chron-foot">${pre?t.footPre:t.foot}</div></div>`;
+  pop(html);dlg.classList.add('chron-open');
+ },fromBack)
+}
+dlg.addEventListener('close',()=>dlg.classList.remove('chron-open'));
 
 function show(i,fromBack=false){
  syncUrl(focusId,{person:String(i)});
  if(!fromBack&&window.event&&(window.event.metaKey||window.event.ctrlKey||window.event.shiftKey)){window.event.preventDefault();setFocus(i);return}
  openModal({t:'p',id:String(i)},()=>{
   let x=P[i],pic=portraits[String(i)];
-  let ps=parents(i),sp=spousesOf(i),sb=siblingsOf(i),fullSb=sb.filter(y=>!isHalfSibling(i,y.i)),halfSb=sb.filter(y=>isHalfSibling(i,y.i)),ch=children(i);
+  let ps=parents(i),dps=dispParents(i),sp=spousesOf(i),sb=siblingsOf(i),fullSb=sb.filter(y=>!isHalfSibling(i,y.i)),halfSb=sb.filter(y=>isHalfSibling(i,y.i)),ch=children(i),dch=dispChildren(i);
   let relHtml='';
   if(ps.length)relHtml+=`<div class="rel-grp"><small>${T().parents}</small><div class="rel-chips">${ps.map(y=>relChip(y)).join('')}</div></div>`;
+  if(dps.length)relHtml+=`<div class="rel-grp disputed"><small>${T().possibleParent}</small><div class="rel-chips">${dps.map(y=>relChip(y,T().unprovenTag)).join('')}</div></div>`;
   if(sp.length)relHtml+=`<div class="rel-grp"><small>${sp.length>1?T().spouses:(sp[0][1]?T().rel.formerSpouse:T().spouse)}</small><div class="rel-chips">${sp.map(([y,t])=>relChip(y,t)).join('')}</div></div>`;
   if(fullSb.length)relHtml+=`<div class="rel-grp"><small>${T().siblings} (${fullSb.length})</small><div class="rel-chips">${fullSb.map(y=>relChip(y)).join('')}</div></div>`;
   if(halfSb.length)relHtml+=`<div class="rel-grp"><small>${T().halfSiblings||T().siblings} (${halfSb.length})</small><div class="rel-chips">${halfSb.map(y=>relChip(y)).join('')}</div></div>`;
   if(ch.length)relHtml+=`<div class="rel-grp"><small>${T().children} (${ch.length})</small><div class="rel-chips">${ch.map(y=>relChip(y)).join('')}</div></div>`;
+  if(dch.length)relHtml+=`<div class="rel-grp disputed"><small>${T().possibleChild} (${dch.length})</small><div class="rel-chips">${dch.map(y=>relChip(y,T().unprovenTag)).join('')}</div></div>`;
   let arts=x.s.filter(sid=>S[sid]&&photos[sid]);
   let artHtml=arts.length?`<p><small>${T().artifacts} (${arts.length})</small> <button style="padding:3px 9px;font-size:11px;margin-left:6px" onclick="openPersonArtifacts('${x.i}')">${T().viewArtifactsTab}</button></p><div class="person-arts">${arts.map(sid=>`<button onclick="inspect(${sid})"><img loading="lazy" src="${photos[sid]}" alt=""><span>${S[sid].yr} · ${sTitle(S[sid])}</span></button>`).join('')}</div>`:'';
   let wikiSrcs=x.s.map(sid=>S[sid]).filter(s=>s&&s.u&&s.u.includes('wikipedia.org'));
   let wikiHtml=wikiSrcs.length?`<div style="display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px">${wikiSrcs.map(s=>`<a href="${s.u}" target="_blank" rel="noreferrer" style="display:inline-flex;align-items:center;gap:5px;padding:4px 11px;border-radius:999px;background:#eef3ef;border:1px solid #c6d6cc;color:#1b4d37;font:600 12px system-ui;text-decoration:none">📖 ${sTitle(s).replace(/[<>]/g,'')} ↗</a>`).join('')}</div>`:'';
-  pop('<small>'+rel(i)+(i==focusId?'':T().rel.of+P[focusId].n)+'</small><h2>'+x.n+star(i)+'</h2>'+(i==focusId?'':'<button class="on makeFocus" data-id="'+i+'" onclick="setFocus(this.dataset.id)">'+T().makeFocus+'</button>')+[x.d,pPlace(x)].filter(Boolean).join(' · ')+(showPhotos&&pic!==undefined&&photos[pic]?'<button class="portrait" onclick="record('+pic+')"><img src="'+photos[pic]+'" alt="'+x.n+'"></button>':'')+'<p>'+(x.lead?'<b>'+T().probableLead+'</b>':'')+pBio(x).split('~').join('</p><p>')+'</p>'+wikiHtml+'<button onclick="locate(\''+i+'\')">'+T().locateTree+'</button>'+(relHtml?'<div class="rel-box">'+relHtml+'</div>':'')+artHtml+storyLinks('persons',i)+'<p><small>'+T().evidence+'</small></p>'+x.s.filter(sid=>S[sid]).map(src).join(''))
+  pop('<small>'+rel(i)+(i==focusId?'':T().rel.of+P[focusId].n)+'</small><h2>'+x.n+star(i)+'</h2>'+(i==focusId?'':'<button class="on makeFocus" data-id="'+i+'" onclick="setFocus(this.dataset.id)">'+T().makeFocus+'</button>')+[x.d,pPlace(x)].filter(Boolean).join(' · ')+(showPhotos&&pic!==undefined&&photos[pic]?'<button class="portrait" onclick="record('+pic+')"><img src="'+photos[pic]+'" alt="'+x.n+'"></button>':'')+'<p>'+(x.lead?'<b>'+T().probableLead+'</b>':'')+pBio(x).split('~').join('</p><p>')+'</p>'+wikiHtml+'<button onclick="locate(\''+i+'\')">'+T().locateTree+'</button>'+chronBtn(i)+(relHtml?'<div class="rel-box">'+relHtml+'</div>':'')+artHtml+storyLinks('persons',i)+'<p><small>'+T().evidence+'</small></p>'+x.s.filter(sid=>S[sid]).map(src).join(''))
  },fromBack)
 }
 
@@ -1639,6 +2100,7 @@ function bar(){
  ${mode==='Circle'?`<select aria-label="Direction" onchange="direction=this.value;z=0;tree()"><option value="Ancestors"${direction==='Ancestors'?' selected':''}>${T().ancestors}</option><option value="Descendants"${direction==='Descendants'?' selected':''}>${T().descendants}</option></select>`:''}
  ${isC?'':`<label>${T().steps} <select aria-label="${T().steps}" onchange="changeGenerations(this.value)">${[1,2,3,4,5,6,8,10].map(n=>`<option value="${n}"${maxSteps===n?' selected':''}>${n}</option>`).join('')}<option value="0"${maxSteps===0?' selected':''}>${T().all}</option></select></label>`}
  <label><input type=checkbox id="photoToggle" ${showPhotos?'checked':''} onchange="showPhotos=this.checked;page(curPage)"> ${T().photos}</label>
+ ${mode==='Tree'&&hasDisputed()?`<label class="disp-toggle"><input type=checkbox id="disputedToggle" ${showDisputed?'checked':''} onchange="showDisputed=this.checked;if(showDisputed&&maxSteps>0)maxSteps=0;z=0;tree()"> ${T().showDisputed}</label>`:''}
  ${!isC&&tipFocus!=='done'?`<span id="tipFocus" class="tip">${T().tip}</span>`:''}
  ${!isC&&tipGen!=='done'?`<span id="tipGen" class="tip">${T().tipGen||''}</span>`:''}
  ${isC?'':`<div class="zbar"><button aria-label="Zoom out" onclick="zoom(.82)">−</button><button aria-label="Zoom in" onclick="zoom(1.22)">+</button><button onclick="zoom(0)">${T().fit}</button></div>`}</aside>`
@@ -1854,16 +2316,22 @@ function circle(){
 function tree(){
  if(mode==='Cousins')return cousinView();
  if(mode==='Circle')return circle();
- const f=String(focusId),vis=x=>leads||!x.lead,colW=254,rowH=94;
+ const f=String(focusId),vis=x=>leads||!x.lead,colW=showDisputed?294:254,rowH=94;
  const vParents=k=>parents(k).filter(vis),vChildren=k=>children(k).filter(vis);
+ const vDispParents=k=>showDisputed?dispParents(k).filter(vis):EMPTY;
+ const vDispChildren=k=>showDisputed?dispChildren(k).filter(vis):EMPTY;
  const vSpouses=k=>spousesOf(k).map(([s])=>s).filter(vis);
  const vSiblings=k=>siblingsOf(k).filter(vis);
  let placed=[],pos={},cls={},pathList=[],yUp=0;
  const place=(k,u,v)=>{let item={k,u,v};placed.push(item);if(!pos[k])pos[k]=item;return item};
- function up(k,g){
-  let ps=(maxSteps&&g>=maxSteps)?[]:vParents(k),a=ps.map(p=>up(p.i,g+1)),v=a.length?(a[0].v+a.at(-1).v)/2:56+rowH*yUp++,u=g*colW;
+ function up(k,g,viaDisp=false,path=new Set()){
+  let nextPath=new Set(path);nextPath.add(k);
+  let ps=(maxSteps&&g>=maxSteps)?[]:[...vParents(k).map(p=>({p,disp:false})),...vDispParents(k).map(p=>({p,disp:true}))].filter(o=>!nextPath.has(o.p.i));
+  let a=ps.map(o=>({...up(o.p.i,g+1,viaDisp||o.disp,nextPath),disp:o.disp}));
+  let v=a.length?(a[0].v+a.at(-1).v)/2:56+rowH*yUp++,u=g*colW;
   place(k,u,v);
-  for(let p of a)pathList.push({type:'curve',x1:u+192,y1:v,x2:p.u,y2:p.v,lead:p.x.lead});
+  if(viaDisp&&!cls[k])cls[k]='disputed-node';
+  for(let p of a)pathList.push({type:'curve',x1:u+192,y1:v,x2:p.u,y2:p.v,lead:p.x.lead,disputed:p.disp});
   return {u,v,x:P[k]}
  }
  up(f,0);
@@ -1879,16 +2347,19 @@ function tree(){
   pathList.push({type:'spouse',x1:96,y1:fv+rowH*j+37,x2:96,y2:v-37,dashed:former});
  });
  let downNodes=[],yDown=0;
- function down(k,g){
-  let cs=(maxSteps&&Math.abs(g)>=maxSteps)?[]:vChildren(k),a=cs.map(c=>down(c.i,g-1)),v=a.length?(a[0].v+a.at(-1).v)/2:56+rowH*yDown++,u=g*colW;
-  let node={k,u,v,kids:a};downNodes.push(node);return node
+ function down(k,g,viaDisp=false,path=new Set(),disp=false){
+  let nextPath=new Set(path);nextPath.add(k);
+  let cs=(maxSteps&&Math.abs(g)>=maxSteps)?[]:[...vChildren(k).map(c=>({c,disp:false})),...vDispChildren(k).map(c=>({c,disp:true}))].filter(o=>!nextPath.has(o.c.i));
+  let a=cs.map(o=>down(o.c.i,g-1,viaDisp||o.disp,nextPath,o.disp));
+  let v=a.length?(a[0].v+a.at(-1).v)/2:56+rowH*yDown++,u=g*colW;
+  let node={k,u,v,kids:a,viaDisp,disp};downNodes.push(node);return node
  }
- let rootKids=vChildren(f).map(c=>down(c.i,-1));
+ let rootKids=[...vChildren(f).map(c=>({c,disp:false})),...vDispChildren(f).map(c=>({c,disp:true}))].map(o=>down(o.c.i,-1,o.disp,new Set([f]),o.disp));
  if(rootKids.length){
   let mid=(rootKids[0].v+rootKids.at(-1).v)/2,dv=fv-mid;
-  for(let n of downNodes){n.v+=dv;place(n.k,n.u,n.v)}
-  for(let n of downNodes)for(let c of n.kids)pathList.push({type:'curve',x1:c.u+192,y1:c.v,x2:n.u,y2:n.v,lead:P[c.k].lead});
-  for(let c of rootKids)pathList.push({type:'curve',x1:c.u+192,y1:c.v,x2:0,y2:fv,lead:P[c.k].lead});
+  for(let n of downNodes){n.v+=dv;place(n.k,n.u,n.v);if(n.viaDisp&&!cls[n.k])cls[n.k]='disputed-node'}
+  for(let n of downNodes)for(let c of n.kids)pathList.push({type:'curve',x1:c.u+192,y1:c.v,x2:n.u,y2:n.v,lead:P[c.k].lead,disputed:c.disp});
+  for(let c of rootKids)pathList.push({type:'curve',x1:c.u+192,y1:c.v,x2:0,y2:fv,lead:P[c.k].lead,disputed:c.disp});
  }
  let minU=Math.min(...placed.map(p=>p.u)),minV=Math.min(...placed.map(p=>p.v));
  let ox=Math.max(0,72-minU),oy=Math.max(0,56-minV);
@@ -1904,9 +2375,18 @@ function tree(){
   while(q.length){let x=q.pop();if(seen.has(x.i))continue;seen.add(x.i);for(let c of children(x.i))if((leads||!c.lead)&&!pos[c.i])q.push(c)}
   return seen.size
  }
- let lines='',cards='';
+ let lines='',cards='',unpTxt=T().unprovenTag||'unproven',unpW=Math.max(54,unpTxt.length*5.6+12);
  for(let L of pathList){
-  if(L.type==='curve')lines+=`<path d="M${L.x1+ox} ${L.y1+oy} C${L.x1+ox+28} ${L.y1+oy} ${L.x2+ox-28} ${L.y2+oy} ${L.x2+ox} ${L.y2+oy}" stroke="${L.lead?'#b6885b':'#789888'}" ${L.lead?'stroke-dasharray="4 3"':''}/>`;
+  if(L.type==='curve'){
+   let x1=L.x1+ox,y1=L.y1+oy,x2=L.x2+ox,y2=L.y2+oy;
+   if(L.disputed){
+    let mx=(x1+x2)/2,my=(y1+y2)/2;
+    lines+=`<path d="M${x1} ${y1} C${x1+32} ${y1} ${x2-32} ${y2} ${x2} ${y2}" stroke="#a94438" stroke-width="1.8" stroke-dasharray="6 4"/>`;
+    lines+=`<g pointer-events="none"><rect x="${(mx-unpW/2).toFixed(1)}" y="${(my-8.5).toFixed(1)}" width="${unpW.toFixed(1)}" height="17" rx="8.5" fill="#fdf6f4" stroke="#c98076" stroke-width="1"/><text x="${mx.toFixed(1)}" y="${(my+3.2).toFixed(1)}" text-anchor="middle" font-size="9.5" font-family="system-ui" font-weight="600" fill="#8c3228">${unpTxt}</text></g>`;
+   }else{
+    lines+=`<path d="M${x1} ${y1} C${x1+28} ${y1} ${x2-28} ${y2} ${x2} ${y2}" stroke="${L.lead?'#b6885b':'#789888'}" ${L.lead?'stroke-dasharray="4 3"':''}/>`;
+   }
+  }
   else if(L.type==='sib')lines+=`<path stroke="#789888" d="M${L.x1+ox} ${L.y1+oy} H${L.x2+ox} V${L.y2+oy}"/>`;
   else if(L.type==='spouse')lines+=`<path stroke="${L.dashed?'#999':'#a68464'}" ${L.dashed?'stroke-dasharray="3 4"':''} d="M${L.x1+ox} ${L.y1+oy} V${L.y2+oy}"/>`;
  }
@@ -2152,7 +2632,7 @@ function page(i){
    for(let e of evVis){let k=e[2],x=e[3],y=e[4];if(x&&inB(x,y)&&!pt[k])pt[k]=[x,y]}
    let arrows='',seenArr=new Set;
    for(let [c,p,t] of edges){
-    if(t==='former spouse'||t==='spouse'||!pt[c]||!pt[p])continue;
+    if(t==='former spouse'||t==='spouse'||t==='disputed'||!pt[c]||!pt[p])continue;
     let [x1,y1]=pt[p],[x2,y2]=pt[c];
     if(Math.hypot(x2-x1,y2-y1)<(isW?(isBr?1.5:2.5):(isBr?0.35:1.2)))continue;
     let key=x1.toFixed(1)+','+y1.toFixed(1)+'->'+x2.toFixed(1)+','+y2.toFixed(1);
